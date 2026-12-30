@@ -1,15 +1,18 @@
-/** The passenger who carries each unit. Their face gains colour with every finished stop. */
+/** The passengers, one for each unit.
+    They are people first: always in full colour, always with a name. Progress is shown around them, never on their skin.
+    Skin tones run across the real range here and are not tied to a role or a mood. Clothes are never a skin colour. */
 export type Hair='short'|'long'|'cap'|'bun'|'beard'|'glasses'|'curly'|'scarf'|'mustache'|'doctor';
-export type Person={name:string;f:boolean;hair:Hair;skin:number;shirt:string;tease:string;story:string};
+export type Person={name:string;f:boolean;hair:Hair;tint:string;skin:number;shirt:string;tease:string;story:string};
+const WHITE='#ffffff',DARK='#2f3b45',SAGE='#5f7f78',CREAM='#f3ead9';
 export const PEOPLE:Record<string,Person>={
-  basics:{name:'סאמי',f:false,hair:'short',skin:0,shirt:'var(--d)',tease:'מדבר בטלפון, קצר ולעניין.',story:'עונה בשתי מילים ומנתק. זה לא כעס, ככה הוא סוגר עניין.'},
-  hello:{name:'מונא',f:true,hair:'long',skin:1,shirt:'var(--t5)',tease:'עונה לטלפון בקול רם.',story:'כל השיחה בקול רם, ורק כדי לשאול מה שלומו.'},
-  where:{name:'רמי',f:false,hair:'cap',skin:4,shirt:'var(--t5)',tease:'שואלים אותו שוב איפה הוא.',story:'שואלים אותו איפה הוא, והתשובה תמיד זהה: באוטובוס, מגיע.'},
-  time:{name:'לינא',f:true,hair:'bun',skin:3,shirt:'var(--m)',tease:'מסתכלת על השעון ועונה.',story:'חמש דקות, אולי עשר. מחכים לה בכל מקרה.'},
-  family:{name:'ח\'אלד',f:false,hair:'beard',skin:2,shirt:'var(--t4)',tease:'גדול, עם קול עבה. מי על הקו?',story:'הקול העבה ביותר באוטובוס מדבר עם אמא.'},
-  grocery:{name:'עומר',f:false,hair:'glasses',skin:1,shirt:'var(--d)',tease:'מתקשר הביתה מהמכולת.',story:'לחם, חלב, מים וקפה. וכמובן, הוא רעב.'},
-  loud:{name:'פאדי',f:false,hair:'curly',skin:0,shirt:'var(--d)',tease:'צועק לתוך הטלפון. נשימה.',story:'צעק שעה על חבר שמאחר, וסיים ב"מת עליך".'},
-  smalltalk:{name:'אום ח\'אלד',f:true,hair:'scarf',skin:3,shirt:'var(--d)',tease:'מחייכת ומתחילה לדבר איתך.',story:'השכנה לספסל. לאט לאט, היא אומרת, ואין בעיה.'},
-  taxi:{name:'יוסף',f:false,hair:'mustache',skin:4,shirt:'#ffffff',tease:'נהג המונית מסתובב לאחור.',story:'לוקח לתחנה, קצת רחוק, ועוצר בדיוק איפה שמבקשים.'},
-  doctor:{name:'ד"ר נאדר',f:false,hair:'doctor',skin:3,shirt:'#ffffff',tease:'מרים את הראש ומחייך.',story:'שואל אם יש חום וממתי, ומאחל רפואה שלמה פעמיים.'},
+  basics:{name:'סאמי',f:false,hair:'short',tint:'#2b1d18',skin:1,shirt:DARK,tease:'בשיחת טלפון קצרה.',story:'סוגר עניין בשתי מילים: כן, יאללה.'},
+  hello:{name:'מונא',f:true,hair:'long',tint:'#4a2f20',skin:2,shirt:WHITE,tease:'הטלפון שלה מצלצל.',story:'התקשרו אליה רק כדי לשאול מה שלומה.'},
+  where:{name:'רמי',f:false,hair:'cap',tint:'#2b1d18',skin:3,shirt:WHITE,tease:'שואלים אותו איפה הוא.',story:'באוטובוס, בדרך, כבר מגיע.'},
+  time:{name:'לינא',f:true,hair:'bun',tint:'#221816',skin:4,shirt:SAGE,tease:'מסתכלת על השעון ועונה.',story:'עוד כמה דקות והיא שם.'},
+  family:{name:'ח\'אלד',f:false,hair:'beard',tint:'#3b2a22',skin:0,shirt:SAGE,tease:'עונה לטלפון ומחייך.',story:'שיחה עם אמא, לשמוע מה שלומה ומה שלום כולם.'},
+  grocery:{name:'עומר',f:false,hair:'glasses',tint:'#c9c6c0',skin:2,shirt:DARK,tease:'מתקשר הביתה מהמכולת.',story:'לחם, חלב, מים וקפה, והביתה.'},
+  loud:{name:'פאדי',f:false,hair:'curly',tint:'#5a3b28',skin:1,shirt:CREAM,tease:'מדבר בטלפון בהתלהבות.',story:'מחכה לחבר כבר שעה, ועדיין אומר לו "מת עליך".'},
+  smalltalk:{name:'אום ח\'אלד',f:true,hair:'scarf',tint:'#2b1d18',skin:2,shirt:DARK,tease:'מחייכת ומתחילה לדבר איתך.',story:'פתחה בשיחה, ונתנה זמן לכל מילה.'},
+  taxi:{name:'יוסף',f:false,hair:'mustache',tint:'#3b2a22',skin:0,shirt:WHITE,tease:'שואל לאן נוסעים.',story:'ישר, שמאלה, ועוצר בדיוק איפה שמבקשים.'},
+  doctor:{name:'ד"ר נאדר',f:false,hair:'doctor',tint:'#c9c6c0',skin:4,shirt:WHITE,tease:'מרים את הראש ומחייך.',story:'שאל, הקשיב, ואיחל רפואה שלמה פעמיים.'},
 };

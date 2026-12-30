@@ -10,7 +10,7 @@ export type Slide=
  |{k:'stop';over:string;title:string;open?:{over:string;title:string}}               // bus doors close on one screen and open on the next; open: what the sign says while they open
  |{k:'word';he:string;g:string;a:string}            // a word just learned, as large as the screen
  |{k:'run';n:number}                                // right answers in a row
- |{k:'who';unit:string;colour:number;line:string}   // the passenger leans in
+ |{k:'who';unit:string;line:string}   // the passenger leans in
  |{k:'bus';title:string};                           // the bus drives across, end of a lesson
 type Job={s:Slide;then:()=>void;id:number};
 let show:((j:Job)=>void)|null=null,seq=0;
@@ -42,6 +42,6 @@ function View({s,out}:{s:Slide;out:boolean}){
   if(s.k==='stop'){const t=out&&s.open||s;return <><div className="door a"><i/></div><div className="door b"><i/></div><div className="sign"><small>{t.over}</small><b>{t.title}</b></div></>}
   if(s.k==='word')return <div className="fill"><Letters t={s.he}/><b className="under">{s.g}</b></div>;
   if(s.k==='run')return <>{[0,1,2,3,4].map(i=><div key={i} className="band" style={{animationDelay:i*.05+'s'}}/>)}<div className="count"><b>{s.n}</b><span>ברצף!</span></div></>;
-  if(s.k==='who')return <div className="fill"><p>{s.line}</p><div className="lean"><Face p={PEOPLE[s.unit]} colour={s.colour}/></div></div>;
+  if(s.k==='who')return <div className="fill"><p>{s.line}</p><div className="lean"><Face p={PEOPLE[s.unit]}/></div></div>;
   return <div className="coach"><div className="glass">{['hello','where','loud','smalltalk'].map(k=><span key={k}><Face p={PEOPLE[k]}/></span>)}</div><b>{s.title}</b><div className="wheels"><i/><i/></div><em><Icon n="bus"/></em></div>;
 }
