@@ -94,7 +94,7 @@ function Home({s}:{s:State}){
        :<><div className="meet"><h1 className="long">כולם מוכרים</h1><p>אפשר לחזור לשיחות, הפעם עם רעש של אוטובוס.</p></div><div className="who"><Face p={PEOPLE.smalltalk}/></div><div className="act"><a className="go ride" href="#/calls">לחזור על השיחות</a></div></>}</section>
     <main className="rest"><h2>{m===10?'כל האוטובוס כבר מוכר לך':m?NUM[m]??`${m} נוסעים כבר לא זרים לך`:'שאר הנוסעים עוד זרים'}</h2>
       <div className="gauges"><div><span>{all}% מהמילים בשיחות מוכרות</span><div className="bar"><i style={{width:all+'%'}}/></div></div><div><span>{today>=GOAL?'היעד היומי הושלם':`${today} מתוך ${GOAL} נקודות היום`}</span><div className="bar"><i style={{width:Math.min(today/GOAL*100,100)+'%'}}/></div></div></div>
-      <div className="seats">{UNITS.filter(u=>u!==n?.u).map(u=>{const d=doneIn(s,u.id),p=PEOPLE[u.id],open=d>0;return <a key={u.id} href={'#/p/'+u.id} className={'seat'+(d===5?' met':open?' open':'')}><span className="pane" style={{viewTransitionName:'p-'+u.id}}><Face p={p} colour={d/5} ghost={!open}/></span><b>{open?p.name:'עוד זר'}</b><small>{u.title}</small></a>})}</div></main></div>;
+      <div className="seats">{UNITS.filter(u=>u!==n?.u).map(u=>{const d=doneIn(s,u.id),p=PEOPLE[u.id],open=d>0;return <a key={u.id} href={'#/p/'+u.id} className={'seat'+(d===5?' met':open?' open':'')}><span className="pane" style={{viewTransitionName:'p-'+u.id}}><Face p={p} colour={d/5} ghost={!open}/></span><b>{open?p.name:'עוד זר'}</b><small>{u.title}</small></a>})}</div><Colours/></main></div>;
 }
 function Rider({u,s}:{u:Unit;s:State}){
   const p=PEOPLE[u.id],d=doneIn(s,u.id),next=[0,1,2,3,4].find(i=>!s.done[`${u.id}-${i}`]);
@@ -116,12 +116,12 @@ function Review({s}:{s:State}){
   return <main className="page"><h1>{d?`${d} מילים מחכות לחזרה`:'אין מילים שמחכות'}</h1><p className="lead">{ks.length?'מילה שזוכרים חוזרת אחרי יום, יומיים, ארבעה, ועד חודש. מילה שמתפספסת חוזרת מיד.':'אחרי השיעור הראשון המילים יופיעו כאן.'}</p>
     {ks.length>0?<><a className="go" href="#/review-run">{d?'להתחיל חזרה':'לתרגל בכל זאת'}</a><ul className="words">{ks.map(k=>{const w=WORDS.get(k)!;return <li key={k}><button className="mini" aria-label="להשמיע" onClick={()=>play(w.forms[0].a[0])}><Icon n="sound"/></button><span className="ar sm">{w.forms[0].he}</span><span>{w.forms[0].g}</span><i className="str" role="img" aria-label={`חוזק ${s.words[k].b} מתוך 6`}><u style={{width:s.words[k].b/6*100+'%'}}/></i></li>})}</ul></>:<a className="go" href="#/">לשיעור הראשון</a>}</main>;
 }
-const CONF=['#ffc23d','#d4351f','#bfd9f6','#fff0b8'];
+const CONF=['#ffffff','var(--t2)','var(--t4)'];
 function Done({e,n,s}:{e:{xp:number;right:number;total:number;title:string;first:boolean;unit?:string;before:number};n:number;s:State}){
   const d=e.unit?doneIn(s,e.unit):0,p=e.unit?PEOPLE[e.unit]:null,full=d===5&&e.before<5,[c,sc]=useState(e.before/5);
   useEffect(()=>{const t=setTimeout(()=>sc(d/5),900);return()=>clearTimeout(t)},[d]);
   const u=UNITS.find(u=>u.id===e.unit);
-  return <main className={'done'+(full?' full':'')}>{full&&<div className="confetti" aria-hidden="true">{Array.from({length:26},(_,i)=><i key={i} style={{insetInlineStart:`${i*37%100}%`,background:CONF[i%4],width:10+i%3*5,height:18+i%2*8,animationDelay:`${i%7*.09}s`,animationDuration:`${1.8+i%5*.4}s`}}/>)}</div>}
+  return <main className={'done'+(full?' full':'')}>{full&&<div className="confetti" aria-hidden="true">{Array.from({length:26},(_,i)=><i key={i} style={{insetInlineStart:`${i*37%100}%`,background:CONF[i%3],width:10+i%3*5,height:18+i%2*8,animationDelay:`${i%7*.09}s`,animationDuration:`${1.8+i%5*.4}s`}}/>)}</div>}
     <header>{full?<><p>כבר לא זר{p!.f?'ה':''}</p><h1 className="name">{p!.name}</h1></>:<h1>{p?`${p.name} כבר פחות זר${p.f?'ה':''} לך`:'החזרה הושלמה'}</h1>}</header>
     {p&&<div className="who" style={{viewTransitionName:'p-'+e.unit}}><Face p={p} colour={c}/></div>}
     <section>{full?<><p className="story">{p!.story}</p><p className="tags">{u!.words.slice(0,4).map(w=><b key={w.id}>{w.forms[0].he}</b>)}</p></>:<div className="big"><div><b>{e.xp}</b><span>נקודות</span></div>{e.total>0&&<div><b>{Math.round(e.right/e.total*100)}%</b><span>בניסיון ראשון</span></div>}<div><b>{n}</b><span>{n===1?'יום ברצף':'ימים ברצף'}</span></div></div>}
@@ -149,4 +149,6 @@ function Me({ses,sync,s,out,recover,onRecovered}:{ses:Session|null;sync:string;s
       <h2>אותה מילה, כמה מבטאים</h2><p>בעיר הק' נעלמת: "{FIRST.he}". בחלק מהכפרים ואצל דרוזים היא נשארת: "{FIRST.q}". אצל בדואים היא הופכת לג' קשה: "{FIRST.b}". המשמעות זהה, מה הוא אמר?</p>
       <h2>על התוכן</h2><p>הניב הוא פלסטיני עירוני. המילים נבדקו מול <a href="https://aclanthology.org/2022.wanlp-1.13">Maknuune</a>, לקסיקון אקדמי של הניב, ומול <a href="https://tfaddalu.com/tools/palestinian-arabic-frequency-list">רשימת השכיחויות של Tfaddalu</a> (CC BY 4.0). המשפטים נכתבו לאתר, והקולות ממוחשבים: המודלים <a href="https://huggingface.co/OpenVoiceOS/phoonnx_ar-SA_dii_espeak">dii</a> ו־<a href="https://huggingface.co/OpenVoiceOS/phoonnx_ar-SA_miro_espeak_V2">miro</a> של OpenVoiceOS ו־TigreGotico. ההקלטות ברישיון <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, לשימוש לא מסחרי. דובר או דוברת ילידיים עוד לא עברו עליהם.</p></section></main>;
 }
+/** On trial while the palette is being chosen. */
+const Colours=()=>{const [c,sc]=useState(()=>document.documentElement.dataset.p||'1');return <div className="try3"><span>צבעי האתר</span>{[['1','שזיף','#7b2d5b'],['2','חימר','#b5451b'],['3','פחם וצהוב','linear-gradient(90deg,#fdc010 50%,#2b3647 50%)']].map(([k,t,b])=><button key={k} aria-label={t} aria-pressed={c===k} style={{background:b}} onClick={()=>{document.documentElement.dataset.p=k;try{localStorage.setItem('elkhat-p',k)}catch{}sc(k)}}/>)}</div>};
 const Sounds=()=>{const [on,so]=useState(fx.fxOn);return <label className="switch"><input type="checkbox" checked={on} onChange={e=>{fx.setFx(e.target.checked);so(e.target.checked);if(e.target.checked)fx.good()}}/>צלילי משחק</label>};
