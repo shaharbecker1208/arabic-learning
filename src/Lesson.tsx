@@ -5,6 +5,7 @@ import {text,UNIT_OF,VOICE,type Item} from './content.ts';
 import {PEOPLE} from './people.ts';
 import {Stage,usePlaying} from './Face.tsx';
 import * as fx from './fx.ts';
+import {slide,type Slide} from './Slides.tsx';
 import {q,shuffle,type Ex} from './exercises.ts';
 import {Icon} from './Icon.tsx';
 export type Result={id:string;ok:boolean};
@@ -93,13 +94,26 @@ const View=(p:P)=>{const {ex}=p;switch(ex.k){case'intro':return <Intro {...p} ex
 const name=(e:Ex)=>e.k+('w' in e?e.w.id:'s' in e?e.s.a:'');
 export function Lesson({plan,title,onExit,onFinish,once,unit,colour}:{unit?:string;colour:(unit:string,part:number)=>number;plan:Ex[];title:string;onExit:()=>void;onFinish:(r:Result[],right:number,total:number,first:boolean[])=>void;once?:boolean}){
   const [queue,sq]=useState(plan),[i,si]=useState(0),[fb,sf]=useState<null|{ok:boolean;a?:string;back?:boolean}>(null);
-  const log=useRef<Result[]>([]),first=useRef<boolean[]>([]),over=useRef(false),tries=useRef(new Map<string,number>()),ex=queue[i];
+  const log=useRef<Result[]>([]),first=useRef<boolean[]>([]),over=useRef(false),busy=useRef(false),beat=useRef({at:0,n:0}),tries=useRef(new Map<string,number>()),ex=queue[i];
   const [slot,setSlot]=useState<HTMLElement|null>(null),[run,setRun]=useState(0),[move,setMove]=useState(''),playing=usePlaying();
   // in a review or a level check, each word is said by the passenger it was learned from
   const uid=unit??UNIT_OF.get('w' in ex?ex.w.id:'ws' in ex?ex.ws[0].id:'')??'basics',who=PEOPLE[uid];
+  const part=(i+(fb?.ok?1:0))/queue.length;
   const flip=(k:string)=>setMove(m=>k+(m.endsWith('2')?'1':'2'));
   useEffect(()=>()=>{stop();noise(false)},[]);
-  const next=(rq=queue)=>{if(over.current)return;if(i+1>=rq.length){over.current=true;const f=first.current;onFinish(log.current,f.filter(Boolean).length,f.length,f)}else{sf(null);si(i+1);window.scrollTo(0,0)}};
+  const next=(rq=queue)=>{if(over.current)return;if(i+1>=rq.length){over.current=true;const f=first.current;onFinish(log.current,f.filter(Boolean).length,f.length,f)}else{
+    if(busy.current)return;
+    const step=()=>{busy.current=false;sf(null);si(i+1);window.scrollTo(0,0)},s=once?null:between(rq);
+    if(s){busy.current=true;slide(s,step)}else step();
+  }};
+  // every few exercises a slide breaks the rhythm, never the same kind twice in a row
+  const between=(rq:Ex[]):Slide|null=>{
+    const b=beat.current,since=i+1-b.at,left=rq.length-i-1,streaky=!!fb?.ok&&(run===5||run===10);if(left<2||since<4&&!streaky)return null;
+    b.at=i+1;const c=colour(uid,part),f=who.f,w='w' in ex?ex.w.forms[0]:null;
+    if(streaky)return {k:'run',n:run};
+    if(b.n++%2===0&&w)return {k:'word',he:w.he,g:w.g,a:w.a[f?1:0]};
+    return {k:'who',unit:uid,colour:c,line:c>=.8?`עוד רגע ${who.name} כבר לא זר${f?'ה':''}`:left<=5?'עוד קצת, כמעט הגענו':`${who.name} כבר קצת פחות זר${f?'ה':''}`};
+  };
   const done=(ok:boolean,r:Result[],a?:string)=>{
     log.current.push(...r);
     const scored=ex.k!=='intro'&&ex.k!=='speak';
@@ -110,7 +124,6 @@ export function Lesson({plan,title,onExit,onFinish,once,unit,colour}:{unit?:stri
     if(!ok&&!once&&(tries.current.get(name(ex))??0)<2){tries.current.set(name(ex),(tries.current.get(name(ex))??0)+1);rq=[...queue,ex.k==='hear'||ex.k==='pick'?q(ex.k,ex.w,ex.opts):ex];sq(rq)}
     if(scored&&!once)sf({ok,a,back:rq!==queue});else if(once&&i%2&&first.current.slice(-2).includes(false))next(queue.slice(0,i+1));else next(rq);
   };
-  const part=(i+(fb?.ok?1:0))/queue.length;
   return <Slot value={slot}><Female value={who.f}><main className={'lesson '+move+' x-'+ex.k}><header><button className="x" aria-label="יציאה מהשיעור" onClick={onExit}><Icon n="x"/></button><div className="bar" role="progressbar" aria-label={title} aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={i}><i style={{width:`${part*100}%`}}/></div>{run>1&&<b className="run" key={run}>{run} ברצף</b>}</header>
     <Stage p={who} id={uid} colour={colour(uid,part)} talk={!!playing&&VOICE.get(playing)===(who.f?'f':'m')}><div className="slot" ref={setSlot} key={i}/></Stage>
     <section key={i} className="ex"><View ex={ex} onDone={done} locked={!!fb}/></section>

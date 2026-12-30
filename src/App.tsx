@@ -8,16 +8,26 @@ import {Lesson,type Result} from './Lesson.tsx';
 import {Call,Heard,share} from './Call.tsx';
 import {PEOPLE} from './people.ts';
 import {Face,usePlaying} from './Face.tsx';
-import {glide,go,useHash} from './route.ts';
+import {go,useHash} from './route.ts';
 import * as fx from './fx.ts';
+import {Slides,slide} from './Slides.tsx';
 import {search} from './search.ts';
 import {Icon} from './Icon.tsx';
+/** Slides that open a lesson and close it. Everything else glides. */
+const cover=(from:string,to:string,then:()=>void)=>{
+  const [,a,b,c]=to.split('/'),u=UNITS.find(u=>u.id===b);
+  if(a==='l'&&u&&+c<5){slide({k:'stop',over:`התחנה הבאה: ${STOPS[+c]}`,title:u.title},then);return true}
+  if(a==='review-run'){slide({k:'stop',over:'התחנה הבאה',title:'חזרה'},then);return true}
+  if(a==='done'&&/^\/(l|review-run)/.test(from)){slide({k:'bus',title:'הגענו!'},then);return true}
+  return false;
+};
 const doneIn=(s:State,id:string)=>[0,1,2,3,4].filter(i=>s.done[`${id}-${i}`]).length;
 const met=(s:State)=>UNITS.filter(u=>doneIn(s,u.id)===5).length;
 const Mark=()=><span className="mark">Arabic Learning</span>;
 
-export function App(){
-  const [s,set]=useState<State>(load),h=useHash(),[ses,ss]=useState<Session|null>(null),[sync,sy]=useState<'idle'|'busy'|'ok'|'err'>('idle'),[recover,srec]=useState(false);
+export const App=()=><><Main/><Slides/></>;
+function Main(){
+  const [s,set]=useState<State>(load),h=useHash(cover),[ses,ss]=useState<Session|null>(null),[sync,sy]=useState<'idle'|'busy'|'ok'|'err'>('idle'),[recover,srec]=useState(false);
   const [end,se]=useState<null|{xp:number;right:number;total:number;title:string;first:boolean;unit?:string;before:number}>(null),ref=useRef(s);
   ref.current=s;
   useEffect(()=>save(s),[s]);
@@ -61,7 +71,7 @@ function Start({onDone,login}:{onDone:(n:number,ok:string[])=>void;login:()=>voi
   const [r,sr]=useState<null|{n:number;ok:string[]}>(null);
   const [hi,shi]=useState(true),[woke,sw]=useState(false),talk=!!usePlaying(),um=PEOPLE.smalltalk;
   if(hi)return <main className="start hi"><h1>הנה המילה הראשונה שלך</h1><button className={'first'+(woke?' on':'')} onClick={()=>{sw(true);play(FIRST.a)}}><span className="ar">{FIRST.he}</span><span>{woke?`משמעותה: ${FIRST.g}`:'נגיעה, ושומעים'}</span></button>
-    <div className={'peek'+(woke?' on':'')}><Face p={um} talk={talk}/></div><div className="up"><button className={'go'+(woke?' on':'')} onClick={()=>glide(()=>shi(false))}>{woke?'לעלות לאוטובוס':'לדלג'}</button></div></main>;
+    <div className={'peek'+(woke?' on':'')}><Face p={um} talk={talk}/></div><div className="up"><button className={'go'+(woke?' on':'')} onClick={()=>slide({k:'stop',over:'הדלתות נסגרות',title:'עולים לאוטובוס'},()=>shi(false))}>{woke?'לעלות לאוטובוס':'לדלג'}</button></div></main>;
   if(r)return <main className="start"><Crowd/><section><h1>{r.n?`מתחילים מתחנה ${r.n+1}: ${UNITS[r.n].title}`:'מתחילים מהתחנה הראשונה'}</h1><p>{PEOPLE[UNITS[r.n].id].name} כבר באוטובוס. {r.n?'הנוסעים מהתחנות הקודמות מחכים גם הם, ומילים שלהם יחזרו בחזרות.':'בכל שיעור כמה דקות, ועם כל שיעור הפנים מקבלים צבע.'}</p><button className="go" onClick={()=>onDone(r.n,r.ok)}>לדרך</button></section></main>;
   if(max)return <Lesson once colour={()=>0} plan={t.map(x=>x.ex)} title="בדיקת רמה" onExit={()=>sm(null)} onFinish={(_,__,___,first)=>{let n=0;while(n<max&&t.every((x,i)=>x.unit!==n||first[i]))n++;sr({n:Math.min(n,UNITS.length-1),ok:t.flatMap((x,i)=>first[i]&&x.ex.k==='hear'?[x.ex.w.id]:[])})}}/>;
   return <main className="start"><Crowd/><section><Mark/><h1>להבין את השיחה שליד המושב</h1><p>ערבית מדוברת, בתעתיק עברי. קודם מקשיבים, אחר כך מדברים. כמה ערבית יש כבר?</p>
@@ -106,7 +116,7 @@ function Review({s}:{s:State}){
 const CONF=['#f5c46b','#e65747','#90dcca','#faeb95'];
 function Done({e,n,s}:{e:{xp:number;right:number;total:number;title:string;first:boolean;unit?:string;before:number};n:number;s:State}){
   const d=e.unit?doneIn(s,e.unit):0,p=e.unit?PEOPLE[e.unit]:null,full=d===5&&e.before<5,[c,sc]=useState(e.before/5);
-  useEffect(()=>{fx.win();const t=setTimeout(()=>sc(d/5),650);return()=>clearTimeout(t)},[d]);
+  useEffect(()=>{const t=setTimeout(()=>sc(d/5),900);return()=>clearTimeout(t)},[d]);
   const u=UNITS.find(u=>u.id===e.unit);
   return <main className={'done'+(full?' full':'')}>{full&&<div className="confetti" aria-hidden="true">{Array.from({length:26},(_,i)=><i key={i} style={{insetInlineStart:`${i*37%100}%`,background:CONF[i%4],width:10+i%3*5,height:18+i%2*8,animationDelay:`${i%7*.09}s`,animationDuration:`${1.8+i%5*.4}s`}}/>)}</div>}
     <header>{full?<><p>כבר לא זר{p!.f?'ה':''}</p><h1 className="name">{p!.name}</h1></>:<h1>{p?`${p.name} כבר פחות זר${p.f?'ה':''} לך`:'החזרה הושלמה'}</h1>}</header>

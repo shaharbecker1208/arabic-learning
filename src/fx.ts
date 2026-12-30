@@ -13,4 +13,6 @@ function tone(f:number[],gain:number,step=.09,len=.3){
 /** The chime climbs with every right answer in a row. */
 export const good=(run=0)=>{const k=1.0595**Math.min(run*2,12);tone([523*k,659*k,784*k],.09)};
 export const bad=()=>tone([196,165],.08);
+/** The two-note chime of a bus stop. */
+export const ding=()=>tone([880,698],.08,.2,.5);
 export const win=()=>tone([523,659,784,1047,1319],.1,.11,.5);
