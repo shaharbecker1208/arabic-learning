@@ -5,7 +5,7 @@ const SKIN=['#c98154','#e0a77c','#8d5534','#d6976a','#b87048'],SHADE=['#a9643f',
 export const usePlaying=()=>useSyncExternalStore(watch,current);
 /** colour: 0 is a grey stranger, 1 is someone we know. ghost: not met at all. */
 export function Face({p,colour=1,talk=false,ghost=false}:{p:Person;colour?:number;talk?:boolean;ghost?:boolean}){
-  const g='#6d9691',s=ghost?'#8fb5b0':SKIN[p.skin],d=ghost?'#7aa39e':SHADE[p.skin],h=ghost?g:p.hair==='doctor'||p.hair==='glasses'?'#d9dcd6':INK,c=(x:string)=>ghost?g:x,k=p.hair,hairy=k==='beard'||k==='mustache';
+  const g='#8fa5c9',s=ghost?'#b4c5e0':SKIN[p.skin],d=ghost?'#9fb3d4':SHADE[p.skin],h=ghost?g:p.hair==='doctor'||p.hair==='glasses'?'#d9dcd6':INK,c=(x:string)=>ghost?g:x,k=p.hair,hairy=k==='beard'||k==='mustache';
   return <svg className={'face'+(talk?' talk':'')} viewBox="0 0 200 220" aria-hidden="true" style={ghost?undefined:{filter:`grayscale(${(1-colour).toFixed(2)})`}}>
     {k==='scarf'&&<path d="M40 176Q24 28 100 24q76 4 60 152-22 30-60 30t-60-30z" fill={c('#f5c46b')}/>}
     {k==='long'&&<path d="M44 172Q30 30 100 28q70 2 56 144z" fill={h}/>}
@@ -31,6 +31,6 @@ export function Face({p,colour=1,talk=false,ghost=false}:{p:Person;colour?:numbe
 }
 /** The passenger by the moving window. The bubble slot is filled by the exercise. */
 export function Stage({p,id,colour,talk,children}:{p:Person;id:string;colour:number;talk:boolean;children?:React.ReactNode}){
-  return <div className="view"><svg className="city" viewBox="0 0 1200 330" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><g>{[0,600,1200].map(x=><g key={x} transform={`translate(${x})`}><path d="M0 210q75-70 150 0t150 0 150 0 150 0v120H0z" fill="#90dcca"/><path d="M0 330v-60h40v-50h60v50h50v-70h70v70h60v-36h60v36h60v-60h50v44h70v-30h40v46h40v60z" fill="#4ba796"/></g>)}</g></svg>
+  return <div className="view"><svg className="city" viewBox="0 0 1200 330" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><g>{[0,600,1200].map(x=><g key={x} transform={`translate(${x})`}><path d="M0 210q75-70 150 0t150 0 150 0 150 0v120H0z" fill="#a9c8ee"/><path d="M0 330v-60h40v-50h60v50h50v-70h70v70h60v-36h60v36h60v-60h50v44h70v-30h40v46h40v60z" fill="#6f95d8"/></g>)}</g></svg>
     <div className="who" style={{viewTransitionName:'p-'+id}}><Face p={p} colour={colour} talk={talk}/></div>{children}</div>;
 }

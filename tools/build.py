@@ -23,7 +23,7 @@ def toks(t):
         else: raise SystemExit(f'no gloss: {ws[i]} in {t}')
         g,id=G[k];o.append({'he':hebrew(k),'g':g,**({'w':id} if id else {})});i+=n
     return o
-clip('$uu 2aal?','f');clip('$uu qaal?','f')   # the first word, on the opening screen: FIRST in src/content.ts
+clip('$uu 2aal?','f');clip('$uu qaal?','f');clip('$uu gaal?','f')   # the first word, on the opening screen: FIRST in src/content.ts
 out=[];md=[];cnt={'ok':0,'rev':0}
 for u in U:
     ws=[]

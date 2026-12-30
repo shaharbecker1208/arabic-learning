@@ -35,7 +35,7 @@ function Intro({ex,onDone}:P&{ex:Extract<Ex,{k:'intro'}>}){
 }
 /** One word, three accents. The qaf is the first thing that changes from place to place. */
 function Accent({ex,onDone}:P&{ex:Extract<Ex,{k:'accent'}>}){
-  const {w}=ex,f=useContext(Female)?1:0,city=w.forms.at(-1)!,rows=[['בעיר','נעלמת',FIRST.he,FIRST.a],['בחלק מהכפרים, ואצל דרוזים','נשארת ק\'',FIRST.q,FIRST.qa],['אצל בדואים','הופכת לג\' קשה, כמו ב"גמל"',FIRST.b,'']];
+  const {w}=ex,f=useContext(Female)?1:0,city=w.forms.at(-1)!,rows=[['בעיר','נעלמת',FIRST.he,FIRST.a],['בחלק מהכפרים, ואצל דרוזים','נשארת ק\'',FIRST.q,FIRST.qa],['אצל בדואים','הופכת לג\' קשה, כמו ב"גמל"',FIRST.b,FIRST.ba]];
   return <><Bubble k={city.a[f]}><p className="ar">{city.he}</p><Sound k={city.a[f]} auto/></Bubble><h2>לאן נעלמה הק'?</h2><p>אותה מילה נשמעת אחרת ממקום למקום. ככה שואלים "מה הוא אמר?":</p>
     <ul className="accents">{rows.map(([where,how,he,a])=><li key={where}>{a?<button type="button" className="mini" aria-label={`להשמיע: ${where}`} onClick={()=>play(a)}><Icon n="sound"/></button>:<i/>}<div><b className="ar sm">{he}</b><span>{where}: {how}</span></div></li>)}</ul>
     <p className="note">כאן לומדים את הניב של העיר. מי שאומר ק' או ג' אומר בדיוק את אותו הדבר.</p><div className="foot"><button className="go" onClick={()=>onDone(true,[])}>הבנתי</button></div></>;

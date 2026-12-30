@@ -11,7 +11,7 @@ export const STOPS=['מילים ראשונות','עוד מילים','משפטי�
 export const text=(t:Tok[])=>t.map(x=>x.he+(x.p||'')).join(' ');
 export const half=(u:Unit)=>Math.ceil(u.words.length/2);
 /** The word on the opening screen. Swap it for the site's name once that is chosen. */
-export const FIRST={he:'שׁוּ אָאל?',g:'מה הוא אמר?',a:'b7fb3d9f76',q:'שׁוּ קָאל?',qa:'c7b20a2b68',b:'שׁוּ גָאל?'};
+export const FIRST={he:'שׁוּ אָאל?',g:'מה הוא אמר?',a:'b7fb3d9f76',q:'שׁוּ קָאל?',qa:'c7b20a2b68',b:'שׁוּ גָאל?',ba:'aa4ffe7ea7'};
 export const UNIT_OF=new Map(UNITS.flatMap(u=>u.words.map(w=>[w.id,u.id] as const)));
 /** Which voice, m or f, speaks each clip. */
 export const VOICE=new Map<string,string>(UNITS.flatMap(u=>[...u.words.flatMap(w=>[...w.forms,...(w.q?[w.q]:[])].flatMap(f=>[[f.a[0],'m'],[f.a[1],'f']] as [string,string][])),...[...u.sents,...u.call.lines].map(s=>[s.a,s.v] as [string,string])]));
