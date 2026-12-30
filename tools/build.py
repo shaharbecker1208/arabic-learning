@@ -23,6 +23,7 @@ def toks(t):
         else: raise SystemExit(f'no gloss: {ws[i]} in {t}')
         g,id=G[k];o.append({'he':hebrew(k),'g':g,**({'w':id} if id else {})});i+=n
     return o
+clip('$uu 2aal?','f')   # the first word, on the opening screen: FIRST in src/content.ts
 out=[];md=[];cnt={'ok':0,'rev':0}
 for u in U:
     ws=[]
@@ -36,7 +37,7 @@ for u in U:
             md.append(f"| {hebrew(f)} | {f} | {g} | {(src or '**לבדיקת דובר/ת**').replace('|','/')} |")
     c=u['call']
     out.append(dict(id=u['id'],title=u['title'],sub=u['sub'],words=ws,
-      sents=[dict(t=toks(t),g=g,a=clip(t,v)) for t,g,v in u['sents']],
+      sents=[dict(v=v[0],t=toks(t),g=g,a=clip(t,v)) for t,g,v in u['sents']],
       call=dict(title=c['title'],scene=c['scene'],q=c['q'],opts=c['opts'],lines=[dict(s=s,v=v[0],t=toks(t),g=g,a=clip(t,v)) for s,v,t,g in c['lines']])))
 R=os.path.dirname(H);os.makedirs(R+'/src',exist_ok=True);os.makedirs(R+'/docs',exist_ok=True)
 json.dump(out,open(R+'/src/content.json','w'),ensure_ascii=False,separators=(',',':'))

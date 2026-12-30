@@ -2,11 +2,16 @@ import raw from './content.json';
 export type Form={he:string;g:string;a:[string,string]};
 export type Item={id:string;note:string;alias:string[];forms:Form[]};
 export type Tok={he:string;g:string;w?:string;p?:string};
-export type Sent={t:Tok[];g:string;a:string};
-export type Line=Sent&{s:string;v:string};
+export type Sent={v:string;t:Tok[];g:string;a:string};
+export type Line=Sent&{s:string};
 export type Unit={id:string;title:string;sub:string;words:Item[];sents:Sent[];call:{title:string;scene:string;q:string;opts:string[];lines:Line[]}};
 export const UNITS=raw as unknown as Unit[];
 export const WORDS=new Map(UNITS.flatMap(u=>u.words.map(w=>[w.id,w] as const)));
 export const STOPS=['מילים ראשונות','עוד מילים','משפטים','לדבר','השיחה'];
 export const text=(t:Tok[])=>t.map(x=>x.he+(x.p||'')).join(' ');
 export const half=(u:Unit)=>Math.ceil(u.words.length/2);
+/** The word on the opening screen. Swap it for the site's name once that is chosen. */
+export const FIRST={he:'שׁוּ אָאל?',g:'מה הוא אמר?',a:'b7fb3d9f76'};
+export const UNIT_OF=new Map(UNITS.flatMap(u=>u.words.map(w=>[w.id,u.id] as const)));
+/** Which voice, m or f, speaks each clip. */
+export const VOICE=new Map<string,string>(UNITS.flatMap(u=>[...u.words.flatMap(w=>w.forms.flatMap(f=>[[f.a[0],'m'],[f.a[1],'f']] as [string,string][])),...[...u.sents,...u.call.lines].map(s=>[s.a,s.v] as [string,string])]));
