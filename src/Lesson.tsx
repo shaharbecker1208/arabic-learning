@@ -1,7 +1,7 @@
 import {createContext,useContext,useEffect,useMemo,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {play,noise,stop,url} from './audio.ts';
-import {text,UNIT_OF,VOICE,type Item} from './content.ts';
+import {text,FIRST,UNIT_OF,VOICE,type Item} from './content.ts';
 import {PEOPLE} from './people.ts';
 import {Stage,usePlaying} from './Face.tsx';
 import * as fx from './fx.ts';
@@ -30,12 +30,20 @@ function Intro({ex,onDone}:P&{ex:Extract<Ex,{k:'intro'}>}){
   const {w}=ex,f=useContext(Female),[x,y]=w.forms,k=x.a[f?1:0];
   return <><Bubble k={k}><p className="ar">{x.he}</p><Sound k={k} auto/></Bubble><h2>מילה חדשה</h2><p className="gloss">{x.g}</p>
     {y&&<div className="also"><button type="button" className="mini" aria-label="להשמיע" onClick={()=>play(y.a[f?0:1])}><Icon n="sound"/></button><b className="ar sm">{y.he}</b><span>{y.g}</span></div>}
+    {w.q&&<div className="also"><button type="button" className="mini" aria-label="להשמיע במבטא של הכפר" onClick={()=>play(w.q!.a[f?1:0])}><Icon n="sound"/></button><b className="ar sm">{w.q.he}</b><span>כך בחלק מהכפרים</span></div>}
     {w.note&&<p className="note">{w.note}</p>}<div className="foot"><button className="go" onClick={()=>onDone(true,[])}>המשך</button></div></>;
 }
+/** One word, three accents. The qaf is the first thing that changes from place to place. */
+function Accent({ex,onDone}:P&{ex:Extract<Ex,{k:'accent'}>}){
+  const {w}=ex,f=useContext(Female)?1:0,city=w.forms.at(-1)!,rows=[['בעיר','נעלמת',FIRST.he,FIRST.a],['בחלק מהכפרים, ואצל דרוזים','נשארת ק\'',FIRST.q,FIRST.qa],['אצל בדואים','הופכת לג\' קשה, כמו ב"גמל"',FIRST.b,'']];
+  return <><Bubble k={city.a[f]}><p className="ar">{city.he}</p><Sound k={city.a[f]} auto/></Bubble><h2>לאן נעלמה הק'?</h2><p>אותה מילה נשמעת אחרת ממקום למקום. ככה שואלים "מה הוא אמר?":</p>
+    <ul className="accents">{rows.map(([where,how,he,a])=><li key={where}>{a?<button type="button" className="mini" aria-label={`להשמיע: ${where}`} onClick={()=>play(a)}><Icon n="sound"/></button>:<i/>}<div><b className="ar sm">{he}</b><span>{where}: {how}</span></div></li>)}</ul>
+    <p className="note">כאן לומדים את הניב של העיר. מי שאומר ק' או ג' אומר בדיוק את אותו הדבר.</p><div className="foot"><button className="go" onClick={()=>onDone(true,[])}>הבנתי</button></div></>;
+}
 function Choice({ex,onDone,locked}:P&{ex:Extract<Ex,{k:'hear'|'pick'}>}){
-  const [p,sp]=useState<string|null>(null),f=ex.w.forms[0],v=useVoice(ex),hear=ex.k==='hear';
-  const on=(k:string)=>{sp(k);if(!hear)play(ex.opts.find(o=>o.id===k)!.forms[0].a[v]);onDone(k===ex.w.id,[{id:ex.w.id,ok:k===ex.w.id}],`${f.he} = ${f.g}`)};
-  return <>{hear&&<Bubble k={f.a[v]}>{locked?<p className="ar">{f.he}</p>:<Murmur/>}<Sound k={f.a[v]} auto/></Bubble>}<h2>{hear?'מה שמעת?':`איך אומרים "${f.g}"?`}</h2>
+  const [p,sp]=useState<string|null>(null),f=ex.alt&&ex.w.q?{...ex.w.forms[0],...ex.w.q}:ex.w.forms[0],v=useVoice(ex),hear=ex.k==='hear';
+  const on=(k:string)=>{sp(k);if(!hear)play(ex.opts.find(o=>o.id===k)!.forms[0].a[v]);onDone(k===ex.w.id,[{id:ex.w.id,ok:k===ex.w.id}],`${f.he} = ${f.g}${ex.alt?`. בעיר: ${ex.w.forms[0].he}`:''}`)};
+  return <>{hear&&<Bubble k={f.a[v]}>{locked?<p className="ar">{f.he}</p>:<Murmur/>}<Sound k={f.a[v]} auto/></Bubble>}<h2>{ex.alt?'והפעם במבטא של הכפר. מה שמעת?':hear?'מה שמעת?':`איך אומרים "${f.g}"?`}</h2>
     <Opts two locked={locked} right={ex.w.id} pick={p} o={ex.opts.map(o=>({k:o.id,t:hear?o.forms[0].g:o.forms[0].he}))} on={on}/></>;
 }
 function Match({ex,onDone,locked}:P&{ex:Extract<Ex,{k:'match'}>}){
@@ -89,9 +97,9 @@ function Speak({ex,onDone}:P&{ex:Extract<Ex,{k:'speak'}>}){
     <p className="hint" role="status">{err||(mine?'קודם המקור, ואז ההקלטה שלך. ההקלטה נשארת במכשיר ונמחקת מיד.':'')}</p>
     <div className="foot two"><button className="ghost" onClick={()=>onDone(true,[])}>אי אפשר לדבר עכשיו</button><button className="go" onClick={()=>onDone(true,ex.ids.map(id=>({id,ok:true})))}>אמרתי</button></div></>;
 }
-const View=(p:P)=>{const {ex}=p;switch(ex.k){case'intro':return <Intro {...p} ex={ex}/>;case'hear':case'pick':return <Choice {...p} ex={ex}/>;case'match':return <Match {...p} ex={ex}/>;case'means':return <Means {...p} ex={ex}/>;case'build':return <Build {...p} ex={ex}/>;case'catch':return <Catch {...p} ex={ex}/>;case'speak':return <Speak {...p} ex={ex}/>}};
+const View=(p:P)=>{const {ex}=p;switch(ex.k){case'intro':return <Intro {...p} ex={ex}/>;case'accent':return <Accent {...p} ex={ex}/>;case'hear':case'pick':return <Choice {...p} ex={ex}/>;case'match':return <Match {...p} ex={ex}/>;case'means':return <Means {...p} ex={ex}/>;case'build':return <Build {...p} ex={ex}/>;case'catch':return <Catch {...p} ex={ex}/>;case'speak':return <Speak {...p} ex={ex}/>}};
 
-const name=(e:Ex)=>e.k+('w' in e?e.w.id:'s' in e?e.s.a:'');
+const name=(e:Ex)=>e.k+('alt' in e&&e.alt?'q':'')+('w' in e?e.w.id:'s' in e?e.s.a:'');
 export function Lesson({plan,title,onExit,onFinish,once,unit,colour}:{unit?:string;colour:(unit:string,part:number)=>number;plan:Ex[];title:string;onExit:()=>void;onFinish:(r:Result[],right:number,total:number,first:boolean[])=>void;once?:boolean}){
   const [queue,sq]=useState(plan),[i,si]=useState(0),[fb,sf]=useState<null|{ok:boolean;a?:string;back?:boolean}>(null);
   const log=useRef<Result[]>([]),first=useRef<boolean[]>([]),over=useRef(false),busy=useRef(false),beat=useRef({at:0,n:0}),tries=useRef(new Map<string,number>()),ex=queue[i];
@@ -116,12 +124,12 @@ export function Lesson({plan,title,onExit,onFinish,once,unit,colour}:{unit?:stri
   };
   const done=(ok:boolean,r:Result[],a?:string)=>{
     log.current.push(...r);
-    const scored=ex.k!=='intro'&&ex.k!=='speak';
+    const scored=ex.k!=='intro'&&ex.k!=='accent'&&ex.k!=='speak';
     if(scored&&i<plan.length)first.current.push(ok);
     if(scored&&!once){if(ok){fx.good(run);setRun(run+1);flip('hop')}else{fx.bad();setRun(0);flip('bump')}}else if(ex.k==='speak'&&r.length)fx.good(2);
     let rq=queue;
     // a miss comes back at the end, with fresh options; no hearts to lose
-    if(!ok&&!once&&(tries.current.get(name(ex))??0)<2){tries.current.set(name(ex),(tries.current.get(name(ex))??0)+1);rq=[...queue,ex.k==='hear'||ex.k==='pick'?q(ex.k,ex.w,ex.opts):ex];sq(rq)}
+    if(!ok&&!once&&(tries.current.get(name(ex))??0)<2){tries.current.set(name(ex),(tries.current.get(name(ex))??0)+1);rq=[...queue,ex.k==='hear'||ex.k==='pick'?q(ex.k,ex.w,ex.opts,ex.alt):ex];sq(rq)}
     if(scored&&!once)sf({ok,a,back:rq!==queue});else if(once&&i%2&&first.current.slice(-2).includes(false))next(queue.slice(0,i+1));else next(rq);
   };
   return <Slot value={slot}><Female value={who.f}><main className={'lesson '+move+' x-'+ex.k}><header><button className="x" aria-label="יציאה מהשיעור" onClick={onExit}><Icon n="x"/></button><div className="bar" role="progressbar" aria-label={title} aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={i}><i style={{width:`${part*100}%`}}/></div>{run>1&&<b className="run" key={run}>{run} ברצף</b>}</header>

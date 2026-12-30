@@ -24,7 +24,7 @@ test('every lesson is solvable and every clip exists',()=>{
     if(e.k==='means'){assert.equal(e.opts.length,3);assert.ok(e.opts.includes(e.s.g))}
     if(e.k==='build')for(const t of e.s.t)assert.ok(e.tiles.some(x=>x.he===t.he));
   }
-  const clips=UNITS.flatMap(u=>[...u.words.flatMap(w=>w.forms.flatMap(f=>f.a)),...u.sents.map(s=>s.a),...u.call.lines.map(l=>l.a)]);
+  const clips=UNITS.flatMap(u=>[...u.words.flatMap(w=>[...w.forms.flatMap(f=>f.a),...(w.q?.a??[])]),...u.sents.map(s=>s.a),...u.call.lines.map(l=>l.a)]);
   for(const c of clips)assert.ok(existsSync(`public/audio/${c}.mp3`),c);
   assert.equal(placement(3).length,6);assert.equal(review([...WORDS.keys()]).length,12);
 });

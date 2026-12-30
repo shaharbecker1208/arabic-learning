@@ -1,7 +1,8 @@
 import {UNITS,WORDS,half,type Item,type Sent,type Unit} from './content.ts';
 export type Ex=
  |{k:'intro';w:Item}
- |{k:'hear'|'pick';w:Item;opts:Item[]}
+ |{k:'hear'|'pick';w:Item;opts:Item[];alt?:boolean}   // alt: said with a q, as in the villages
+ |{k:'accent';w:Item}
  |{k:'match';ws:Item[]}
  |{k:'means';s:Sent;opts:string[]}
  |{k:'build';s:Sent;tiles:{he:string;id:number}[]}
@@ -14,7 +15,7 @@ function others(w:Item,pool:Item[],n:number){
   for(const x of [...shuffle(pool),...shuffle(all())]){if(o.length===n)break;if(seen.has(x.forms[0].g)||x.id===w.id)continue;seen.add(x.forms[0].g);o.push(x)}
   return o;
 }
-export const q=(k:'hear'|'pick',w:Item,pool:Item[]):Ex=>({k,w,opts:shuffle([w,...others(w,pool,3)])});
+export const q=(k:'hear'|'pick',w:Item,pool:Item[],alt=false):Ex=>({k,w,alt,opts:shuffle([w,...others(w,pool,3)])});
 const bare=(s:string)=>s.replace(/[.,?!]/g,'');
 const means=(s:Sent,pool:Sent[]):Ex=>({k:'means',s,opts:shuffle([s.g,...shuffle([...new Set(pool.map(x=>x.g))].filter(g=>g!==s.g)).slice(0,2)])});
 function build(s:Sent,u:Unit):Ex{
@@ -30,9 +31,11 @@ export function lesson(u:Unit,stop:number):Ex[]{
   const h=half(u);
   if(stop<2){
     const ws=stop?u.words.slice(h):u.words.slice(0,h),pool=stop?u.words:ws,o:Ex[]=[];
-    ws.forEach((w,i)=>{o.push({k:'intro',w},q('hear',w,pool));if(i>1)o.push(q(i%2?'pick':'hear',ws[i-2],pool))});
+    let told=false;
+    ws.forEach((w,i)=>{o.push({k:'intro',w});if(w.q&&!told&&u.id==='where'){told=true;o.push({k:'accent',w})}o.push(q('hear',w,pool));if(i>1)o.push(q(i%2?'pick':'hear',ws[i-2],pool))});
     o.push({k:'match',ws:shuffle(ws).slice(0,5)});
     shuffle(ws).slice(0,3).forEach((w,i)=>o.push(q(i%2?'hear':'pick',w,pool)));
+    ws.filter(w=>w.q).forEach(w=>o.push(q('hear',w,pool,true)));
     return o;
   }
   if(stop===2){
