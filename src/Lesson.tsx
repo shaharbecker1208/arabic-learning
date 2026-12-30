@@ -17,9 +17,8 @@ const Slot=createContext<HTMLElement|null>(null),Female=createContext(false);
 const useVoice=(ex:Ex)=>{const f=useContext(Female);return useMemo(()=>(Math.random()<.7?f:!f)?1:0,[ex,f])};
 function Bubble({k,children}:{k:string;children:React.ReactNode}){
   const slot=useContext(Slot),f=useContext(Female),phone=VOICE.get(k)!==(f?'f':'m');
-  return slot&&createPortal(<div className={'say'+(phone?' phone':'')}>{phone&&<small><Icon n="phone"/>מהצד השני של הטלפון</small>}{children}</div>,slot);
+  return slot&&createPortal(<div className={'say'+(phone?' phone':'')}>{phone&&<small><Icon n="phone"/>בטלפון</small>}{children}</div>,slot);
 }
-const Murmur=()=><span className="murmur" aria-hidden="true">{[5,9,14,8,16,11,6,13,9,5].map((h,i)=><i key={i} style={{height:h*1.7,animationDelay:i*.07+'s'}}/>)}</span>;
 export function Sound({k,big,auto}:{k:string;big?:boolean;auto?:boolean}){
   useEffect(()=>{if(auto)play(k)},[k,auto]);
   return <div className={'sound'+(big?' big':'')}><button type="button" className="play" aria-label="להשמיע" onClick={()=>play(k)}><Icon n="sound"/></button>
@@ -30,7 +29,7 @@ const Opts=({o,pick,right,on,locked,two}:{two?:boolean;o:{k:string;t:string}[];p
 
 function Intro({ex,onDone}:P&{ex:Extract<Ex,{k:'intro'}>}){
   const {w}=ex,f=useContext(Female),[x,y]=w.forms,k=x.a[f?1:0];
-  return <><Bubble k={k}><p className="ar">{x.he}</p><Sound k={k} auto/></Bubble><h2>מילה חדשה</h2><p className="gloss">{x.g}</p>
+  return <><Bubble k={k}><p className="ar">{x.he}</p><Sound k={k} auto/></Bubble><h2 className="kind">מילה חדשה</h2><p className="gloss">{x.g}</p>
     {y&&<div className="also"><button type="button" className="mini" aria-label="להשמיע" onClick={()=>play(y.a[f?0:1])}><Icon n="sound"/></button><b className="ar sm">{y.he}</b><span>{y.g}</span></div>}
     {w.q&&<div className="also"><button type="button" className="mini" aria-label="להשמיע במבטא של הכפר" onClick={()=>play(w.q!.a[f?1:0])}><Icon n="sound"/></button><b className="ar sm">{w.q.he}</b><span>כך בחלק מהכפרים</span></div>}
     {w.note&&<p className="note">{w.note}</p>}<div className="foot"><button className="go" onClick={()=>onDone(true,[])}>המשך</button></div></>;
@@ -45,7 +44,7 @@ function Accent({ex,onDone}:P&{ex:Extract<Ex,{k:'accent'}>}){
 function Choice({ex,onDone,locked}:P&{ex:Extract<Ex,{k:'hear'|'pick'}>}){
   const [p,sp]=useState<string|null>(null),f=ex.alt&&ex.w.q?{...ex.w.forms[0],...ex.w.q}:ex.w.forms[0],v=useVoice(ex),hear=ex.k==='hear';
   const on=(k:string)=>{sp(k);if(!hear)play(ex.opts.find(o=>o.id===k)!.forms[0].a[v]);onDone(k===ex.w.id,[{id:ex.w.id,ok:k===ex.w.id}],`${f.he} = ${f.g}${ex.alt?`. בעיר: ${ex.w.forms[0].he}`:''}`)};
-  return <>{hear&&<Bubble k={f.a[v]}>{locked?<p className="ar">{f.he}</p>:<Murmur/>}<Sound k={f.a[v]} auto/></Bubble>}<h2>{ex.alt?'והפעם במבטא של הכפר. מה שמעת?':hear?'מה שמעת?':`איך אומרים "${f.g}"?`}</h2>
+  return <>{hear&&<Bubble k={f.a[v]}>{locked?<p className="ar">{f.he}</p>:null}<Sound k={f.a[v]} auto/></Bubble>}<h2>{ex.alt?'והפעם במבטא של הכפר. מה שמעת?':hear?'מה שמעת?':`איך אומרים "${f.g}"?`}</h2>
     <Opts two locked={locked} right={ex.w.id} pick={p} o={ex.opts.map(o=>({k:o.id,t:hear?o.forms[0].g:o.forms[0].he}))} on={on}/></>;
 }
 /** Pairs can start from either side. Every tap answers back: chosen, a pair, or not a pair. */
@@ -60,7 +59,7 @@ function Match({ex,onDone,locked}:P&{ex:Extract<Ex,{k:'match'}>}){
     else{miss.current.add(snd.id);fx.bad();sb([snd.id,mean.id]);setTimeout(()=>sb(null),650)}
   };
   const cls=(side:0|1,w:Item)=>done.includes(w.id)?'paired':bad?.[side]===w.id?'bad':'';
-  const say=bad?'זה לא זוג. אפשר לנסות שוב.':sel?(sel.side===0?'נבחר צליל. מה הפירוש שלו?':`נבחר: ${sel.w.forms[0].g}. איזה צליל זה?`):last?`נכון: ${last.forms[0].he} = ${last.forms[0].g}`:'בוחרים צליל, ואז את הפירוש שלו.';
+  const say=bad?'זה לא זוג. אפשר לנסות שוב.':sel?(sel.side===0?'נבחר צליל. מה הפירוש שלו?':`נבחר: ${sel.w.forms[0].g}. איזה צליל זה?`):last?`נכון: ${last.forms[0].he} = ${last.forms[0].g}`:'';
   const btn=(side:0|1,w:Item,label:string|undefined,body:React.ReactNode)=><button key={w.id} disabled={locked||done.includes(w.id)} aria-pressed={sel?.side===side&&sel.w.id===w.id} className={cls(side,w)} aria-label={label} onClick={()=>tap(side,w)}>{body}</button>;
   return <><h2>להתאים כל צליל לפירוש</h2><p className={'told'+(bad?' no':!sel&&last?' yes':'')} role="status">{!bad&&!sel&&last&&<Icon n="check"/>}<span>{say}</span></p><div className="match"><div>{ex.ws.map((w,i)=>btn(0,w,done.includes(w.id)?`${w.forms[0].he}, הותאם`:`צליל ${i+1}`,done.includes(w.id)?<><Icon n="check"/><span className="ar">{w.forms[0].he}</span></>:<Icon n="sound"/>))}</div>
     <div>{right.map(w=>btn(1,w,undefined,<>{done.includes(w.id)&&<Icon n="check"/>}{w.forms[0].g}</>))}</div></div></>;
@@ -69,13 +68,13 @@ function Means({ex,onDone,locked}:P&{ex:Extract<Ex,{k:'means'}>}){
   const [p,sp]=useState<string|null>(null),[show,ss]=useState(false);
   const ids=ex.s.t.flatMap(t=>t.w?[t.w]:[]);
   const on=(g:string)=>{sp(g);onDone(g===ex.s.g,g===ex.s.g?ids.map(id=>({id,ok:true})):[],`${text(ex.s.t)} = ${ex.s.g}`)};
-  return <><Bubble k={ex.s.a}>{show||locked?<p className="ar sm">{text(ex.s.t)}</p>:<button className="link" onClick={()=>ss(true)}><Murmur/>להציג את המילים</button>}<Sound k={ex.s.a} auto/></Bubble><h2>מה אמרו כאן?</h2>
+  return <><Bubble k={ex.s.a}>{show||locked?<p className="ar sm">{text(ex.s.t)}</p>:<button className="link" onClick={()=>ss(true)}>להציג את המילים</button>}<Sound k={ex.s.a} auto/></Bubble><h2>מה אמרו כאן?</h2>
     <Opts locked={locked} right={ex.s.g} pick={p} o={ex.opts.map(o=>({k:o,t:o}))} on={on}/></>;
 }
 function Build({ex,onDone,locked}:P&{ex:Extract<Ex,{k:'build'}>}){
   const [o,so]=useState<number[]>([]);
   const ok=o.map(i=>ex.tiles[i].he).join('|')===ex.s.t.map(t=>t.he).join('|');
-  return <><Bubble k={ex.s.a}><Murmur/><Sound k={ex.s.a}/></Bubble><h2>להרכיב: "{ex.s.g}"</h2><div className={'line'+(locked?(ok?' good':' bad'):'')}>{o.map(i=><button key={i} disabled={locked} onClick={()=>so(o.filter(x=>x!==i))}>{ex.tiles[i].he}</button>)}</div>
+  return <><Bubble k={ex.s.a}><Sound k={ex.s.a}/></Bubble><h2>להרכיב: "{ex.s.g}"</h2><div className={'line'+(locked?(ok?' good':' bad'):'')}>{o.map(i=><button key={i} disabled={locked} onClick={()=>so(o.filter(x=>x!==i))}>{ex.tiles[i].he}</button>)}</div>
     <div className="tiles">{ex.tiles.map(t=><button key={t.id} disabled={locked||o.includes(t.id)} className={o.includes(t.id)?'used':''} onClick={()=>{so([...o,t.id]);const a=SPOKEN.get(t.he);if(a)play(a[ex.s.v==='f'?1:0])}}>{t.he}</button>)}</div>
     {!locked&&<div className="foot"><button className="go" disabled={!o.length} onClick={()=>onDone(ok,ex.s.t.flatMap(t=>t.w&&ok?[{id:t.w,ok}]:[]),`${text(ex.s.t)} = ${ex.s.g}`)}>בדיקה</button></div>}</>;
 }
@@ -84,7 +83,7 @@ function Catch({ex,onDone,locked}:P&{ex:Extract<Ex,{k:'catch'}>}){
   useEffect(()=>{noise(true);const t=setTimeout(()=>play(ex.s.a),900);return()=>{clearTimeout(t);noise(false)}},[ex]);
   useEffect(()=>{if(locked)noise(false)},[locked]);
   const ok=p.length===ex.ans.length&&p.every(x=>ex.ans.includes(x));
-  return <><h2>מהרעש של האוטובוס: אילו מילים נשמעו?</h2><p className="hint">{ex.ans.length===1?'מילה אחת':`${ex.ans.length} מילים`}. לא צריך להבין הכול.</p><Bubble k={ex.s.a}>{locked?<p className="ar sm">{text(ex.s.t)}</p>:<Murmur/>}<Sound k={ex.s.a}/></Bubble>
+  return <><h2>אילו מילים נשמעו?</h2><p className="hint">{ex.ans.length===1?'מילה אחת':`${ex.ans.length} מילים`}</p><Bubble k={ex.s.a}>{locked?<p className="ar sm">{text(ex.s.t)}</p>:null}<Sound k={ex.s.a}/></Bubble>
     <div className="opts chips">{ex.opts.map(x=><button key={x.id} disabled={locked} aria-pressed={p.includes(x.id)} className={locked?(ex.ans.includes(x.id)?'good':p.includes(x.id)?'bad':''):''} onClick={()=>sp(p.includes(x.id)?p.filter(y=>y!==x.id):[...p,x.id])}>{x.g}</button>)}</div>
     {!locked&&<div className="foot"><button className="go" disabled={!p.length} onClick={()=>onDone(ok,ex.ans.map(id=>({id,ok:p.includes(id)})),`${text(ex.s.t)} = ${ex.s.g}`)}>בדיקה</button></div>}</>;
 }
@@ -103,11 +102,11 @@ function Speak({ex,onDone}:P&{ex:Extract<Ex,{k:'speak'}>}){
     }catch{se('אין גישה למיקרופון. אפשר לאשר אותו בהגדרות הדפדפן, או פשוט לומר בקול ולהמשיך.')}
   };
   const both=async()=>{await play(ex.a);if(gone.current)return;me.current=new Audio(mine);me.current.play().catch(()=>{})};
-  return <><Bubble k={ex.a}><p className="ar sm">{ex.he}</p><Sound k={ex.a} auto/></Bubble><h2>עכשיו בקול שלך</h2><p className="gloss">{ex.g}</p>
+  return <><Bubble k={ex.a}><p className="ar sm">{ex.he}</p><Sound k={ex.a} auto/></Bubble><h2>עכשיו בקול שלך</h2><p>{ex.g}</p>
     <div className="rec">{rec?<button className="mic on" onClick={()=>rec.stop()}><Icon n="stop"/>סיום הקלטה</button>:<button className="mic" onClick={start}><Icon n="mic"/>{mine?'להקליט שוב':'להקליט אותי'}</button>}
       {mine&&!rec&&<button className="mic" onClick={both}><Icon n="sound"/>להשוות</button>}</div>
     <p className="hint" role="status">{err||(mine?'קודם המקור, ואז ההקלטה שלך. ההקלטה נשארת במכשיר ונמחקת מיד.':'')}</p>
-    <div className="foot two"><button className="ghost" onClick={()=>onDone(true,[])}>אי אפשר לדבר עכשיו</button><button className="go" onClick={()=>onDone(true,ex.ids.map(id=>({id,ok:true})))}>אמרתי</button></div></>;
+    <div className="foot two"><button className="link" onClick={()=>onDone(true,[])}>לא עכשיו</button><button className="go" onClick={()=>onDone(true,ex.ids.map(id=>({id,ok:true})))}>אמרתי</button></div></>;
 }
 const View=(p:P)=>{const {ex}=p;switch(ex.k){case'intro':return <Intro {...p} ex={ex}/>;case'accent':return <Accent {...p} ex={ex}/>;case'hear':case'pick':return <Choice {...p} ex={ex}/>;case'match':return <Match {...p} ex={ex}/>;case'means':return <Means {...p} ex={ex}/>;case'build':return <Build {...p} ex={ex}/>;case'catch':return <Catch {...p} ex={ex}/>;case'speak':return <Speak {...p} ex={ex}/>}};
 
