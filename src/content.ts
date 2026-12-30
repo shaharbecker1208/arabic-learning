@@ -1,0 +1,12 @@
+import raw from './content.json';
+export type Form={he:string;g:string;a:[string,string]};
+export type Item={id:string;note:string;alias:string[];forms:Form[]};
+export type Tok={he:string;g:string;w?:string;p?:string};
+export type Sent={t:Tok[];g:string;a:string};
+export type Line=Sent&{s:string;v:string};
+export type Unit={id:string;title:string;sub:string;words:Item[];sents:Sent[];call:{title:string;scene:string;q:string;opts:string[];lines:Line[]}};
+export const UNITS=raw as unknown as Unit[];
+export const WORDS=new Map(UNITS.flatMap(u=>u.words.map(w=>[w.id,w] as const)));
+export const STOPS=['מילים ראשונות','עוד מילים','משפטים','לדבר','השיחה'];
+export const text=(t:Tok[])=>t.map(x=>x.he+(x.p||'')).join(' ');
+export const half=(u:Unit)=>Math.ceil(u.words.length/2);

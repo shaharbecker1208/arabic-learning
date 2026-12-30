@@ -1,0 +1,45 @@
+"""content.py -> src/content.json + tools/audio.json + docs/verification.md.  Usage: build.py SRC_DIR"""
+import json,sys,os,hashlib,re
+H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
+from content import U,GLOSS,CHECKED,REVIEW
+from phon import hebrew,he_word
+import verify
+G={};aud={}
+for u in U:
+    for id,forms,note,al in u['words']:
+        for f,g in forms: G.setdefault(f,(g,id))
+for k,g in GLOSS.items(): G.setdefault(k,(g,None))
+def clip(t,v):
+    k=hashlib.md5((v+t).encode()).hexdigest()[:10];aud[k]=[v,t];return k
+W=r"[A-Za-z0-9'$]+"
+def toks(t):
+    ws=re.findall(W+r"|[^A-Za-z0-9'$\s]+",t);o=[];i=0
+    while i<len(ws):
+        if not re.match(W,ws[i]):
+            o[-1]['p']=ws[i];i+=1;continue
+        for n in (2,1):
+            k=' '.join(ws[i:i+n])
+            if k in G: break
+        else: raise SystemExit(f'no gloss: {ws[i]} in {t}')
+        g,id=G[k];o.append({'he':hebrew(k),'g':g,**({'w':id} if id else {})});i+=n
+    return o
+out=[];md=[];cnt={'ok':0,'rev':0}
+for u in U:
+    ws=[]
+    for id,forms,note,al in u['words']:
+        ws.append(dict(id=id,note=note,alias=al,forms=[dict(he=hebrew(f),g=g,a=[clip(f,'m'),clip(f,'f')]) for f,g in forms]))
+        for f,g in forms:
+            src=CHECKED.get(f)
+            if not src and f not in REVIEW:
+                r=[verify.chk(t) for t in f.split()];src=r[0] and f'{r[0][0]} {r[0][2][:50]}'
+            cnt['ok' if src else 'rev']+=1
+            md.append(f"| {hebrew(f)} | {f} | {g} | {(src or '**לבדיקת דובר/ת**').replace('|','/')} |")
+    c=u['call']
+    out.append(dict(id=u['id'],title=u['title'],sub=u['sub'],words=ws,
+      sents=[dict(t=toks(t),g=g,a=clip(t,v)) for t,g,v in u['sents']],
+      call=dict(title=c['title'],scene=c['scene'],q=c['q'],opts=c['opts'],lines=[dict(s=s,v=v[0],t=toks(t),g=g,a=clip(t,v)) for s,v,t,g in c['lines']])))
+R=os.path.dirname(H);os.makedirs(R+'/src',exist_ok=True);os.makedirs(R+'/docs',exist_ok=True)
+json.dump(out,open(R+'/src/content.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump(aud,open(H+'/audio.json','w'),ensure_ascii=False,indent=0)
+open(R+'/docs/verification.md','w').write('# אימות אוצר המילים\n\nמקורות: Maknuune (לקסיקון הניב הפלסטיני, WANLP 2022) ורשימת השכיחויות של Tfaddalu (CC BY 4.0).\nההתאמה מאשרת שהמילה קיימת בניב. היא לא מחליפה בדיקה של דובר/ת ילידי/ת, במיוחד למשפטים ולהקלטות.\n\n| עברית | פונטי | תרגום | מקור |\n|---|---|---|---|\n'+'\n'.join(md)+'\n')
+print(len(aud),'clips',cnt,sum(len(u['words']) for u in U),'words')

@@ -1,0 +1,17 @@
+import type {SupabaseClient,Session} from '@supabase/supabase-js';
+import {merge,type State} from './state.ts';
+const url=import.meta.env.VITE_SUPABASE_URL as string|undefined,key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string|undefined;
+export const enabled=!!(url&&key);
+let c:Promise<SupabaseClient>|null=null;
+export const client=()=>c??=import('@supabase/supabase-js').then(m=>m.createClient(url!,key!));
+export type {Session};
+/** Read, merge, write. Safe to call from several devices: merge never drops progress. */
+export async function push(local:State,uid:string):Promise<State>{
+  const s=await client(),{data,error}=await s.from('learner_state').select('state').eq('user_id',uid).maybeSingle();
+  if(error)throw error;
+  const m=merge(local,data?.state as State|undefined);
+  const r=await s.from('learner_state').upsert({user_id:uid,state:m,updated_at:new Date().toISOString()});
+  if(r.error)throw r.error;
+  return m;
+}
+export const explain=(m:string)=>/invalid login/i.test(m)?'האימייל או הסיסמה לא נכונים.':/already registered/i.test(m)?'כבר יש חשבון עם האימייל הזה. אפשר להתחבר.':/not confirmed/i.test(m)?'צריך לאשר את האימייל. נשלח אליך קישור.':/at least|weak/i.test(m)?'הסיסמה קצרה או חלשה מדי. לפחות 8 תווים.':/rate limit|seconds/i.test(m)?'יותר מדי ניסיונות. כדאי לחכות כמה דקות.':/fetch|network/i.test(m)?'אין חיבור לרשת כרגע.':'משהו השתבש. אפשר לנסות שוב.';
