@@ -91,6 +91,8 @@ nav{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:center;
 .foot .link{flex:1;text-decoration:none}
 .done .big{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}.done .big b{font-size:var(--s4)}.done .big span{font-size:var(--s1)}
 .rest h2,.hi h1{font-size:var(--s3)}.stops{gap:4px;margin-inline:-16px}.stops a{padding-inline:16px}.x-match .orb{display:none}.hits li:last-child{border:0}.lesson header .x{margin-inline-start:-10px}
+/* the name is something that was said, so the logo is a speech bubble */
+.mark{position:relative;display:inline-block;padding:7px 16px 8px;border-radius:var(--r);background:var(--m);color:#fff;font:400 24px/1.25 var(--f);white-space:nowrap}.mark:after{content:'';position:absolute;inset-inline-start:18px;top:calc(100% - 1px);border:solid transparent;border-width:9px 0 0 13px;border-top-color:var(--m)}[data-part=night] .top .mark{background:#fff;color:var(--m)}[data-part=night] .top .mark:after{border-top-color:#fff}.hero>a.meet,.hero>div.meet{padding-top:20px}.start section .mark{margin-bottom:8px}
 /* Varela Round has one weight. Large text uses it as drawn; only small labels are thickened by the browser. */
 h1,.hero h1,.rider h1,.name,.sign b,.count b,.count span,.s-who p,.coach>b,.first .ar,.big b,.gloss,.ar{font-weight:400!important}
 @media(prefers-reduced-motion:reduce){.run i{display:none}*,:before,:after{animation:none!important;transition:none!important}}
