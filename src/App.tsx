@@ -23,7 +23,7 @@ const cover=(from:string,to:string,then:()=>void)=>{
 };
 const doneIn=(s:State,id:string)=>[0,1,2,3,4].filter(i=>s.done[`${id}-${i}`]).length;
 const met=(s:State)=>UNITS.filter(u=>doneIn(s,u.id)===5).length;
-const Mark=()=><span className="mark">Arabic Learning</span>;
+const Mark=()=><span className="mark">שו קאל?</span>;
 
 export const App=()=><><Main/><Slides/></>;
 function Main(){
@@ -70,7 +70,7 @@ function Start({onDone,login}:{onDone:(n:number,ok:string[])=>void;login:()=>voi
   const [max,sm]=useState<number|null>(null),t=useMemo(()=>placement(max??0),[max]);
   const [r,sr]=useState<null|{n:number;ok:string[]}>(null);
   const [hi,shi]=useState(true),[woke,sw]=useState(false),talk=!!usePlaying(),um=PEOPLE.smalltalk;
-  if(hi)return <main className="start hi"><h1>הנה המילה הראשונה שלך</h1><button className={'first'+(woke?' on':'')} onClick={()=>{sw(true);play(FIRST.a)}}><span className="ar">{FIRST.he}</span><span>{woke?`משמעותה: ${FIRST.g}`:'נגיעה, ושומעים'}</span>{woke&&<small>בחלק מהכפרים: {FIRST.q}</small>}</button>
+  if(hi)return <main className="start hi"><h1>הנה המילה הראשונה שלך</h1><button className={'first'+(woke?' on':'')} onClick={()=>{sw(true);play(FIRST.qa)}}><span className="ar">{FIRST.q}</span><span>{woke?`משמעותה: ${FIRST.g}`:'נגיעה, ושומעים'}</span>{woke&&<small>בעיר הק' נעלמת: {FIRST.he}</small>}</button>
     <div className={'peek'+(woke?' on':'')}><Face p={um} talk={talk}/></div><div className="up"><button className={'go'+(woke?' on':'')} onClick={()=>slide({k:'stop',over:'עלינו',title:'הדלתות נסגרות',open:{over:'יאללה',title:'הדלתות נפתחות'}},()=>shi(false))}>{woke?'לעלות לאוטובוס':'לדלג'}</button></div></main>;
   if(r)return <main className="start"><Crowd/><section><h1>{r.n?`מתחילים מתחנה ${r.n+1}: ${UNITS[r.n].title}`:'מתחילים מהתחנה הראשונה'}</h1><p>{PEOPLE[UNITS[r.n].id].name} כבר באוטובוס. {r.n?'הנוסעים מהתחנות הקודמות מחכים גם הם, ומילים שלהם יחזרו בחזרות.':'בכל שיעור כמה דקות, ועם כל שיעור הפנים מקבלים צבע.'}</p><button className="go" onClick={()=>onDone(r.n,r.ok)}>לדרך</button></section></main>;
   if(max)return <Lesson once colour={()=>0} plan={t.map(x=>x.ex)} title="בדיקת רמה" onExit={()=>sm(null)} onFinish={(_,__,___,first)=>{let n=0;while(n<max&&t.every((x,i)=>x.unit!==n||first[i]))n++;sr({n:Math.min(n,UNITS.length-1),ok:t.flatMap((x,i)=>first[i]&&x.ex.k==='hear'?[x.ex.w.id]:[])})}}/>;
@@ -94,7 +94,7 @@ function Home({s}:{s:State}){
        :<><div className="meet"><h1 className="long">כולם מוכרים</h1><p>אפשר לחזור לשיחות, הפעם עם רעש של אוטובוס.</p></div><div className="who"><Face p={PEOPLE.smalltalk}/></div><div className="act"><a className="go ride" href="#/calls">לחזור על השיחות</a></div></>}</section>
     <main className="rest"><h2>{m===10?'כל האוטובוס כבר מוכר לך':m?NUM[m]??`${m} נוסעים כבר לא זרים לך`:'שאר הנוסעים עוד זרים'}</h2>
       <div className="gauges"><div><span>{all}% מהמילים בשיחות מוכרות</span><div className="bar"><i style={{width:all+'%'}}/></div></div><div><span>{today>=GOAL?'היעד היומי הושלם':`${today} מתוך ${GOAL} נקודות היום`}</span><div className="bar"><i style={{width:Math.min(today/GOAL*100,100)+'%'}}/></div></div></div>
-      <div className="seats">{UNITS.filter(u=>u!==n?.u).map(u=>{const d=doneIn(s,u.id),p=PEOPLE[u.id],open=d>0;return <a key={u.id} href={'#/p/'+u.id} className={'seat'+(d===5?' met':open?' open':'')}><span className="pane" style={{viewTransitionName:'p-'+u.id}}><Face p={p} colour={d/5} ghost={!open}/></span><b>{open?p.name:'עוד זר'}</b><small>{u.title}</small></a>})}</div><Colours/></main></div>;
+      <div className="seats">{UNITS.filter(u=>u!==n?.u).map(u=>{const d=doneIn(s,u.id),p=PEOPLE[u.id],open=d>0;return <a key={u.id} href={'#/p/'+u.id} className={'seat'+(d===5?' met':open?' open':'')}><span className="pane" style={{viewTransitionName:'p-'+u.id}}><Face p={p} colour={d/5} ghost={!open}/></span><b>{open?p.name:'עוד זר'}</b><small>{u.title}</small></a>})}</div><Fonts/></main></div>;
 }
 function Rider({u,s}:{u:Unit;s:State}){
   const p=PEOPLE[u.id],d=doneIn(s,u.id),next=[0,1,2,3,4].find(i=>!s.done[`${u.id}-${i}`]);
@@ -149,6 +149,6 @@ function Me({ses,sync,s,out,recover,onRecovered}:{ses:Session|null;sync:string;s
       <h2>אותה מילה, כמה מבטאים</h2><p>בעיר הק' נעלמת: "{FIRST.he}". בחלק מהכפרים ואצל דרוזים היא נשארת: "{FIRST.q}". אצל בדואים היא הופכת לג' קשה: "{FIRST.b}". המשמעות זהה, מה הוא אמר?</p>
       <h2>על התוכן</h2><p>הניב הוא פלסטיני עירוני. המילים נבדקו מול <a href="https://aclanthology.org/2022.wanlp-1.13">Maknuune</a>, לקסיקון אקדמי של הניב, ומול <a href="https://tfaddalu.com/tools/palestinian-arabic-frequency-list">רשימת השכיחויות של Tfaddalu</a> (CC BY 4.0). המשפטים נכתבו לאתר, והקולות ממוחשבים: המודלים <a href="https://huggingface.co/OpenVoiceOS/phoonnx_ar-SA_dii_espeak">dii</a> ו־<a href="https://huggingface.co/OpenVoiceOS/phoonnx_ar-SA_miro_espeak_V2">miro</a> של OpenVoiceOS ו־TigreGotico. ההקלטות ברישיון <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, לשימוש לא מסחרי. דובר או דוברת ילידיים עוד לא עברו עליהם.</p></section></main>;
 }
-/** On trial while the palette is being chosen. */
-const Colours=()=>{const [c,sc]=useState(()=>document.documentElement.dataset.p||'1');return <div className="try3"><span>צבעי האתר</span>{[['1','שזיף','#7b2d5b'],['2','חימר','#b5451b'],['3','פחם וצהוב','linear-gradient(90deg,#fdc010 50%,#2b3647 50%)']].map(([k,t,b])=><button key={k} aria-label={t} aria-pressed={c===k} style={{background:b}} onClick={()=>{document.documentElement.dataset.p=k;try{localStorage.setItem('elkhat-p',k)}catch{}sc(k)}}/>)}</div>};
+/** On trial while the typeface is being chosen. */
+const Fonts=()=>{const [c,sc]=useState(()=>document.documentElement.dataset.f||'1');return <div className="tryf"><span>הפונט באתר</span>{[['1','Rubik','Rubik Variable'],['2','Heebo','Heebo Variable'],['3','Assistant','Assistant Variable'],['4','Varela','Varela Round'],['5','Plex','IBM Plex Sans Hebrew']].map(([k,t,f])=><button key={k} aria-pressed={c===k} style={{fontFamily:`'${f}'`}} onClick={()=>{document.documentElement.dataset.f=k;try{localStorage.setItem('elkhat-f',k)}catch{}sc(k)}}>{t}</button>)}</div>};
 const Sounds=()=>{const [on,so]=useState(fx.fxOn);return <label className="switch"><input type="checkbox" checked={on} onChange={e=>{fx.setFx(e.target.checked);so(e.target.checked);if(e.target.checked)fx.good()}}/>צלילי משחק</label>};
