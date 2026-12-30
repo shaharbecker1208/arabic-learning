@@ -15,6 +15,9 @@ export function streak(days:Record<string,number>,now=new Date()):number{
   let n=0;while(days[dayKey(d)]){n++;d.setDate(d.getDate()-1)}
   return n;
 }
+/** XP: one for each right answer, two from the fifth in a row; ten for finishing, five more for no mistakes. */
+export const answerXp=(run:number)=>run>=5?2:1;
+export const LESSON_XP=10,PERFECT_XP=5;
 export const xp=(s:State)=>Object.values(s.days).reduce((a,b)=>a+b,0);
 export const known=(s:State,id?:string)=>!!id&&(s.words[id]?.b??0)>0;
 export const dueWords=(s:State,now=Date.now())=>Object.keys(s.words).filter(k=>s.words[k].due<=now).sort((a,b)=>s.words[a].due-s.words[b].due);

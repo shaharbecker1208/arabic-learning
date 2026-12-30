@@ -21,7 +21,7 @@ def toks(t):
             k=' '.join(ws[i:i+n])
             if k in G: break
         else: raise SystemExit(f'no gloss: {ws[i]} in {t}')
-        g,id=G[k];o.append({'he':hebrew(k),'g':g,**({'w':id} if id else {})});i+=n
+        g,id=G[k];o.append({'he':hebrew(k),'g':g,**({'w':id} if id else {'a':[clip(k,'m'),clip(k,'f')]})});i+=n
     return o
 clip('$uu 2aal?','f');clip('$uu qaal?','f');clip('$uu gaal?','f')   # the first word, on the opening screen: FIRST in src/content.ts
 out=[];md=[];cnt={'ok':0,'rev':0}

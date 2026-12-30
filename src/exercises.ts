@@ -5,7 +5,7 @@ export type Ex=
  |{k:'accent';w:Item}
  |{k:'match';ws:Item[]}
  |{k:'means';s:Sent;opts:string[]}
- |{k:'build';s:Sent;tiles:{he:string;id:number}[]}
+ |{k:'build';s:Sent;tiles:{he:string;id:number}[]}   // id is the tile's place in the shuffled list
  |{k:'catch';s:Sent;opts:{id:string;g:string}[];ans:string[]}
  |{k:'speak';he:string;g:string;a:string;ids:string[]};
 export const shuffle=<T,>(a:T[]):T[]=>{const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
@@ -20,7 +20,7 @@ const bare=(s:string)=>s.replace(/[.,?!]/g,'');
 const means=(s:Sent,pool:Sent[]):Ex=>({k:'means',s,opts:shuffle([s.g,...shuffle([...new Set(pool.map(x=>x.g))].filter(g=>g!==s.g)).slice(0,2)])});
 function build(s:Sent,u:Unit):Ex{
   const own=s.t.map(t=>t.he),ex=shuffle(u.words.map(w=>w.forms[0].he).filter(h=>!own.includes(h))).slice(0,2);
-  return {k:'build',s,tiles:shuffle([...own,...ex].map((he,id)=>({he,id})))};
+  return {k:'build',s,tiles:shuffle([...own,...ex]).map((he,id)=>({he,id}))};
 }
 function caught(s:Sent,u:Unit):Ex|null{
   const ans=[...new Set(s.t.map(t=>t.w).filter((x):x is string=>!!x))];if(!ans.length)return null;

@@ -33,3 +33,14 @@ test('lookup finds words the way people spell them',()=>{
     assert.ok(search(t).slice(0,3).some(h=>h.w.id===id),t+' → '+search(t).map(h=>h.w.id));
   assert.equal(search('מכונית כביסה').length,0);
 });
+
+test('a tile puts its own word on the line, and every tile can be heard',async()=>{
+  const {UNITS,SPOKEN}=await import('../src/content.ts'),{lesson}=await import('../src/exercises.ts');
+  for(let n=0;n<20;n++)for(const u of UNITS)for(const e of lesson(u,2))if(e.k==='build'){
+    e.tiles.forEach((t,i)=>{assert.equal(t.id,i);assert.ok(SPOKEN.has(t.he),t.he)});
+    for(const t of e.s.t)assert.ok(e.tiles.some(x=>x.he===t.he));
+  }
+});
+test('xp doubles from the fifth right answer in a row',async()=>{
+  const {answerXp}=await import('../src/state.ts');assert.deepEqual([1,4,5,9].map(answerXp),[1,1,2,2]);
+});

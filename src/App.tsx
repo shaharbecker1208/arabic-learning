@@ -2,7 +2,7 @@ import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {play} from './audio.ts';
 import {FIRST,STOPS,UNITS,WORDS,half,type Unit} from './content.ts';
 import {lesson,placement,review,type Ex} from './exercises.ts';
-import {dayKey,dueWords,empty,GOAL,grade,known,load,merge,save,streak,xp,type State} from './state.ts';
+import {dayKey,dueWords,empty,GOAL,LESSON_XP,PERFECT_XP,grade,known,load,merge,save,streak,xp,type State} from './state.ts';
 import {client,enabled,explain,push,type Session} from './sync.ts';
 import {Lesson,type Result} from './Lesson.tsx';
 import {Call,Heard,share} from './Call.tsx';
@@ -28,7 +28,7 @@ const Mark=()=><span className="mark">שו קאל?</span>;
 export const App=()=><><Main/><Slides/></>;
 function Main(){
   const [s,set]=useState<State>(load),h=useHash(cover),[ses,ss]=useState<Session|null>(null),[sync,sy]=useState<'idle'|'busy'|'ok'|'err'>('idle'),[recover,srec]=useState(false);
-  const [end,se]=useState<null|{xp:number;right:number;total:number;title:string;first:boolean;unit?:string;before:number}>(null),ref=useRef(s);
+  const [end,se]=useState<null|{xp:number;won:number;flawless:boolean;right:number;total:number;title:string;first:boolean;unit?:string;before:number}>(null),ref=useRef(s);
   ref.current=s;
   useEffect(()=>save(s),[s]);
   useEffect(()=>{if(!enabled)return;let off=()=>{};let dead=false;
@@ -40,12 +40,12 @@ function Main(){
   useEffect(()=>{const f=()=>{pushNow()};addEventListener('online',f);return()=>removeEventListener('online',f)},[pushNow]);
   const stamp=useRef(0);
   const update=(f:(x:State)=>State)=>{set(f);clearTimeout(stamp.current);stamp.current=window.setTimeout(pushNow,1200)};
-  const finish=(id:string|null,title:string,r:Result[],right:number,total:number)=>{
-    const gain=10+right,d=dayKey(),was=!!s.days[d],unit=id?.slice(0,id.lastIndexOf('-')),before=unit?doneIn(s,unit):0;
+  const finish=(id:string|null,title:string,r:Result[],right:number,total:number,won=right)=>{
+    const flawless=total>0&&right===total,gain=LESSON_XP+won+(flawless?PERFECT_XP:0),d=dayKey(),was=!!s.days[d],unit=id?.slice(0,id.lastIndexOf('-')),before=unit?doneIn(s,unit):0;
     update(x=>{const words={...x.words};for(const y of r)words[y.id]=grade(words[y.id],y.ok); // in order: a miss that is then fixed ends as known, due soon
 
       return {...x,words,done:id?{...x.done,[id]:x.done[id]??Date.now()}:x.done,days:{...x.days,[d]:(x.days[d]||0)+gain}}});
-    se({xp:gain,right,total,title,first:!was,unit,before});go('/done');
+    se({xp:gain,won,flawless,right,total,title,first:!was,unit,before});go('/done');
   };
   const [,a,b,c]=h.split('/');
   const plan=useMemo<Ex[]>(()=>{if(a==='l'){const u=UNITS.find(u=>u.id===b);return u&&+c<4?lesson(u,+c):[]}if(a==='review-run')return review([...new Set([...dueWords(ref.current),...Object.keys(ref.current.words).sort((x,y)=>ref.current.words[x].b-ref.current.words[y].b)])]);return[]},[h]);
@@ -54,9 +54,9 @@ function Main(){
     const u=UNITS.find(u=>u.id===b);
     const base=u?doneIn(s,u.id):0,near=(part:number)=>Math.min(1,(base+(s.done[`${b}-${c}`]?0:part))/5);
     if(u&&+c===4)return <Call key={h} u={u} s={s} onExit={()=>go('/')} onFinish={ok=>finish(`${b}-4`,u.call.title,ok?[...new Set(u.call.lines.flatMap(l=>l.t.flatMap(t=>t.w&&known(s,t.w)?[t.w]:[])))].map(id=>({id,ok:true})):[],ok?5:0,5)}/>;
-    if(u&&plan.length)return <Lesson key={h} plan={plan} unit={u.id} near={near} title={u.title} onExit={()=>go('/')} onFinish={(r,x,t)=>finish(`${b}-${c}`,u.title,r,x,t)}/>;
+    if(u&&plan.length)return <Lesson key={h} plan={plan} unit={u.id} near={near} title={u.title} onExit={()=>go('/')} onFinish={(r,x,t,_,w)=>finish(`${b}-${c}`,u.title,r,x,t,w)}/>;
   }
-  if(a==='review-run'&&plan.length)return <Lesson key={h} plan={plan} title="חזרה" onExit={()=>go('/review')} onFinish={(r,x,t)=>finish(null,'חזרה',r,x,t)}/>;
+  if(a==='review-run'&&plan.length)return <Lesson key={h} plan={plan} title="חזרה" onExit={()=>go('/review')} onFinish={(r,x,t,_,w)=>finish(null,'חזרה',r,x,t,w)}/>;
   if(a==='done'&&end)return <Done e={end} n={streak(s.days)} s={s}/>;
   const rider=a==='p'&&UNITS.find(u=>u.id===b);
   if(rider)return <Rider u={rider} s={s}/>;
@@ -88,12 +88,12 @@ const NUM=['','כבר הכרת נוסע אחד','כבר הכרת שני נוסע
 function Home({s}:{s:State}){
   const n=nextStop(s),today=s.days[dayKey()]||0,sk=streak(s.days),all=Math.round(UNITS.reduce((a,u)=>a+share(u,s),0)/UNITS.length),m=met(s),w=n&&PEOPLE[n.u.id];
   const legs=n?doneIn(s,n.u.id):0;
-  return <div className="home"><section className="hero"><div className="top"><Mark/><span className="stat"><Icon n="flame"/><b>{sk}</b> {sk===1?'יום':'ימים'}</span><a className="me" href="#/me" aria-label="החשבון שלי"><Icon n="user"/></a></div>
+  return <div className="home"><section className="hero"><div className="top"><Mark/><span className="stat"><Icon n="flame"/><b>{sk}</b> {sk===1?'יום':'ימים'}</span><span className="stat"><b>{xp(s)}</b> XP</span><a className="me" href="#/me" aria-label="החשבון שלי"><Icon n="user"/></a></div>
       {n?<><a className="meet" href={'#/p/'+n.u.id}><h1 className={w!.name.length>6?'long':''}>{w!.name}</h1><p>{w!.tease}</p></a><div className="who" style={{viewTransitionName:'p-'+n.u.id}}><Face p={w!}/></div>
         <div className="act"><small>{STOPS[n.i]}, {n.i+1} מתוך 5</small><div className="legs" role="img" aria-label={`${legs} מתוך 5 הושלמו`}>{[0,1,2,3,4].map(i=><i key={i} className={i<legs?'f':''}/>)}</div><a className="go ride" href={`#/l/${n.u.id}/${n.i}`}>{w!.f?'לשבת לידה':'לשבת לידו'}</a></div></>
        :<><div className="meet"><h1 className="long">כולם מוכרים</h1><p>אפשר לחזור לשיחות, הפעם עם רעש של אוטובוס.</p></div><div className="who"><Face p={PEOPLE.smalltalk}/></div><div className="act"><a className="go ride" href="#/calls">לחזור על השיחות</a></div></>}</section>
     <main className="rest"><h2>{m===10?'הכרת את כל האוטובוס':m?NUM[m]??`כבר הכרת ${m} נוסעים`:'מי עוד באוטובוס'}</h2>
-      <div className="gauges"><div><span>{all}% מהמילים בשיחות מוכרות</span><div className="bar"><i style={{width:all+'%'}}/></div></div><div><span>{today>=GOAL?'היעד היומי הושלם':`${today} מתוך ${GOAL} נקודות היום`}</span><div className="bar"><i style={{width:Math.min(today/GOAL*100,100)+'%'}}/></div></div></div>
+      <div className="gauges"><div><span>{all}% מהמילים בשיחות מוכרות</span><div className="bar"><i style={{width:all+'%'}}/></div></div><div><span>{today>=GOAL?'היעד היומי הושלם':`${today} מתוך ${GOAL} XP היום`}</span><div className="bar"><i style={{width:Math.min(today/GOAL*100,100)+'%'}}/></div></div></div>
       <div className="seats">{UNITS.filter(u=>u!==n?.u).map(u=>{const d=doneIn(s,u.id),p=PEOPLE[u.id],open=d>0;return <a key={u.id} href={'#/p/'+u.id} className={'seat'+(d===5?' met':open?' open':'')}><span className="pane" style={{['--c' as string]:d/5*100+'%',viewTransitionName:'p-'+u.id}}><Face p={p}/></span><b>{p.name}</b><small>{u.title}</small></a>})}</div></main></div>;
 }
 function Rider({u,s}:{u:Unit;s:State}){
@@ -117,15 +117,16 @@ function Review({s}:{s:State}){
     {ks.length>0?<><a className="go" href="#/review-run">{d?'להתחיל חזרה':'לתרגל בכל זאת'}</a><ul className="words">{ks.map(k=>{const w=WORDS.get(k)!;return <li key={k}><button className="mini" aria-label="להשמיע" onClick={()=>play(w.forms[0].a[0])}><Icon n="sound"/></button><span className="ar sm">{w.forms[0].he}</span><span>{w.forms[0].g}</span><i className="str" role="img" aria-label={`חוזק ${s.words[k].b} מתוך 6`}><u style={{width:s.words[k].b/6*100+'%'}}/></i></li>})}</ul></>:<a className="go" href="#/">לשיעור הראשון</a>}</main>;
 }
 const CONF=['#ffffff','var(--t2)','var(--t4)'];
-function Done({e,n,s}:{e:{xp:number;right:number;total:number;title:string;first:boolean;unit?:string;before:number};n:number;s:State}){
+function Done({e,n,s}:{e:{xp:number;won:number;flawless:boolean;right:number;total:number;title:string;first:boolean;unit?:string;before:number};n:number;s:State}){
   const d=e.unit?doneIn(s,e.unit):0,p=e.unit?PEOPLE[e.unit]:null,full=d===5&&e.before<5,[c,sc]=useState(e.before/5);
   useEffect(()=>{const t=setTimeout(()=>sc(d/5),900);return()=>clearTimeout(t)},[d]);
   const u=UNITS.find(u=>u.id===e.unit);
   return <main className={'done'+(full?' full':'')}>{full&&<div className="confetti" aria-hidden="true">{Array.from({length:26},(_,i)=><i key={i} style={{insetInlineStart:`${i*37%100}%`,background:CONF[i%3],width:10+i%3*5,height:18+i%2*8,animationDelay:`${i%7*.09}s`,animationDuration:`${1.8+i%5*.4}s`}}/>)}</div>}
     <header>{full?<><p>נעים להכיר</p><h1 className="name">{p!.name}</h1></>:<h1>{p?`כבר קצת מכירים את ${p.name}`:'החזרה הושלמה'}</h1>}</header>
     {p&&<div className="who" style={{viewTransitionName:'p-'+e.unit}}><Face p={p}/></div>}
-    <section>{p&&<div className="legs" role="img" aria-label={`${d} מתוך 5`}>{[0,1,2,3,4].map(i=><i key={i} className={i<c*5-.01?'f':''}/>)}</div>}{full?<><p className="story">{p!.story}</p><p className="tags">{u!.words.slice(0,4).map(w=><b key={w.id}>{w.forms[0].he}</b>)}</p></>:<div className="big"><div><b>{e.xp}</b><span>נקודות</span></div>{e.total>0&&<div><b>{Math.round(e.right/e.total*100)}%</b><span>בניסיון ראשון</span></div>}<div><b>{n}</b><span>{n===1?'יום ברצף':'ימים ברצף'}</span></div></div>}
-      <p>{e.first?'הרצף היומי נשמר להיום.':`עד עכשיו: ${xp(s)} נקודות.`} {Object.values(s.words).filter(w=>w.b>0).length} מילים כבר מוכרות לך.</p><a className="go" href="#/">חזרה לאוטובוס</a></section></main>;
+    <section>{p&&<div className="legs" role="img" aria-label={`${d} מתוך 5`}>{[0,1,2,3,4].map(i=><i key={i} className={i<c*5-.01?'f':''}/>)}</div>}{full?<><p className="story">{p!.story}</p><p className="tags">{u!.words.slice(0,4).map(w=><b key={w.id}>{w.forms[0].he}</b>)}</p></>:<div className="big"><div><b dir="ltr">+{e.xp}</b><span>XP</span></div>{e.total>0&&<div><b>{Math.round(e.right/e.total*100)}%</b><span>בניסיון ראשון</span></div>}<div><b>{n}</b><span>{n===1?'יום ברצף':'ימים ברצף'}</span></div></div>}
+      <p className="sum"><span>סיום: <b>{LESSON_XP}</b></span><span>תשובות ורצף: <b>{e.won}</b></span>{e.flawless&&<span>בלי טעויות: <b>{PERFECT_XP}</b></span>}</p>
+      <p>{e.first?'הרצף היומי נשמר להיום.':`בסך הכול ${xp(s)} XP.`} {Object.values(s.words).filter(w=>w.b>0).length} מילים כבר מוכרות לך.</p><a className="go" href="#/">חזרה לאוטובוס</a></section></main>;
 }
 
 function Me({ses,sync,s,out,recover,onRecovered}:{ses:Session|null;sync:string;s:State;out:()=>void;recover:boolean;onRecovered:()=>void}){
@@ -136,7 +137,7 @@ function Me({ses,sync,s,out,recover,onRecovered}:{ses:Session|null;sync:string;s
     else{const {error}=await c.auth.signInWithPassword({email,password});if(error)throw error}
   }catch(e){sm(explain((e as Error).message||''))}sb(false)};
   const forgot=async()=>{const email=(document.getElementById('email') as HTMLInputElement).value;if(!email){sm('צריך למלא קודם את האימייל.');return}const {error}=await (await client()).auth.resetPasswordForEmail(email,{redirectTo:location.origin});sm(error?explain(error.message):'אם יש חשבון כזה, נשלח אליו קישור להחלפת סיסמה.')};
-  return <main className="page"><h1>החשבון שלי</h1><div className="big sm"><div><b>{streak(s.days)}</b><span>ימים ברצף</span></div><div><b>{xp(s)}</b><span>נקודות</span></div><div><b>{Object.values(s.words).filter(w=>w.b>0).length}</b><span>מילים מוכרות</span></div></div>
+  return <main className="page"><h1>החשבון שלי</h1><div className="big sm"><div><b>{streak(s.days)}</b><span>ימים ברצף</span></div><div><b>{xp(s)}</b><span>XP</span></div><div><b>{Object.values(s.words).filter(w=>w.b>0).length}</b><span>מילים מוכרות</span></div></div>
     {!enabled?<p className="lead">ההתקדמות נשמרת בדפדפן הזה. סנכרון בין מכשירים יופעל כשהאתר יחובר לחשבון.</p>
     :ses&&!recover?<><p className="lead">מחובר/ת כ־<bdi>{ses.user.email}</bdi>. {sync==='err'?'הסנכרון האחרון לא הצליח. ההתקדמות שמורה כאן, וננסה שוב.':sync==='busy'?'מסנכרן...':'ההתקדמות מסונכרנת.'}</p>
       {ask?<><p>{sync==='err'?'יש התקדמות שעוד לא סונכרנה. ביציאה היא תימחק מהמכשיר הזה.':'ביציאה ההתקדמות תוסר מהמכשיר הזה ותישאר בחשבון.'}</p><button className="ghost" onClick={async()=>{const {error}=await (await client()).auth.signOut({scope:'local'});if(!error)out()}}>לצאת</button> <button className="link" onClick={()=>sa(false)}>ביטול</button></>:<button className="ghost" onClick={()=>sa(true)}>יציאה מהחשבון</button>}</>

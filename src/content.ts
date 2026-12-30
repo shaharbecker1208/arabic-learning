@@ -1,7 +1,7 @@
 import raw from './content.json';
 export type Form={he:string;g:string;a:[string,string]};
 export type Item={id:string;note:string;alias:string[];forms:Form[];/** The same word where qaf is still said as q. */q?:{he:string;a:[string,string]}};
-export type Tok={he:string;g:string;w?:string;p?:string};
+export type Tok={he:string;g:string;/** Only on small words that are not taught on their own. */a?:[string,string];w?:string;p?:string};
 export type Sent={v:string;t:Tok[];g:string;a:string};
 export type Line=Sent&{s:string};
 export type Unit={id:string;title:string;sub:string;words:Item[];sents:Sent[];call:{title:string;scene:string;q:string;opts:string[];lines:Line[]}};
@@ -12,6 +12,8 @@ export const text=(t:Tok[])=>t.map(x=>x.he+(x.p||'')).join(' ');
 export const half=(u:Unit)=>Math.ceil(u.words.length/2);
 /** The word on the opening screen. Swap it for the site's name once that is chosen. */
 export const FIRST={he:'שׁוּ אָאל?',g:'מה הוא אמר?',a:'b7fb3d9f76',q:'שׁוּ קָאל?',qa:'c7b20a2b68',b:'שׁוּ גָאל?',ba:'aa4ffe7ea7'};
+/** The recording of each single word, by its spelling: [man, woman]. */
+export const SPOKEN=new Map<string,[string,string]>(UNITS.flatMap(u=>[...[...u.sents,...u.call.lines].flatMap(s=>s.t.flatMap(t=>t.a?[[t.he,t.a] as [string,[string,string]]]:[])),...u.words.flatMap(w=>w.forms.map(f=>[f.he,f.a] as [string,[string,string]]))]));
 export const UNIT_OF=new Map(UNITS.flatMap(u=>u.words.map(w=>[w.id,u.id] as const)));
 /** Which voice, m or f, speaks each clip. */
 export const VOICE=new Map<string,string>(UNITS.flatMap(u=>[...u.words.flatMap(w=>[...w.forms,...(w.q?[w.q]:[])].flatMap(f=>[[f.a[0],'m'],[f.a[1],'f']] as [string,string][])),...[...u.sents,...u.call.lines].map(s=>[s.a,s.v] as [string,string])]));
