@@ -100,6 +100,7 @@ nav{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:center;
 .match{grid-template-columns:1fr 1fr}.match .ic{width:20px;height:20px}
 .done .link{color:#fff;text-decoration:none;display:grid;place-items:center}
 .about{gap:0}.about details{border-top:1px solid var(--line)}.about summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:600;list-style:none}.about summary::-webkit-details-marker{display:none}.about summary:after{content:'+';font-size:var(--s3);font-weight:400;color:var(--mut)}.about [open] summary:after{content:'−'}.about details>:last-child{padding-bottom:16px}
+.stat{white-space:nowrap;flex:none}@media(max-width:374px){.top{gap:8px;padding-inline:14px}.mark{font-size:22px;gap:6px}.mark svg{width:34px;height:29px}.me{width:44px}}@media(max-height:680px) and (max-width:859px){.hero .who{width:min(62vw,32dvh)}}
 /* Varela Round has one weight. Large text uses it as drawn; only small labels are thickened by the browser. */
 h1,.hero h1,.rider h1,.name,.sign b,.count b,.count span,.s-who p,.coach>b,.first .ar,.big b,.gloss,.ar{font-weight:400!important}
 @media(prefers-reduced-motion:reduce){.run i{display:none}*,:before,:after{animation:none!important;transition:none!important}}

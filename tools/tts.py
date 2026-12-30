@@ -11,6 +11,7 @@ import phon
 from arabic import arabic
 from check import bare,f2
 from piper_tts import PiperVoice,SynthesisConfig
+AGAIN=len(sys.argv)>5   # any fifth argument: try the weak ones again, and replace only what gets better
 W=sys.argv[3];i0,N=map(int,sys.argv[4].split('/'));O=os.path.dirname(H)+'/public/audio';os.makedirs(O,exist_ok=True)
 V={'f':PiperVoice.load(sys.argv[1]),'m':PiperVoice.load(sys.argv[2])}
 R=sherpa_onnx.OfflineRecognizer.from_whisper(encoder=W+'encoder.int8.onnx',decoder=W+'decoder.int8.onnx',tokens=W+'tokens.txt',language='ar',num_threads=1,tail_paddings=800)
@@ -37,10 +38,11 @@ def ways(t):
 LOG=f'{H}/heard-{i0}.json';log=json.load(open(LOG)) if os.path.exists(LOG) else {}
 for k,(vo,t) in list(A.items())[i0::N]:
     p=O+f'/{k}.mp3'
-    if os.path.exists(p): continue
-    random.seed(k);r=SHIFT.get(vo,1);want=bare(arabic(t));end=re.sub(r"[^\w']",'',t);w=ways(t);best=None
-    for n in range(12):
-        x,sr=say(vo[0],w[n%len(w)],r,random.choice((1.15,1.25,1.3)),random.choice((.4,.55,.667)));h=hear(x,sr)
+    old=log.get(k,[1])[0]
+    if os.path.exists(p) and (not AGAIN or old>=.78): continue
+    random.seed(k+('b' if AGAIN else ''));r=SHIFT.get(vo,1);want=bare(arabic(t));end=re.sub(r"[^\w']",'',t);w=ways(t);best=(old,log[k][3]) if AGAIN and k in log else None
+    for n in range(30 if AGAIN else 12):
+        x,sr=say(vo[0],w[n%len(w)],r,random.choice((1.05,1.15,1.3,1.45) if AGAIN else (1.15,1.25,1.3)),random.choice((.3,.4,.55,.667,.8)));h=hear(x,sr)
         q=SequenceMatcher(None,want,bare(h)).ratio()
         if best and q<=best[0]: continue
         tmp=f'/tmp/tts-{i0}.mp3'
@@ -49,4 +51,5 @@ for k,(vo,t) in list(A.items())[i0::N]:
         if best and q<=best[0]: continue
         best=(q,h);os.replace(tmp,p+'.part')
         if q>=.97: break
-    os.replace(p+'.part',p);log[k]=[round(best[0],2),vo,t,best[1]];json.dump(log,open(LOG,'w'),ensure_ascii=False)
+    if os.path.exists(p+'.part'): os.replace(p+'.part',p)
+    log[k]=[round(best[0],2),vo,t,best[1]];json.dump(log,open(LOG,'w'),ensure_ascii=False)
