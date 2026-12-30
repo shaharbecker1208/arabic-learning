@@ -29,7 +29,9 @@ export function Face({p,talk=false}:{p:Person;talk?:boolean}){
   </svg>;
 }
 /** The passenger by the moving window. The bubble slot is filled by the exercise. */
+/** The view from the window: sky, sun or moon, town and rain. Its colours follow the hour, set on <html> in App. */
+export const Outside=()=><div className="out" aria-hidden="true"><i className="orb"/><svg className="city" viewBox="0 0 1200 330" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><g>{[0,600,1200].map(x=><g key={x} transform={`translate(${x})`}><path d="M0 210q75-70 150 0t150 0 150 0 150 0v120H0z" fill="var(--hill)"/><path d="M0 330v-60h40v-50h60v50h50v-70h70v70h60v-36h60v36h60v-60h50v44h70v-30h40v46h40v60z" fill="var(--town)"/><path className="lit" d="M52 236h10v12H52zM76 252h10v12H76zM166 226h10v12h-10zM190 244h10v12h-10zM294 250h10v12h-10zM352 226h10v12h-10zM470 252h10v12h-10zM532 262h10v12h-10z"/></g>)}</g></svg><i className="rain"/></div>;
 export function Stage({p,id,talk,children}:{p:Person;id:string;talk:boolean;children?:React.ReactNode}){
-  return <div className="view"><svg className="city" viewBox="0 0 1200 330" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><g>{[0,600,1200].map(x=><g key={x} transform={`translate(${x})`}><path d="M0 210q75-70 150 0t150 0 150 0 150 0v120H0z" fill="var(--t3)"/><path d="M0 330v-60h40v-50h60v50h50v-70h70v70h60v-36h60v36h60v-60h50v44h70v-30h40v46h40v60z" fill="var(--t4)"/></g>)}</g></svg>
+  return <div className="view"><Outside/>
     <div className="who" style={{viewTransitionName:'p-'+id}}><Face p={p} talk={talk}/></div>{children}</div>;
 }

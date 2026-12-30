@@ -3,11 +3,12 @@ import {play} from './audio.ts';
 import {FIRST,STOPS,UNITS,WORDS,half,type Unit} from './content.ts';
 import {lesson,placement,review,type Ex} from './exercises.ts';
 import {dayKey,dueWords,empty,GOAL,LESSON_XP,PERFECT_XP,grade,known,load,merge,save,streak,xp,type State} from './state.ts';
+import {outside,ride,summed} from './ride.ts';
 import {client,enabled,explain,push,type Session} from './sync.ts';
 import {Lesson,type Result} from './Lesson.tsx';
 import {Call,Heard,share} from './Call.tsx';
 import {PEOPLE} from './people.ts';
-import {Face,usePlaying} from './Face.tsx';
+import {Face,usePlaying,Outside} from './Face.tsx';
 import {go,useHash} from './route.ts';
 import * as fx from './fx.ts';
 import {Slides,slide} from './Slides.tsx';
@@ -30,6 +31,10 @@ function Main(){
   const [s,set]=useState<State>(load),h=useHash(cover),[ses,ss]=useState<Session|null>(null),[sync,sy]=useState<'idle'|'busy'|'ok'|'err'>('idle'),[recover,srec]=useState(false);
   const [end,se]=useState<null|{xp:number;won:number;flawless:boolean;right:number;total:number;title:string;first:boolean;unit?:string;before:number}>(null),ref=useRef(s);
   ref.current=s;
+  // the light outside follows the clock, also when the app was left open
+  const [out,so]=useState(ride);
+  useEffect(()=>{const f=()=>so(x=>{const n=ride();return n.part===x.part&&n.rain===x.rain?x:n}),t=setInterval(f,6e4);addEventListener('visibilitychange',f);return()=>{clearInterval(t);removeEventListener('visibilitychange',f)}},[]);
+  useEffect(()=>{const d=document.documentElement.dataset;d.part=out.part;d.rain=out.rain?'1':'0'},[out]);
   useEffect(()=>save(s),[s]);
   useEffect(()=>{if(!enabled)return;let off=()=>{};let dead=false;
     client().then(c=>{if(dead)return;const {data}=c.auth.onAuthStateChange((e,x)=>{ss(x);if(e==='PASSWORD_RECOVERY'){srec(true);go('/me')}});off=()=>data.subscription.unsubscribe()}).catch(()=>{});
@@ -61,7 +66,7 @@ function Main(){
   const rider=a==='p'&&UNITS.find(u=>u.id===b);
   if(rider)return <Rider u={rider} s={s}/>;
   const tab=a||'';
-  return <div className="shell">{tab==='calls'?<Calls s={s}/>:tab==='heard'?<Lookup s={s} up={update}/>:tab==='review'?<Review s={s}/>:tab==='me'?<Me ses={ses} sync={sync} s={s} recover={recover} onRecovered={()=>srec(false)} out={()=>set(empty())}/>:<Home s={s}/>}
+  return <div className="shell">{tab==='calls'?<Calls s={s}/>:tab==='heard'?<Lookup s={s} up={update}/>:tab==='review'?<Review s={s}/>:tab==='me'?<Me ses={ses} sync={sync} s={s} recover={recover} onRecovered={()=>srec(false)} out={()=>set(empty())}/>:<Home s={s} now={outside(out)}/>}
     <nav aria-label="ניווט ראשי">{([['','bus','האוטובוס'],['calls','phone','שיחות'],['heard','ear','מה שמעתי?'],['review','again','חזרה']] as const).map(([k,i,t])=><a key={k} href={'#/'+k} aria-current={tab===k?'page':undefined}><Icon n={i}/>{t}{k==='review'&&dueWords(s).length>0&&<em>{dueWords(s).length}</em>}</a>)}</nav></div>;
 }
 
@@ -85,15 +90,15 @@ function nextStop(s:State){
   return null;
 }
 const NUM=['','כבר הכרת נוסע אחד','כבר הכרת שני נוסעים'];
-function Home({s}:{s:State}){
+function Home({s,now}:{s:State;now:string}){
   const n=nextStop(s),today=s.days[dayKey()]||0,sk=streak(s.days),all=Math.round(UNITS.reduce((a,u)=>a+share(u,s),0)/UNITS.length),m=met(s),w=n&&PEOPLE[n.u.id];
   const legs=n?doneIn(s,n.u.id):0;
-  return <div className="home"><section className="hero"><div className="top"><Mark/><span className="stat"><Icon n="flame"/><b>{sk}</b> {sk===1?'יום':'ימים'}</span><span className="stat"><b>{xp(s)}</b> XP</span><a className="me" href="#/me" aria-label="החשבון שלי"><Icon n="user"/></a></div>
-      {n?<><a className="meet" href={'#/p/'+n.u.id}><h1 className={w!.name.length>6?'long':''}>{w!.name}</h1><p>{w!.tease}</p></a><div className="who" style={{viewTransitionName:'p-'+n.u.id}}><Face p={w!}/></div>
+  return <div className="home"><section className="hero"><Outside/><div className="top"><Mark/><span className="stat"><Icon n="flame"/><b>{sk}</b> {sk===1?'יום':'ימים'}</span><span className="stat"><b>{xp(s)}</b> XP</span><a className="me" href="#/me" aria-label="החשבון שלי"><Icon n="user"/></a></div>
+      {n?<><a className="meet" href={'#/p/'+n.u.id}><h1 className={w!.name.length>6?'long':''}>{w!.name}</h1><p>{w!.tease}</p><p className="now">{now}</p></a><div className="who" style={{viewTransitionName:'p-'+n.u.id}}><Face p={w!}/></div>
         <div className="act"><small>{STOPS[n.i]}, {n.i+1} מתוך 5</small><div className="legs" role="img" aria-label={`${legs} מתוך 5 הושלמו`}>{[0,1,2,3,4].map(i=><i key={i} className={i<legs?'f':''}/>)}</div><a className="go ride" href={`#/l/${n.u.id}/${n.i}`}>{w!.f?'לשבת לידה':'לשבת לידו'}</a></div></>
        :<><div className="meet"><h1 className="long">כולם מוכרים</h1><p>אפשר לחזור לשיחות, הפעם עם רעש של אוטובוס.</p></div><div className="who"><Face p={PEOPLE.smalltalk}/></div><div className="act"><a className="go ride" href="#/calls">לחזור על השיחות</a></div></>}</section>
     <main className="rest"><h2>{m===10?'הכרת את כל האוטובוס':m?NUM[m]??`כבר הכרת ${m} נוסעים`:'מי עוד באוטובוס'}</h2>
-      <div className="gauges"><div><span>{all}% מהמילים בשיחות מוכרות</span><div className="bar"><i style={{width:all+'%'}}/></div></div><div><span>{today>=GOAL?'היעד היומי הושלם':`${today} מתוך ${GOAL} XP היום`}</span><div className="bar"><i style={{width:Math.min(today/GOAL*100,100)+'%'}}/></div></div></div>
+      <div className="gauges"><div><span>{all}% מהמילים בשיחות מוכרות</span><div className="bar"><i style={{width:all+'%'}}/></div></div><div><span>{today>=GOAL?'היעד היומי הושלם. אפשר לרדת.':`${today} מתוך ${GOAL} XP היום`}</span><div className="bar"><i style={{width:Math.min(today/GOAL*100,100)+'%'}}/></div></div></div>
       <div className="seats">{UNITS.filter(u=>u!==n?.u).map(u=>{const d=doneIn(s,u.id),p=PEOPLE[u.id],open=d>0;return <a key={u.id} href={'#/p/'+u.id} className={'seat'+(d===5?' met':open?' open':'')}><span className="pane" style={{['--c' as string]:d/5*100+'%',viewTransitionName:'p-'+u.id}}><Face p={p}/></span><b>{p.name}</b><small>{u.title}</small></a>})}</div></main></div>;
 }
 function Rider({u,s}:{u:Unit;s:State}){
@@ -126,6 +131,7 @@ function Done({e,n,s}:{e:{xp:number;won:number;flawless:boolean;right:number;tot
     {p&&<div className="who" style={{viewTransitionName:'p-'+e.unit}}><Face p={p}/></div>}
     <section>{p&&<div className="legs" role="img" aria-label={`${d} מתוך 5`}>{[0,1,2,3,4].map(i=><i key={i} className={i<c*5-.01?'f':''}/>)}</div>}{full?<><p className="story">{p!.story}</p><p className="tags">{u!.words.slice(0,4).map(w=><b key={w.id}>{w.forms[0].he}</b>)}</p></>:<div className="big"><div><b dir="ltr">+{e.xp}</b><span>XP</span></div>{e.total>0&&<div><b>{Math.round(e.right/e.total*100)}%</b><span>בניסיון ראשון</span></div>}<div><b>{n}</b><span>{n===1?'יום ברצף':'ימים ברצף'}</span></div></div>}
       <p className="sum"><span>סיום: <b>{LESSON_XP}</b></span><span>תשובות ורצף: <b>{e.won}</b></span>{e.flawless&&<span>בלי טעויות: <b>{PERFECT_XP}</b></span>}</p>
+      {e.total>0&&<p className="dry">{summed(e.right,e.total)}</p>}
       <p>{e.first?'הרצף היומי נשמר להיום.':`בסך הכול ${xp(s)} XP.`} {Object.values(s.words).filter(w=>w.b>0).length} מילים כבר מוכרות לך.</p><a className="go" href="#/">חזרה לאוטובוס</a></section></main>;
 }
 

@@ -6,6 +6,7 @@ import {PEOPLE} from './people.ts';
 import {Stage,usePlaying} from './Face.tsx';
 import * as fx from './fx.ts';
 import {answerXp} from './state.ts';
+import {between as LINES,right} from './ride.ts';
 import {slide,type Slide} from './Slides.tsx';
 import {q,shuffle,type Ex} from './exercises.ts';
 import {Icon} from './Icon.tsx';
@@ -113,7 +114,7 @@ const View=(p:P)=>{const {ex}=p;switch(ex.k){case'intro':return <Intro {...p} ex
 const name=(e:Ex)=>e.k+('alt' in e&&e.alt?'q':'')+('w' in e?e.w.id:'s' in e?e.s.a:'');
 export function Lesson({plan,title,onExit,onFinish,once,unit,near=()=>0}:{unit?:string;near?:(part:number)=>number;plan:Ex[];title:string;onExit:()=>void;onFinish:(r:Result[],right:number,total:number,first:boolean[],xp:number)=>void;once?:boolean}){
   const [queue,sq]=useState(plan),[i,si]=useState(0),[fb,sf]=useState<null|{ok:boolean;a?:string;back?:boolean}>(null);
-  const log=useRef<Result[]>([]),first=useRef<boolean[]>([]),over=useRef(false),busy=useRef(false),won=useRef(0),[got,setGot]=useState({t:0,g:0}),beat=useRef({at:0}),tries=useRef(new Map<string,number>()),ex=queue[i];
+  const log=useRef<Result[]>([]),first=useRef<boolean[]>([]),over=useRef(false),busy=useRef(false),won=useRef(0),[got,setGot]=useState({t:0,g:0}),beat=useRef({at:0,n:Math.floor(Math.random()*3)}),tries=useRef(new Map<string,number>()),ex=queue[i];
   const [slot,setSlot]=useState<HTMLElement|null>(null),[run,setRun]=useState(0),[move,setMove]=useState(''),playing=usePlaying();
   // in a review or a level check, each word is said by the passenger it was learned from
   const uid=unit??UNIT_OF.get('w' in ex?ex.w.id:'ws' in ex?ex.ws[0].id:'')??'basics',who=PEOPLE[uid];
@@ -129,9 +130,9 @@ export function Lesson({plan,title,onExit,onFinish,once,unit,near=()=>0}:{unit?:
   const between=(rq:Ex[]):Slide|null=>{
     if(!fb?.ok)return null; // never interrupt right after a mistake
     const b=beat.current,since=i+1-b.at,left=rq.length-i-1,streaky=!!fb?.ok&&(run===5||run===10);if(left<2||since<4&&!streaky)return null;
-    b.at=i+1;const c=near(part);
+    b.at=i+1;
     if(streaky)return {k:'run',n:run};
-    return {k:'who',unit:uid,line:c>=.8?`עוד רגע מכירים את ${who.name}`:left<=5?'עוד קצת, כמעט הגענו':`כבר קצת מכירים את ${who.name}`};
+    return {k:'who',unit:uid,line:left<=5?LINES[3]:LINES[b.n++%3]};
   };
   const done=(ok:boolean,r:Result[],a?:string)=>{
     log.current.push(...r);
@@ -146,5 +147,5 @@ export function Lesson({plan,title,onExit,onFinish,once,unit,near=()=>0}:{unit?:
   return <Slot value={slot}><Female value={who.f}><main className={'lesson '+move+' x-'+ex.k}><header><button className="x" aria-label="יציאה מהשיעור" onClick={onExit}><Icon n="x"/></button><div className="bar" role="progressbar" aria-label={title} aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={i}><i style={{width:`${part*100}%`}}/></div>{!once&&<b className="run"><span key={got.t}>{got.t}</span> XP{got.g>0&&<i key={'g'+got.t} dir="ltr" aria-hidden="true">+{got.g}</i>}</b>}</header>
     <Stage p={who} id={uid} talk={!!playing&&VOICE.get(playing)===(who.f?'f':'m')}><div className="slot" ref={setSlot} key={i}/></Stage>
     <section key={i} className="ex"><View ex={ex} onDone={done} locked={!!fb}/></section>
-    {fb&&<div className={'fb '+(fb.ok?'good':'bad')} role="status"><div><b>{fb.ok?(run>=5?'איזו אוזן':run>=3?'רצף יפה':'נכון'):'התשובה הנכונה:'}</b>{fb.a&&<p>{fb.a}</p>}</div><button className="go" autoFocus onClick={()=>next()}>המשך</button></div>}</main></Female></Slot>;
+    {fb&&<div className={'fb '+(fb.ok?'good':'bad')} role="status"><div><b>{fb.ok?right(run,i):'התשובה הנכונה:'}</b>{fb.a&&<p>{fb.a}</p>}</div><button className="go" autoFocus onClick={()=>next()}>המשך</button></div>}</main></Female></Slot>;
 }

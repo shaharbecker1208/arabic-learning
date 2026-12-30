@@ -44,3 +44,11 @@ test('a tile puts its own word on the line, and every tile can be heard',async()
 test('xp doubles from the fifth right answer in a row',async()=>{
   const {answerXp}=await import('../src/state.ts');assert.deepEqual([1,4,5,9].map(answerXp),[1,1,2,2]);
 });
+
+test('the view outside follows the clock',async()=>{
+  const {ride,outside,right,summed}=await import('../src/ride.ts');
+  assert.deepEqual([4,6,12,17,21].map(h=>ride(new Date(2026,6,5,h)).part),['night','morning','day','evening','night']);
+  for(let d=1;d<31;d++)assert.equal(ride(new Date(2026,6,d,12)).rain,false);
+  assert.ok(Array.from({length:30},(_,d)=>ride(new Date(2026,0,d+1,12)).rain).includes(true));
+  assert.ok(outside({part:'day',rain:false})&&right(5,0)!==right(4,0)&&summed(3,3)!==summed(1,3));
+});
