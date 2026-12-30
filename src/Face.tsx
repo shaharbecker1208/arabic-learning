@@ -6,14 +6,14 @@ export const usePlaying=()=>useSyncExternalStore(watch,current);
 export function Face({p,talk=false}:{p:Person;talk?:boolean}){
   const s=SKIN[p.skin],d=SHADE[p.skin],h=p.tint,k=p.hair;
   return <svg className={'face'+(talk?' talk':'')} viewBox="0 0 200 220" aria-hidden="true">
-    {k==='scarf'&&<path d="M40 176Q24 28 100 24q76 4 60 152-22 30-60 30t-60-30z" fill='#ffffff'/>}
+    {k==='scarf'&&<path d="M40 176Q24 28 100 24q76 4 60 152-22 30-60 30t-60-30z" fill={p.cloth?`color-mix(in srgb,${p.cloth} 80%,#000)`:'#ffffff'}/>}
     {k==='long'&&<path d="M44 172Q30 30 100 28q70 2 56 144z" fill={h}/>}
     {k==='bun'&&<circle cx="100" cy="24" r="20" fill={h}/>}
     {k==='curly'&&<path d="M48 104q-18-14-6-32-8-22 14-28 4-22 28-18 16-14 32 0 24-4 28 18 22 6 14 28 12 18-6 32z" fill={h}/>}
     <path d="M14 220q4-62 62-70h48q58 8 62 70z" fill={p.shirt}/>
     <path d="M80 126h40v32q-20 20-40 0z" fill={d}/>
     <path d="M56 78q0-44 44-44t44 44v24q0 44-44 46-44-2-44-46z" fill={s}/>
-    {k==='scarf'&&<><path d="M50 96Q46 32 100 32t50 64q2 44-22 62 14-22 14-62-6-34-42-36-36 2-42 36 0 40 14 62-24-18-22-62z" fill='#ece5dc'/><path d="M62 150q38 24 76 0l8 22q-46 26-92 0z" fill='#ece5dc'/></>}
+    {k==='scarf'&&<><path d="M50 96Q46 32 100 32t50 64q2 44-22 62 14-22 14-62-6-34-42-36-36 2-42 36 0 40 14 62-24-18-22-62z" fill={p.cloth??'#ece5dc'}/><path d="M62 150q38 24 76 0l8 22q-46 26-92 0z" fill={p.cloth??'#ece5dc'}/></>}
     {(k==='short'||k==='mustache')&&<path d="M52 80Q44 22 104 24q54 2 44 58l-10 2q-2-20-14-28-32 8-58-2-8 8-8 26z" fill={h}/>}
     {k==='long'&&<path d="M54 84Q52 32 100 32t46 52q-16-28-40-34-22 26-52 34z" fill={h}/>}
     {k==='bun'&&<path d="M53 86Q50 30 100 30t47 56q-10-30-47-32-37 2-47 32z" fill={h}/>}

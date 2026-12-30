@@ -11,7 +11,7 @@ export const STOPS=['מילים ראשונות','עוד מילים','משפטי�
 export const text=(t:Tok[])=>t.map(x=>x.he+(x.p||'')).join(' ');
 export const half=(u:Unit)=>Math.ceil(u.words.length/2);
 /** The word on the opening screen. Swap it for the site's name once that is chosen. */
-export const FIRST={he:'שׁוּ אָאל?',g:'מה הוא אמר?',a:'b7fb3d9f76',q:'שׁוּ קָאל?',qa:'c7b20a2b68',b:'שׁוּ גָאל?',ba:'aa4ffe7ea7'};
+export const FIRST={he:'שׁוּ אָאל?',g:'מה הוא אמר?',a:'1ab5e3e654',q:'שׁוּ קָאל?',qa:'b8a16da4d3',b:'שׁוּ גָאל?',ba:'a4987cbeaf'};
 /** The recording of each single word, by its spelling: [man, woman]. */
 export const SPOKEN=new Map<string,[string,string]>(UNITS.flatMap(u=>[...[...u.sents,...u.call.lines].flatMap(s=>s.t.flatMap(t=>t.a?[[t.he,t.a] as [string,[string,string]]]:[])),...u.words.flatMap(w=>w.forms.map(f=>[f.he,f.a] as [string,[string,string]]))]));
 /** How to read a sign that Hebrew does not have, told once: at the first word that uses it. */

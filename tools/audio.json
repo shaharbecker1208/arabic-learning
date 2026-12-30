@@ -1,1974 +1,3146 @@
 {
-"b7fb3d9f76": [
+"1ab5e3e654": [
 "f",
 "$uu 2aal?"
 ],
-"c7b20a2b68": [
+"b8a16da4d3": [
 "f",
 "$uu qaal?"
 ],
-"aa4ffe7ea7": [
+"a4987cbeaf": [
 "f",
 "$uu gaal?"
 ],
-"add57e50f5": [
+"e473a24444": [
 "m",
 "'aa"
 ],
-"018d6458fd": [
+"ddcc934e2f": [
 "f",
 "'aa"
 ],
-"bd3d2b2bae": [
+"8d46bced20": [
 "m",
 "la2"
 ],
-"0c0cbfed95": [
+"3f4e7feb96": [
 "f",
 "la2"
 ],
-"26c9d5c77d": [
+"857c14f5bf": [
 "m",
 "yalla"
 ],
-"23c1900a53": [
+"84d2f7b961": [
 "f",
 "yalla"
 ],
-"955899e2a1": [
+"4b37ebeb18": [
 "m",
 "Tayyeb"
 ],
-"ffb7a38092": [
+"50635e8f7c": [
 "f",
 "Tayyeb"
 ],
-"fbb1258825": [
+"fa5c248649": [
 "m",
 "maa$i"
 ],
-"23c83518f5": [
+"00d48123c1": [
 "f",
 "maa$i"
 ],
-"34e1d65660": [
+"d62a61cdec": [
 "m",
 "xalaS"
 ],
-"fd419e7586": [
+"0e157159d8": [
 "f",
 "xalaS"
 ],
-"efe7264add": [
+"9d49bdb70d": [
 "m",
 "walla"
 ],
-"4c1f04dd85": [
+"57898f7f86": [
 "f",
 "walla"
 ],
-"bbb7f0f594": [
+"22dd1708ed": [
 "m",
 "ya3ni"
 ],
-"c421c3bafc": [
+"eda59bd121": [
 "f",
 "ya3ni"
 ],
-"ab6c71412a": [
+"3637eff854": [
 "m",
 "7abiibi"
 ],
-"ccc3a18202": [
+"a4f24b99df": [
 "f",
 "7abiibi"
 ],
-"bdca03be9a": [
+"34da5f6a5b": [
 "m",
 "7abiibti"
 ],
-"dcde5598db": [
+"0c8577ff74": [
 "f",
 "7abiibti"
 ],
-"20619ba42d": [
+"0e10862906": [
 "m",
 "tamaam"
 ],
-"d4b92790f3": [
+"a9bb73c9d8": [
 "f",
 "tamaam"
 ],
-"fd5a71e748": [
+"f8aaf2634b": [
 "m",
 "'aa, Tayyeb."
 ],
-"65784e2d1f": [
+"516400a6b7": [
 "f",
 "la2, xalaS."
 ],
-"9aba36b9ae": [
+"769256ff64": [
 "f",
 "yalla, 7abiibi."
 ],
-"a765e35f65": [
+"60b1e0d6ce": [
 "m",
 "walla? tamaam!"
 ],
-"84893f6a20": [
+"95e258c7df": [
 "m",
 "ya3ni, maa$i."
 ],
-"a92559c6d8": [
+"a5e8ba55f7": [
 "m",
 "'aa, 'aa. Tayyeb."
 ],
-"05870aa13d": [
+"87d0d91c5b": [
 "f",
 "maa$i?"
 ],
-"ba891aa1b9": [
+"198e4ab29a": [
 "m",
 "maa$i, 7abiibti. tamaam."
 ],
-"2168eedf8d": [
+"d2b191b204": [
 "f",
 "walla?"
 ],
-"9bc4c99ddd": [
+"e5f2ca60b8": [
 "m",
 "walla. yalla, xalaS."
 ],
-"d5a0ab653e": [
+"76de283643": [
 "m",
 "'aloo"
 ],
-"edd8087863": [
+"87c143c526": [
 "f",
 "'aloo"
 ],
-"0d9b9a344a": [
+"bcfd39d331": [
 "m",
 "mar7aba"
 ],
-"917722238e": [
+"575644c870": [
 "f",
 "mar7aba"
 ],
-"cab27f4e97": [
+"ff21c58339": [
 "m",
 "'ahlan"
 ],
-"b486140183": [
+"7513aed447": [
 "f",
 "'ahlan"
 ],
-"247b59470e": [
+"359f618458": [
 "m",
 "kiifak"
 ],
-"b4744329a7": [
+"fcd91633e2": [
 "f",
 "kiifak"
 ],
-"8715697e81": [
+"c7e1123c31": [
 "m",
 "kiifik"
 ],
-"70ed653d91": [
+"6177386783": [
 "f",
 "kiifik"
 ],
-"2eb2ff64c2": [
+"15a4c53c95": [
 "m",
 "kiif"
 ],
-"597709c46a": [
+"276660da1f": [
 "f",
 "kiif"
 ],
-"050d95edf6": [
+"4ea4567b29": [
 "m",
 "$uu"
 ],
-"4c004d5c13": [
+"6dec009c3b": [
 "f",
 "$uu"
 ],
-"95ffd87d63": [
+"300e0718b2": [
 "m",
 "'axbaarak"
 ],
-"2177ab6cb1": [
+"c9b6e1e1da": [
 "f",
 "'axbaarak"
 ],
-"1b2e35f4d6": [
+"354ced6dd4": [
 "m",
 "'axbaarik"
 ],
-"43de352dd5": [
+"af86cb754e": [
 "f",
 "'axbaarik"
 ],
-"f37d369963": [
+"4120b20801": [
 "m",
 "il7amdilla"
 ],
-"564071d3d6": [
+"463dd81f4a": [
 "f",
 "il7amdilla"
 ],
-"d0da22aae6": [
+"aee1b4fc22": [
 "m",
 "mnii7a"
 ],
-"c4d59fb69f": [
+"7d243a4d23": [
 "f",
 "mnii7a"
 ],
-"e456068ecc": [
+"45893bccc5": [
 "m",
 "mnii7"
 ],
-"a65774a2d5": [
+"991cd7a1db": [
 "f",
 "mnii7"
 ],
-"00033caaf4": [
+"6e0112eba4": [
 "m",
 "mnaa7"
 ],
-"4eca4b2394": [
+"eba2104204": [
 "f",
 "mnaa7"
 ],
-"06dccfe026": [
+"6983f6700d": [
 "m",
 "miin"
 ],
-"641541ef72": [
+"5e6a5c2e15": [
 "f",
 "miin"
 ],
-"58594af202": [
+"95af146def": [
 "m",
 "ma3issalaame"
 ],
-"1d088f32ea": [
+"cf14434010": [
 "f",
 "ma3issalaame"
 ],
-"a4dffeb75b": [
+"9a56a19c4d": [
 "f",
 "'aloo, miin?"
 ],
-"6ae0b67c53": [
+"956457567e": [
 "f",
 "mar7aba, kiifak?"
 ],
-"16a30b08a0": [
+"e05f07555b": [
 "m",
 "$uu 'axbaarik?"
 ],
-"84bbacdda0": [
+"2630737e10": [
 "f",
 "'ana mnii7a, il7amdilla."
 ],
-"5054c8ff3b": [
+"665ca026d3": [
 "m",
 "yalla, ma3issalaame."
 ],
-"e88dbb6d8d": [
+"b416e7f50a": [
 "f",
 "'aloo, mar7aba!"
 ],
-"710ae4564d": [
+"243b69fc74": [
 "m",
 "'ahlan! kiifik?"
 ],
-"4617def394": [
+"7a21c884ce": [
 "f",
 "il7amdilla, mnii7a. kiifak 'inta?"
 ],
-"41cc0616dd": [
+"5fe4fc79c2": [
 "m",
 "tamaam. $uu 'axbaarik?"
 ],
-"1580dd7e4b": [
-"m",
-"kull"
-],
-"0c71c281fa": [
-"f",
-"kull"
-],
-"b02838fae3": [
+"a08fe339c1": [
 "f",
 "kull $i mnii7."
 ],
-"b3aed87e35": [
+"5592a0a76d": [
 "m",
 "Tayyeb, ma3issalaame."
 ],
-"0561667000": [
+"cd72e06719": [
 "f",
 "yalla, ma3issalaame."
 ],
-"44220e2726": [
+"5b0fce27e5": [
 "m",
-"ween"
+"Sabaa7 ilxeer"
 ],
-"1e3cc1cec6": [
+"bd6e5d7dd6": [
 "f",
-"ween"
+"Sabaa7 ilxeer"
 ],
-"ac50af6f54": [
+"f7a5ea0b5d": [
 "m",
-"weenak"
+"Sabaa7 innuur"
 ],
-"7b851d955e": [
+"0540a43920": [
 "f",
-"weenak"
+"Sabaa7 innuur"
 ],
-"71344b17a7": [
+"4f4a797231": [
 "m",
-"weenik"
+"masa lxeer"
 ],
-"275072724e": [
+"0b9a3cc57f": [
 "f",
-"weenik"
+"masa lxeer"
 ],
-"a98bbe7434": [
+"2655188a44": [
 "m",
-"'ana"
+"ya3Tiik il3aafye"
 ],
-"13290ba4f8": [
+"dac886c173": [
 "f",
-"'ana"
+"ya3Tiik il3aafye"
 ],
-"064246434c": [
+"55fddf22e7": [
 "m",
-"'inta"
+"ya3Tiiki l3aafye"
 ],
-"2e8a43d51c": [
+"8092c7e7af": [
 "f",
-"'inta"
+"ya3Tiiki l3aafye"
 ],
-"184a9efc77": [
+"1cd4011014": [
 "m",
-"'inti"
+"'alla y3aafiik"
 ],
-"4a1db28349": [
+"f770cd3b27": [
 "f",
-"'inti"
+"'alla y3aafiik"
 ],
-"748982c41d": [
+"1567105faa": [
 "m",
-"bilbaaS"
+"'alla y3aafiiki"
 ],
-"5be110670e": [
+"4e87254064": [
 "f",
-"bilbaaS"
+"'alla y3aafiiki"
 ],
-"d1e9bf3048": [
+"1202d31522": [
 "m",
-"ilbaaS"
+"tfaDDal"
 ],
-"d2c67b4535": [
+"33d307da56": [
 "f",
-"ilbaaS"
+"tfaDDal"
 ],
-"1e205ab363": [
+"4bcde6b12b": [
 "m",
-"baaS"
+"tfaDDali"
 ],
-"5124c44690": [
+"ba88f21aad": [
 "f",
-"baaS"
+"tfaDDali"
 ],
-"b88439b878": [
+"d46f545825": [
 "m",
-"hoon"
+"ma3le$"
 ],
-"4167ee5cd4": [
+"948ec1426e": [
 "f",
-"hoon"
+"ma3le$"
 ],
-"2479775542": [
+"3a503c4994": [
 "m",
-"biTTarii2"
+"'aasfe"
 ],
-"adefde3b58": [
+"b048d5a350": [
 "f",
-"biTTarii2"
+"'aasfe"
 ],
-"01caa30daf": [
+"879447764d": [
 "m",
-"Tarii2"
+"'aasef"
 ],
-"e178bae39c": [
+"d4b26843cf": [
 "f",
-"Tarii2"
+"'aasef"
 ],
-"95ac8e3f05": [
-"m",
-"biTTariiq"
-],
-"1732bca35a": [
-"f",
-"biTTariiq"
-],
-"eca36459fd": [
-"m",
-"bilbeet"
-],
-"e387edf931": [
-"f",
-"bilbeet"
-],
-"016d0e9d5e": [
-"m",
-"3albeet"
-],
-"884dba7e78": [
-"f",
-"3albeet"
-],
-"c889b203c4": [
-"m",
-"beet"
-],
-"58f7239dd9": [
-"f",
-"beet"
-],
-"18007fdb7c": [
-"m",
-"bi$$uGul"
-],
-"a5de3274a5": [
-"f",
-"bi$$uGul"
-],
-"64a76a2490": [
-"m",
-"$uGul"
-],
-"f99ec6a15e": [
-"f",
-"$uGul"
-],
-"cfe1fac6a8": [
-"m",
-"jaaye"
-],
-"3a5d55e3af": [
-"f",
-"jaaye"
-],
-"63a7ed1495": [
-"m",
-"jaay"
-],
-"6eb99d37e8": [
-"f",
-"jaay"
-],
-"6f66b0e44c": [
-"m",
-"ilma7aTTa"
-],
-"aac4f4cf45": [
-"f",
-"ilma7aTTa"
-],
-"787f39cf99": [
-"m",
-"ma7aTTa"
-],
-"d191f5c63d": [
-"f",
-"ma7aTTa"
-],
-"b73f1d431c": [
-"f",
-"weenak?"
-],
-"03e1419abb": [
-"m",
-"'ana bilbaaS."
-],
-"04b2698e2d": [
-"f",
-"'ana jaaye."
-],
-"628f322a88": [
-"m",
-"'inti bilbeet?"
-],
-"5ad115a698": [
-"f",
-"la2, 'ana bi$$uGul."
-],
-"916190006d": [
-"m",
-"'ana biTTarii2, jaay."
-],
-"33a5d34ee8": [
-"f",
-"'aloo, weenak?"
-],
-"a09951328c": [
-"m",
-"'ana bilbaaS, jaay."
-],
-"e283a84fbd": [
-"m",
-"ba3dak"
-],
-"59bf3d4396": [
-"f",
-"ba3dak"
-],
-"b73bfeb3fd": [
-"f",
-"ba3dak biTTarii2?"
-],
-"a9a421c7c0": [
-"m",
-"'aa, biTTarii2. 'inti bilbeet?"
-],
-"7b9d786cb4": [
-"f",
-"la2, bi$$uGul."
-],
-"840ff18991": [
-"m",
-"Tayyeb, maa$i. yalla."
-],
-"3b4358143f": [
-"m",
-"halla2"
-],
-"3ff54da486": [
-"f",
-"halla2"
-],
-"e860917381": [
-"m",
-"ba3d"
-],
-"54020033a6": [
-"f",
-"ba3d"
-],
-"8768963829": [
-"m",
-"ba3deen"
-],
-"3fca474c40": [
-"f",
-"ba3deen"
-],
-"f808d424aa": [
-"m",
-"$wayy"
-],
-"c920cc0b48": [
-"f",
-"$wayy"
-],
-"94d1caa3ee": [
-"m",
-"$way"
-],
-"33fc5539db": [
-"f",
-"$way"
-],
-"526fa78e74": [
-"m",
-"da2ii2a"
-],
-"37105bad53": [
-"f",
-"da2ii2a"
-],
-"394630ba9a": [
-"m",
-"da2aaye2"
-],
-"e5115d6c7a": [
-"f",
-"da2aaye2"
-],
-"ece47a1b36": [
-"m",
-"daqiiqa"
-],
-"1354c117ee": [
-"f",
-"daqiiqa"
-],
-"f7842e062d": [
-"m",
-"xamse"
-],
-"9c5b76bb9d": [
-"f",
-"xamse"
-],
-"f89fca2d78": [
-"m",
-"xamas"
-],
-"044ecb656d": [
-"f",
-"xamas"
-],
-"02bde24450": [
-"m",
-"3a$ara"
-],
-"3de6ac30a2": [
-"f",
-"3a$ara"
-],
-"f22a8aea61": [
-"m",
-"3a$ar"
-],
-"bab4687076": [
-"f",
-"3a$ar"
-],
-"83ad61a13a": [
-"m",
-"saa3a"
-],
-"a523e04f71": [
-"f",
-"saa3a"
-],
-"2f37992d46": [
-"m",
-"ilyoom"
-],
-"167db174bf": [
-"f",
-"ilyoom"
-],
-"944ef4cc57": [
-"m",
-"yoom"
-],
-"5fc73c195d": [
-"f",
-"yoom"
-],
-"02f4b37f01": [
-"m",
-"bukra"
-],
-"305e0f8025": [
-"f",
-"bukra"
-],
-"a24ed7b198": [
-"m",
-"mit'axxra"
-],
-"db0f080b34": [
-"f",
-"mit'axxra"
-],
-"a33a93c65f": [
-"m",
-"mit'axxer"
-],
-"21fdc22c68": [
-"f",
-"mit'axxer"
-],
-"e33fd85471": [
-"m",
-"'istanna"
-],
-"1cc2631013": [
-"f",
-"'istanna"
-],
-"6818acd7bc": [
-"m",
-"'istanni"
-],
-"cb92f697e7": [
-"f",
-"'istanni"
-],
-"454f8f7f3f": [
-"m",
-"bastanna"
-],
-"ba0c8f7a2e": [
-"f",
-"bastanna"
-],
-"579c068002": [
-"m",
-"bastannaaki"
-],
-"de20d2e479": [
-"f",
-"bastannaaki"
-],
-"3e2261cacf": [
-"m",
-"ba3d $wayy."
-],
-"93039b24e3": [
-"f",
-"xamas da2aaye2."
-],
-"ba12df168f": [
-"f",
-"'ana mit'axxra $wayy."
-],
-"8331f744c1": [
-"m",
-"halla2 jaay."
-],
-"5e82ab37bd": [
-"f",
-"'istanna da2ii2a!"
-],
-"ae28c8c655": [
-"m",
-"bukra, mi$ ilyoom."
-],
-"bac157d91b": [
-"m",
-"'aloo, weenik?"
-],
-"ad0b4e1e55": [
-"f",
-"bilbaaS. 'ana mit'axxra $wayy."
-],
-"8f0176f6d8": [
-"m",
-"Dall"
-],
-"05fd5049c0": [
-"f",
-"Dall"
-],
-"16bec4ae0c": [
-"m",
-"2addee$ Dall?"
-],
-"f33a0c97ce": [
-"f",
-"xamas da2aaye2, 3a$ar da2aaye2."
-],
-"5fe90be408": [
-"m",
-"maa$i, bastannaaki."
-],
-"aec45a315d": [
-"f",
-"yalla, halla2 jaaye."
-],
-"4234f97510": [
-"m",
-"'immi"
-],
-"27f9480219": [
-"f",
-"'immi"
-],
-"86e151bf25": [
-"m",
-"yamma"
-],
-"cfbf75fff5": [
-"f",
-"yamma"
-],
-"8113088848": [
-"m",
-"'abuuy"
-],
-"6794bdcb91": [
-"f",
-"'abuuy"
-],
-"ff8cc09f11": [
-"m",
-"'axuuy"
-],
-"40e007e8c7": [
-"f",
-"'axuuy"
-],
-"059196102c": [
-"m",
-"'axuuk"
-],
-"89f4564591": [
-"f",
-"'axuuk"
-],
-"d0d31d0604": [
-"m",
-"'uxti"
-],
-"2e5af53190": [
-"f",
-"'uxti"
-],
-"cc7268a6ee": [
-"m",
-"'ibni"
-],
-"3521003ddc": [
-"f",
-"'ibni"
-],
-"ee314f40b9": [
-"m",
-"binti"
-],
-"d0a25d7171": [
-"f",
-"binti"
-],
-"733760ae21": [
-"m",
-"bint"
-],
-"fd21f62e4e": [
-"f",
-"bint"
-],
-"bfed70e464": [
-"m",
-"joozi"
-],
-"20d2c5bc85": [
-"f",
-"joozi"
-],
-"026a9c037a": [
-"m",
-"marti"
-],
-"a2086e6dbb": [
-"f",
-"marti"
-],
-"42e535affd": [
-"m",
-"liwlaad"
-],
-"9b7afd3730": [
-"f",
-"liwlaad"
-],
-"444e3cde46": [
-"m",
-"wlaad"
-],
-"deba389491": [
-"f",
-"wlaad"
-],
-"7f94a9bc5c": [
-"m",
-"'immi bilbeet."
-],
-"2835540668": [
-"f",
-"'axuuy bi$$uGul."
-],
-"0e289af9dc": [
-"m",
-"kiif liwlaad?"
-],
-"ab7d9e87ff": [
-"m",
-"haada"
-],
-"d2fea3b78a": [
-"f",
-"haada"
-],
-"49cc7a1286": [
-"f",
-"haada 'ibni."
-],
-"95904d0edf": [
-"m",
-"ma3"
-],
-"e8dc08d1b5": [
-"f",
-"ma3"
-],
-"1adfd815c8": [
-"f",
-"binti jaaye ma3 'abuuy."
-],
-"b0543c6473": [
-"m",
-"'aloo, yamma! kiifik?"
-],
-"8b74adc920": [
-"f",
-"il7amdilla, 7abiibi. kiif liwlaad?"
-],
-"1991b826e5": [
-"m",
-"mnaa7, il7amdilla. ween 'abuuy?"
-],
-"552f94695e": [
-"f",
-"bilbeet, ma3 'axuuk."
-],
-"53f8bce11b": [
-"m",
-"sallmi"
-],
-"3a6626b250": [
-"f",
-"sallmi"
-],
-"5a582234d2": [
-"m",
-"3aleehum"
-],
-"3507cd3b69": [
-"f",
-"3aleehum"
-],
-"3acab7b789": [
-"m",
-"Tayyeb. sallmi 3aleehum."
-],
-"f1d57d44af": [
-"m",
-"'alla"
-],
-"5fc00d223f": [
-"f",
-"'alla"
-],
-"6ca4b04e26": [
-"m",
-"ysallmak"
-],
-"bd048d3dfb": [
-"f",
-"ysallmak"
-],
-"8546de79b8": [
-"f",
-"'alla ysallmak, 7abiibi."
-],
-"3f64d18bff": [
-"m",
-"biddi"
-],
-"a2ecc98845": [
-"f",
-"biddi"
-],
-"0bcf4d7f08": [
-"m",
-"biddak"
-],
-"1b76518d05": [
-"f",
-"biddak"
-],
-"0b2592b82d": [
-"m",
-"biddik"
-],
-"be1eb04028": [
-"f",
-"biddik"
-],
-"44200c87d7": [
-"m",
-"'i$i"
-],
-"6770f6c57c": [
-"f",
-"'i$i"
-],
-"b1d50934ae": [
-"m",
-"$i"
-],
-"a52d73d69c": [
-"f",
-"$i"
-],
-"76bcf7e8f6": [
-"m",
-"xubez"
-],
-"172fe2ffdf": [
-"f",
-"xubez"
-],
-"af6d1f0942": [
-"m",
-"7aliib"
-],
-"fd785eeae8": [
-"f",
-"7aliib"
-],
-"d55f8e5ff3": [
-"m",
-"mayy"
-],
-"d2f8cd8b9e": [
-"f",
-"mayy"
-],
-"a3621d494e": [
-"m",
-"2ahwe"
-],
-"12d0d04059": [
-"f",
-"2ahwe"
-],
-"e20aba3392": [
-"m",
-"qahwe"
-],
-"0e87c3ce33": [
-"f",
-"qahwe"
-],
-"8915fd78e5": [
-"m",
-"'akel"
-],
-"9e60735627": [
-"f",
-"'akel"
-],
-"e76d236867": [
-"m",
-"kamaan"
-],
-"4b9ed22a61": [
-"f",
-"kamaan"
-],
-"42706be8f0": [
-"m",
-"jiib"
-],
-"783f328d22": [
-"f",
-"jiib"
-],
-"c9b0765967": [
-"m",
-"jiibi"
-],
-"6178abe47b": [
-"f",
-"jiibi"
-],
-"e3db7e5478": [
-"m",
-"juu3aane"
-],
-"1959e5bfe5": [
-"f",
-"juu3aane"
-],
-"fb9b75844a": [
-"m",
-"juu3aan"
-],
-"f0c2847dc1": [
-"f",
-"juu3aan"
-],
-"85380b695d": [
-"m",
-"fii"
-],
-"adeccfe3bf": [
-"f",
-"fii"
-],
-"f11d2e1499": [
-"f",
-"biddi 2ahwe."
-],
-"f929e3ade1": [
-"f",
-"$uu biddak?"
-],
-"066f039cc7": [
-"f",
-"jiib xubez."
-],
-"b9ef6b61bc": [
-"m",
-"fii 7aliib?"
-],
-"009562d3e6": [
-"f",
-"'ana juu3aane."
-],
-"6fcba848f4": [
-"m",
-"kamaan $wayy mayy."
-],
-"f8003b47c4": [
-"m",
-"'aloo, 7abiibti. biddik 'i$i?"
-],
-"38fed7107c": [
-"m",
-"w"
-],
-"8f51ef3b90": [
-"f",
-"w"
-],
-"98a67ca0ec": [
-"f",
-"'aa, jiib xubez w 7aliib."
-],
-"a3add17537": [
-"m",
-"kamaan 'i$i?"
-],
-"43b1142b53": [
-"f",
-"mayy, w 2ahwe."
-],
-"457ca07685": [
-"m",
-"Tayyeb. 'ana juu3aan, fii 'akel?"
-],
-"14c5c5efab": [
-"m",
-"ta3aal"
-],
-"20cf023a02": [
-"f",
-"ta3aal"
-],
-"f084e9e0dc": [
-"f",
-"'aa, fii. yalla, ta3aal."
-],
-"f531b9411a": [
-"m",
-"'in$aalla"
-],
-"2920884b1b": [
-"f",
-"'in$aalla"
-],
-"cf0af6e80b": [
-"m",
-"'allaahu 'akbar"
-],
-"a30e641f84": [
-"f",
-"'allaahu 'akbar"
-],
-"ff00410658": [
-"m",
-"bamuut fiik"
-],
-"b9b742e37f": [
-"f",
-"bamuut fiik"
-],
-"f9098c04e9": [
-"m",
-"bamuut fiiki"
-],
-"0fb2ba8a55": [
-"f",
-"bamuut fiiki"
-],
-"50a9d7499a": [
-"m",
-"zalame"
-],
-"0033ec782d": [
-"f",
-"zalame"
-],
-"700a7e403e": [
-"m",
-"'isma3"
-],
-"51038691a3": [
-"f",
-"'isma3"
-],
-"cdc16081ba": [
-"m",
-"'isma3i"
-],
-"448f05fd57": [
-"f",
-"'isma3i"
-],
-"b91c98667c": [
-"m",
-"7araam"
-],
-"796c7b3406": [
-"f",
-"7araam"
-],
-"fa5bc3f534": [
-"m",
-"majnuun"
-],
-"13d67bfdf1": [
-"f",
-"majnuun"
-],
-"fa507fb876": [
-"m",
-"majnuune"
-],
-"846de98eee": [
-"f",
-"majnuune"
-],
-"535998d5cf": [
-"m",
-"maalak"
-],
-"d136f79895": [
-"f",
-"maalak"
-],
-"49d9b40cb1": [
-"m",
-"maalik"
-],
-"567ee244b7": [
-"f",
-"maalik"
-],
-"793777764e": [
-"m",
-"mu$kile"
-],
-"60985f7bfe": [
-"f",
-"mu$kile"
-],
-"866aa5de68": [
+"8c446116cb": [
 "m",
 "mi$"
 ],
-"fa6230815b": [
+"325c024b15": [
 "f",
 "mi$"
 ],
-"2c9ff65b80": [
+"ef1f976b77": [
+"m",
+"mu$kile"
+],
+"55a8d05dfd": [
 "f",
-"'in$aalla bukra."
+"mu$kile"
 ],
-"ac9228561f": [
-"m",
-"yaa"
-],
-"2141020a1e": [
+"e9e2664f76": [
 "f",
-"yaa"
+"Sabaa7 ilxeer!"
 ],
-"7942da75f0": [
+"066cf615e1": [
 "m",
-"yaa zalame, 'isma3!"
+"Sabaa7 innuur!"
 ],
-"bf342003e1": [
-"m",
-"bamuut fiiki."
-],
-"8682855248": [
+"7a2d4a472f": [
 "f",
-"mi$ mu$kile."
+"masa lxeer, kiifak?"
 ],
-"2ea1c1c5e9": [
+"e678b3c48b": [
 "f",
-"$uu maalak?"
+"ya3Tiik il3aafye!"
 ],
-"8c09714147": [
+"6f2d968734": [
 "f",
-"7araam, ta3baan."
+"'aasfe, mi$ hoon."
 ],
-"2833d749bd": [
+"1150eb5748": [
 "m",
-"yaa zalame, weenak?"
+"ma3le$, mi$ mu$kile."
 ],
-"c422769705": [
-"m2",
-"'aloo, kiifak?"
-],
-"27cbee0fe5": [
+"9440f32283": [
 "m",
-"'ili"
+"tfaDDali, 'ahlan."
 ],
-"612af91bdf": [
+"1b7ce892c3": [
 "f",
-"'ili"
+"Sabaa7 ilxeer. ya3Tiik il3aafye."
 ],
-"775ad080b4": [
+"d04ec74ab9": [
 "m",
-"$uu maalak? 'ili saa3a bastanna!"
+"Sabaa7 innuur. 'alla y3aafiiki, tfaDDali."
 ],
-"1741e0dd3b": [
-"m2",
-"walla mit'axxer. xamas da2aaye2."
+"f77234a476": [
+"f",
+"'aasfe, mit'axxra $wayy."
 ],
-"e6a5ca4cf0": [
+"161232d592": [
+"f",
+"$ukran! kiifak ilyoom?"
+],
+"053ddda789": [
 "m",
-"majnuun! yalla, mi$ mu$kile. bamuut fiik."
+"il7amdilla, tamaam. yalla!"
 ],
-"61700e91cc": [
-"m2",
-"jaay, jaay, 'in$aalla."
-],
-"da1d180674": [
+"522e4230eb": [
 "m",
 "'ismi"
 ],
-"aef24bcd37": [
+"9fa144e25e": [
 "f",
 "'ismi"
 ],
-"9db2613a90": [
+"64eaa77213": [
 "m",
 "'ismak"
 ],
-"c922a8ebd4": [
+"dbcee24736": [
 "f",
 "'ismak"
 ],
-"6c5d4f923d": [
+"54d8b74c52": [
 "m",
 "'ismik"
 ],
-"8ece175413": [
+"e3e5c4de27": [
 "f",
 "'ismik"
 ],
-"22dce668f2": [
+"c2af3042d1": [
 "m",
 "min"
 ],
-"91b8694b07": [
+"1e9f031de5": [
 "f",
 "min"
 ],
-"5ea433632b": [
+"2f08847171": [
 "m",
 "t$arrafna"
 ],
-"4088dbb157": [
+"617aeac156": [
 "f",
 "t$arrafna"
 ],
-"62d5c3b710": [
+"b273190b3f": [
 "m",
 "ba7ki"
 ],
-"5ef2cdff9b": [
+"bb81ab02eb": [
 "f",
 "ba7ki"
 ],
-"efed30a27d": [
+"f80d444372": [
 "m",
 "bti7ki"
 ],
-"48f9328cd7": [
+"8224d6a786": [
 "f",
 "bti7ki"
 ],
-"f61c5fe3f7": [
+"52140d8357": [
 "m",
 "3arabi"
 ],
-"103aab924d": [
+"dc0f6cb5f2": [
 "f",
 "3arabi"
 ],
-"9edc78ecec": [
+"347d45b397": [
 "m",
 "faahme"
 ],
-"13a6f21f61": [
+"656903de80": [
 "f",
 "faahme"
 ],
-"e6b7c6e06b": [
+"d3e1f37ee6": [
 "m",
 "faahem"
 ],
-"c0c51efa15": [
+"c92784f9be": [
 "f",
 "faahem"
 ],
-"3adfac6048": [
+"4ba3a9dbe0": [
 "m",
 "$ukran"
 ],
-"3fac0568ac": [
+"ae76c8df89": [
 "f",
 "$ukran"
 ],
-"180f7bb87d": [
+"2078b50629": [
 "m",
 "3afwan"
 ],
-"9aa5377528": [
+"d72cc4e175": [
 "f",
 "3afwan"
 ],
-"57217b73eb": [
+"6635def58c": [
 "m",
 "law sama7t"
 ],
-"e0a2da39a5": [
+"7f7df9a46d": [
 "f",
 "law sama7t"
 ],
-"73ef60027c": [
+"f3fb8c1762": [
 "m",
 "law sama7ti"
 ],
-"e7b0a93d55": [
+"11fd53e4dc": [
 "f",
 "law sama7ti"
 ],
-"84b7002c55": [
+"c80ba3bdc9": [
 "m",
 "bas"
 ],
-"dcb3b886c0": [
+"7f11feb7ad": [
 "f",
 "bas"
 ],
-"8ad5067a7c": [
+"a2ec074778": [
 "f",
 "$uu 'ismak?"
 ],
-"02caddb985": [
+"2fac6aebc1": [
 "m",
 "min ween 'inti?"
 ],
-"83ade64d70": [
+"602369188c": [
 "f",
 "ba7ki 3arabi $wayy."
 ],
-"07d80e98c0": [
+"dc3c013244": [
 "f",
 "mi$ faahme."
 ],
-"c40d887314": [
+"eae7b683f8": [
 "f",
 "$way $way, law sama7t."
 ],
-"d135097bcb": [
+"2fe78340e8": [
 "m",
-"$ukran! 3afwan."
+"$ukran, ma3issalaame."
 ],
-"52cf5ddbbe": [
+"e8d19c5c83": [
 "f",
 "mar7aba! $uu 'ismik?"
 ],
-"ec04b66eaf": [
+"d52ed189ff": [
 "m",
 "daana"
 ],
-"69b86567e5": [
+"c57d1de7c9": [
 "f",
 "daana"
 ],
-"363366844b": [
+"93d6d4e9de": [
 "f2",
 "'ismi daana."
 ],
-"17e1774e0a": [
+"1d702346f3": [
 "f",
 "'ahlan, daana. t$arrafna. min ween 'inti?"
 ],
-"cff6f3df5c": [
+"889f437a1d": [
 "m",
 "7eefa"
 ],
-"c23dd7dfe5": [
+"d8b33dcd90": [
 "f",
 "7eefa"
 ],
-"18a0a03843": [
+"12836a177d": [
 "f2",
 "min 7eefa. ba7ki 3arabi, bas $wayy."
 ],
-"ee7ffc7a19": [
+"8f87e94cb2": [
 "f",
 "la2, bti7ki mnii7!"
 ],
-"f39524b8dc": [
+"bd7b2a0cb3": [
 "f2",
 "$ukran! mi$ faahme kull $i."
 ],
-"d560cd5c63": [
+"3d49b40960": [
 "f",
 "mi$ mu$kile. $way $way."
 ],
-"a787793a48": [
+"8c86b7213c": [
 "m",
-"'aruu7"
+"huwwe"
 ],
-"6e9f938abc": [
+"2cbaebeda6": [
 "f",
-"'aruu7"
+"huwwe"
 ],
-"6714896f3b": [
+"f68c844dd6": [
 "m",
-"2addee$"
+"hiyye"
 ],
-"0d457a4b96": [
+"8387f426ac": [
 "f",
-"2addee$"
+"hiyye"
 ],
-"f693618663": [
+"a86ee70738": [
 "m",
-"qaddee$"
+"'i7na"
 ],
-"340fe9a680": [
+"5c2a167944": [
 "f",
-"qaddee$"
+"'i7na"
 ],
-"ed07788486": [
+"47d2a712c1": [
 "m",
-"3alyamiin"
+"'intu"
 ],
-"f5420b3a93": [
+"2c03c529d0": [
 "f",
-"3alyamiin"
+"'intu"
 ],
-"a9a5c0e393": [
+"2e5348476d": [
 "m",
-"yamiin"
+"humme"
 ],
-"97af5aa283": [
+"52d34a41a5": [
 "f",
-"yamiin"
+"humme"
 ],
-"a0ef95bc8b": [
+"9cfb9cc9d2": [
 "m",
-"3a$$maal"
+"haada"
 ],
-"41d57f592a": [
+"93db406534": [
 "f",
-"3a$$maal"
+"haada"
 ],
-"fff8d91823": [
+"cfb4b5dcd1": [
 "m",
-"$maal"
+"haadi"
 ],
-"f0afc3d45a": [
+"843c640dac": [
 "f",
-"$maal"
+"haadi"
 ],
-"3b17a9d652": [
+"683eada2be": [
 "m",
-"duGri"
+"hadool"
 ],
-"2788ca01b0": [
+"5ac6eda3eb": [
 "f",
-"duGri"
+"hadool"
 ],
-"93e5fc40a2": [
+"6a1adae231": [
 "m",
-"wa22ef"
+"beeto"
 ],
-"b725bd43ba": [
+"b73fa6541c": [
 "f",
-"wa22ef"
+"beeto"
 ],
-"0bad6cb648": [
+"fd2e5e5677": [
 "m",
-"wa22fi"
+"beetha"
 ],
-"dc85a244d5": [
+"3cea90d255": [
 "f",
-"wa22fi"
+"beetha"
 ],
-"12587bf24a": [
+"09f45b1a2c": [
 "m",
-"waqqef"
+"beetna"
 ],
-"99a8e8afb0": [
+"db131ff939": [
 "f",
-"waqqef"
+"beetna"
 ],
-"1e7a54953c": [
+"119bcd4550": [
 "m",
-"i$$aare3"
+"Saa7bi"
 ],
-"4b1a3f4d8b": [
+"e692fe6ac5": [
 "f",
-"i$$aare3"
+"Saa7bi"
 ],
-"d00a80ca13": [
+"fc6d637e1b": [
 "m",
-"$aare3"
+"Saa7ibti"
 ],
-"c0f40fcff7": [
+"b662c34672": [
 "f",
-"$aare3"
+"Saa7ibti"
 ],
-"98dcd29735": [
+"b420242457": [
 "m",
-"2ariibe"
+"ma3"
 ],
-"67ed46f141": [
+"719199a449": [
 "f",
-"2ariibe"
+"ma3"
 ],
-"f4d8b7a0e7": [
+"97ff344f0b": [
 "m",
-"2ariib"
+"ma3i"
 ],
-"7add9f6b1a": [
+"feeea5a5af": [
 "f",
-"2ariib"
+"ma3i"
 ],
-"ddf32e88e8": [
+"d996a5cff3": [
 "m",
-"qariibe"
+"w"
 ],
-"eea819418e": [
+"27fd3dd93e": [
 "f",
-"qariibe"
+"w"
 ],
-"b77dfe4212": [
+"985d53a7c8": [
 "m",
-"b3iide"
+"huwwe bi$$uGul, w hiyye bilbeet."
 ],
-"e734743d60": [
-"f",
-"b3iide"
-],
-"d933cc15aa": [
+"8a3660d4d8": [
 "m",
-"b3iid"
+"jaayiin"
 ],
-"d03a7011dd": [
+"4179149a72": [
 "f",
-"b3iid"
+"jaayiin"
 ],
-"363f97eace": [
+"61e8d0a203": [
+"f",
+"'i7na jaayiin."
+],
+"ffc663e7f4": [
 "m",
-"$ofeer"
+"ween humme?"
 ],
-"11760c0c6e": [
-"f",
-"$ofeer"
-],
-"4f0d2c7b72": [
-"f",
-"2addee$?"
-],
-"faa5337fa7": [
-"f",
-"wa22ef hoon, law sama7t."
-],
-"23e93e1d36": [
+"3f58a3ed9b": [
 "m",
-"duGri, w ba3deen 3alyamiin."
+"haada 'axuuy, w haadi 'uxti."
 ],
-"2f5a263887": [
+"2db683bc6f": [
 "f",
-"ilma7aTTa 2ariibe?"
+"'intu min 7eefa?"
 ],
-"6d8e8697ce": [
-"f",
-"biddi 'aruu7 3albeet."
-],
-"1e56295852": [
+"6bb0385f13": [
 "m",
-"3alma7aTTa"
+"hiyye jaaye ma3i."
 ],
-"4c5f37bd94": [
-"f",
-"3alma7aTTa"
-],
-"3ea1dafc04": [
-"f2",
-"mar7aba. biddi 'aruu7 3alma7aTTa, law sama7t."
-],
-"7e0899e1f2": [
+"ed67cbcbfd": [
 "m",
-"tfaDDali"
+"'aloo! miin jaay ilyoom?"
 ],
-"d6d1acf76c": [
+"4c56d071df": [
 "f",
-"tfaDDali"
+"'i7na jaayiin. w humme?"
 ],
-"da937a066b": [
+"a9f0a4aa37": [
 "m",
-"il"
+"la2, humme bi$$uGul."
 ],
-"c9bfff4bc2": [
+"91cca596b6": [
+"m",
+"'uxtak"
+],
+"340b1a6bdb": [
 "f",
-"il"
+"'uxtak"
 ],
-"e699fb3e3c": [
+"33c066898a": [
+"f",
+"w 'uxtak?"
+],
+"0f85b075db": [
+"f",
+"tamaam, yalla!"
+],
+"03020855a8": [
 "m",
-"'ahlan, tfaDDali. il ma7aTTa b3iide $wayy."
+"yalla, jaayiin!"
 ],
-"012914a6e8": [
-"f2",
-"mi$ mu$kile. 2addee$?"
+"ec347f981c": [
+"m",
+"ween"
 ],
-"4a7abe435b": [
+"1a19366560": [
+"f",
+"ween"
+],
+"f692631ae2": [
+"m",
+"weenak"
+],
+"17b8149b81": [
+"f",
+"weenak"
+],
+"3117d2754b": [
+"m",
+"weenik"
+],
+"f7cc21f3c5": [
+"f",
+"weenik"
+],
+"f663fdeb1c": [
+"m",
+"'ana"
+],
+"a6e2f4feca": [
+"f",
+"'ana"
+],
+"505afe7111": [
+"m",
+"'inta"
+],
+"d8aca50738": [
+"f",
+"'inta"
+],
+"49bf9a97b9": [
+"m",
+"'inti"
+],
+"626a4873ae": [
+"f",
+"'inti"
+],
+"fb28a13a87": [
+"m",
+"bilbaaS"
+],
+"931eda5f08": [
+"f",
+"bilbaaS"
+],
+"2c77c686fc": [
+"m",
+"ilbaaS"
+],
+"f30152185f": [
+"f",
+"ilbaaS"
+],
+"0452fa0902": [
+"m",
+"baaS"
+],
+"3983dd7602": [
+"f",
+"baaS"
+],
+"44738e94d4": [
+"m",
+"hoon"
+],
+"ce5f7f2de1": [
+"f",
+"hoon"
+],
+"e029cd3591": [
+"m",
+"biTTarii2"
+],
+"b16e4d2d50": [
+"f",
+"biTTarii2"
+],
+"b421ba8d08": [
+"m",
+"Tarii2"
+],
+"18d9be6a50": [
+"f",
+"Tarii2"
+],
+"7e0e69ff41": [
+"m",
+"biTTariiq"
+],
+"b04be83392": [
+"f",
+"biTTariiq"
+],
+"f57a786510": [
+"m",
+"bilbeet"
+],
+"da530df430": [
+"f",
+"bilbeet"
+],
+"4b5541ad55": [
+"m",
+"3albeet"
+],
+"8160edf7a9": [
+"f",
+"3albeet"
+],
+"c3e499c1b8": [
+"m",
+"beet"
+],
+"23b3fadd42": [
+"f",
+"beet"
+],
+"45306472ae": [
+"m",
+"bi$$uGul"
+],
+"3f47e88957": [
+"f",
+"bi$$uGul"
+],
+"b398edfe72": [
+"m",
+"$uGul"
+],
+"afb2fc6eca": [
+"f",
+"$uGul"
+],
+"57b6a3f612": [
+"m",
+"jaaye"
+],
+"375ebfa539": [
+"f",
+"jaaye"
+],
+"bbc1b4a374": [
+"m",
+"jaay"
+],
+"fe4368f7f6": [
+"f",
+"jaay"
+],
+"8645bfa7b3": [
+"m",
+"ilma7aTTa"
+],
+"86e5bc633d": [
+"f",
+"ilma7aTTa"
+],
+"57abeb484d": [
+"m",
+"ma7aTTa"
+],
+"590febf26f": [
+"f",
+"ma7aTTa"
+],
+"ea39561026": [
+"f",
+"weenak?"
+],
+"a45815d60e": [
+"m",
+"'ana bilbaaS."
+],
+"3e1afb9401": [
+"f",
+"'ana jaaye."
+],
+"50dcd5d935": [
+"m",
+"'inti bilbeet?"
+],
+"9ab12db790": [
+"f",
+"la2, 'ana bi$$uGul."
+],
+"b647bd24df": [
+"m",
+"'ana biTTarii2, jaay."
+],
+"32d5fda46a": [
+"f",
+"'aloo, weenak?"
+],
+"c1fb800b1f": [
+"m",
+"'ana bilbaaS, jaay."
+],
+"9639c85bed": [
+"m",
+"ba3dak"
+],
+"7f144a65ec": [
+"f",
+"ba3dak"
+],
+"4f6865dd01": [
+"f",
+"ba3dak biTTarii2?"
+],
+"9f77ff17ea": [
+"m",
+"'aa, biTTarii2. 'inti bilbeet?"
+],
+"d7cd17a90f": [
+"f",
+"la2, bi$$uGul."
+],
+"75e7186f2b": [
+"m",
+"Tayyeb, maa$i. yalla."
+],
+"fded3dcc07": [
+"m",
+"waa7ad"
+],
+"779746d25d": [
+"f",
+"waa7ad"
+],
+"3a31c549c0": [
+"m",
+"tneen"
+],
+"9dc0b43e01": [
+"f",
+"tneen"
+],
+"cc7da4a248": [
+"m",
+"talaate"
+],
+"d155000e14": [
+"f",
+"talaate"
+],
+"854a32f4eb": [
+"m",
+"talat"
+],
+"5408c811ea": [
+"f",
+"talat"
+],
+"68709b1660": [
+"m",
+"'arba3a"
+],
+"262bba5c82": [
+"f",
+"'arba3a"
+],
+"4fc32fb306": [
+"m",
+"'arba3"
+],
+"d61a08989b": [
+"f",
+"'arba3"
+],
+"4983eb147f": [
+"m",
+"xamse"
+],
+"bbeef2b511": [
+"f",
+"xamse"
+],
+"48d6ce3b40": [
+"m",
+"xamas"
+],
+"0be7567b78": [
+"f",
+"xamas"
+],
+"553dbfa3d2": [
+"m",
+"sitte"
+],
+"1c17fbc36a": [
+"f",
+"sitte"
+],
+"41af9a9948": [
+"m",
+"sitt"
+],
+"3b5858402a": [
+"f",
+"sitt"
+],
+"2626e32400": [
+"m",
+"sab3a"
+],
+"9e67ed8a18": [
+"f",
+"sab3a"
+],
+"e1c5dae00e": [
+"m",
+"sabe3"
+],
+"8c284c6617": [
+"f",
+"sabe3"
+],
+"d0726867d8": [
+"m",
+"tamaanye"
+],
+"bb8048b126": [
+"f",
+"tamaanye"
+],
+"e2b2dcc631": [
+"m",
+"taman"
+],
+"93c36f9b87": [
+"f",
+"taman"
+],
+"56b73b5c08": [
+"m",
+"tis3a"
+],
+"09e6fa6464": [
+"f",
+"tis3a"
+],
+"a49f7bcf24": [
+"m",
+"tise3"
+],
+"379c99ed27": [
+"f",
+"tise3"
+],
+"ead9079ab2": [
+"m",
+"3a$ara"
+],
+"99744d6be4": [
+"f",
+"3a$ara"
+],
+"689eb4ce84": [
+"m",
+"3a$ar"
+],
+"6203a1fb54": [
+"f",
+"3a$ar"
+],
+"ea3d412ac6": [
 "m",
 "3i$riin"
 ],
-"0082b3f0cf": [
+"e07018238e": [
 "f",
 "3i$riin"
 ],
-"b7947d28b8": [
+"b50448133f": [
+"m",
+"xamsiin"
+],
+"fcfafdf7c1": [
+"f",
+"xamsiin"
+],
+"0c346f1d33": [
+"m",
+"miyye"
+],
+"0bed2f5b65": [
+"f",
+"miyye"
+],
+"ab18294460": [
+"m",
+"waa7ad, tneen, talaate, yalla!"
+],
+"9572b35e64": [
+"f",
+"talat da2aaye2."
+],
+"6db9077d47": [
+"f",
+"biddi tneen 2ahwe."
+],
+"5f4a8d0773": [
+"m",
+"fii 'arba3 wlaad."
+],
+"cc0d48db94": [
+"f",
+"issaa3a sab3a."
+],
+"5528bf1179": [
 "m",
 "$eekel"
 ],
-"c09b05354b": [
+"a41e428061": [
 "f",
 "$eekel"
 ],
-"0d7f25d191": [
+"6f9f8165c8": [
 "m",
 "3i$riin $eekel."
 ],
-"eeb8274ad3": [
+"32f20a355a": [
+"f",
+"'aloo, 2addee$ issaa3a?"
+],
+"142169bc64": [
+"f2",
+"issaa3a sab3a."
+],
+"616f2ddc15": [
+"f",
+"w ilbaaS?"
+],
+"8150ad45fb": [
+"f2",
+"ba3d 3a$ar da2aaye2."
+],
+"4279d937f2": [
+"m",
+"kam"
+],
+"ab07a062ff": [
+"f",
+"kam"
+],
+"2d80704d4f": [
+"f",
+"Tayyeb. kam waa7ad 'intu?"
+],
+"74df2b02a4": [
+"f2",
+"'i7na 'arba3a."
+],
+"45e0b71843": [
+"f",
+"w 'i7na tneen. ya3ni sitte!"
+],
+"dd6e6b336a": [
+"m",
+"halla2"
+],
+"f5536aa9c2": [
+"f",
+"halla2"
+],
+"74424bf949": [
+"m",
+"ba3d"
+],
+"b2d26cbdf8": [
+"f",
+"ba3d"
+],
+"d0810f379d": [
+"m",
+"ba3deen"
+],
+"fcc068ab77": [
+"f",
+"ba3deen"
+],
+"90e51c44f6": [
+"m",
+"$wayy"
+],
+"4d81431bdd": [
+"f",
+"$wayy"
+],
+"bad6dcfc6e": [
+"m",
+"$way"
+],
+"567d6bdc28": [
+"f",
+"$way"
+],
+"716a13c231": [
+"m",
+"da2ii2a"
+],
+"e1ce39dcc9": [
+"f",
+"da2ii2a"
+],
+"d0bf42138a": [
+"m",
+"da2aaye2"
+],
+"cd21e018a8": [
+"f",
+"da2aaye2"
+],
+"8a673509d6": [
+"m",
+"daqiiqa"
+],
+"6691f395f1": [
+"f",
+"daqiiqa"
+],
+"7d7d0845b1": [
+"m",
+"saa3a"
+],
+"80e7d3338e": [
+"f",
+"saa3a"
+],
+"dcc3df60bd": [
+"m",
+"issaa3a"
+],
+"8676e1973d": [
+"f",
+"issaa3a"
+],
+"cd9aefd39e": [
+"m",
+"ilyoom"
+],
+"29b43a351f": [
+"f",
+"ilyoom"
+],
+"db2eed8916": [
+"m",
+"yoom"
+],
+"ddb3a530a7": [
+"f",
+"yoom"
+],
+"d882e7f7e4": [
+"m",
+"bukra"
+],
+"4ab987dd38": [
+"f",
+"bukra"
+],
+"4be9c92ded": [
+"m",
+"mit'axxra"
+],
+"5962d17e0a": [
+"f",
+"mit'axxra"
+],
+"8cb521390b": [
+"m",
+"mit'axxer"
+],
+"8c9d668f1c": [
+"f",
+"mit'axxer"
+],
+"e3a51e982d": [
+"m",
+"'istanna"
+],
+"f967896331": [
+"f",
+"'istanna"
+],
+"a32f77e916": [
+"m",
+"'istanni"
+],
+"a83bc5aa47": [
+"f",
+"'istanni"
+],
+"d8c4f4db57": [
+"m",
+"bastanna"
+],
+"0bdcfcfd0a": [
+"f",
+"bastanna"
+],
+"f1e3fec1c3": [
+"m",
+"bastannaaki"
+],
+"6ebadd7dab": [
+"f",
+"bastannaaki"
+],
+"466edd3ee1": [
+"m",
+"ba3d $wayy."
+],
+"b93e7afad5": [
+"f",
+"xamas da2aaye2."
+],
+"6f2914f2ed": [
+"f",
+"'ana mit'axxra $wayy."
+],
+"760c10623e": [
+"m",
+"halla2 jaay."
+],
+"5d910909ad": [
+"f",
+"'istanna da2ii2a!"
+],
+"860a4c3548": [
+"m",
+"bukra, mi$ ilyoom."
+],
+"af8fe7c537": [
+"m",
+"'aloo, weenik?"
+],
+"b6036e6ef4": [
+"f",
+"bilbaaS. 'ana mit'axxra $wayy."
+],
+"a0ed4a13bf": [
+"m",
+"Dall"
+],
+"f319f61d67": [
+"f",
+"Dall"
+],
+"641b449680": [
+"m",
+"2addee$ Dall?"
+],
+"0558e049f3": [
+"f",
+"xamas da2aaye2, 3a$ar da2aaye2."
+],
+"9ea9983987": [
+"m",
+"maa$i, bastannaaki."
+],
+"6f917cddc5": [
+"f",
+"yalla, halla2 jaaye."
+],
+"173b9f0986": [
+"m",
+"'immi"
+],
+"7df92da9b3": [
+"f",
+"'immi"
+],
+"6cfbf17604": [
+"m",
+"yamma"
+],
+"13c5add732": [
+"f",
+"yamma"
+],
+"37aafcd130": [
+"m",
+"'abuuy"
+],
+"1df9044b29": [
+"f",
+"'abuuy"
+],
+"7c84c9c882": [
+"m",
+"'axuuy"
+],
+"1bb7c95a1f": [
+"f",
+"'axuuy"
+],
+"71f1154a16": [
+"m",
+"'axuuk"
+],
+"3b8016f61a": [
+"f",
+"'axuuk"
+],
+"ea5c541d91": [
+"m",
+"'uxti"
+],
+"f97fc40c34": [
+"f",
+"'uxti"
+],
+"5275d8ee78": [
+"m",
+"'ibni"
+],
+"aa7c5e0881": [
+"f",
+"'ibni"
+],
+"3d13c528f0": [
+"m",
+"binti"
+],
+"c20f5fd9af": [
+"f",
+"binti"
+],
+"49ab2ace21": [
+"m",
+"bint"
+],
+"24aed667f9": [
+"f",
+"bint"
+],
+"4bd644b0be": [
+"m",
+"joozi"
+],
+"cf6e54c73e": [
+"f",
+"joozi"
+],
+"e87e525b6c": [
+"m",
+"marti"
+],
+"d066eb3d2c": [
+"f",
+"marti"
+],
+"98c2dc8a56": [
+"m",
+"liwlaad"
+],
+"2b0ccef5f9": [
+"f",
+"liwlaad"
+],
+"6ceafbbfdb": [
+"m",
+"wlaad"
+],
+"63cbb0d0d9": [
+"f",
+"wlaad"
+],
+"83706451c0": [
+"m",
+"'immi bilbeet."
+],
+"b5caf08052": [
+"f",
+"'axuuy bi$$uGul."
+],
+"8c053be677": [
+"m",
+"kiif liwlaad?"
+],
+"b41cd85bd3": [
+"f",
+"haada 'ibni."
+],
+"e71f71dd6c": [
+"f",
+"binti jaaye ma3 'abuuy."
+],
+"d60db4e09b": [
+"m",
+"'aloo, yamma! kiifik?"
+],
+"9f5eb8c349": [
+"f",
+"il7amdilla, 7abiibi. kiif liwlaad?"
+],
+"8000e16188": [
+"m",
+"mnaa7, il7amdilla. ween 'abuuy?"
+],
+"52e93eb0cb": [
+"f",
+"bilbeet, ma3 'axuuk."
+],
+"71fb28cc1a": [
+"m",
+"sallmi"
+],
+"868c09b6f3": [
+"f",
+"sallmi"
+],
+"bec4c7a93a": [
+"m",
+"3aleehum"
+],
+"172421c273": [
+"f",
+"3aleehum"
+],
+"7f23e88ddc": [
+"m",
+"Tayyeb. sallmi 3aleehum."
+],
+"b0b2e3fad4": [
+"m",
+"'alla"
+],
+"3ebc8c6130": [
+"f",
+"'alla"
+],
+"c60b162e19": [
+"m",
+"ysallmak"
+],
+"4c2dd4ed9e": [
+"f",
+"ysallmak"
+],
+"505ecec06b": [
+"f",
+"'alla ysallmak, 7abiibi."
+],
+"7cfdf1b88b": [
+"m",
+"biddi"
+],
+"813811f9e9": [
+"f",
+"biddi"
+],
+"4fee615239": [
+"m",
+"biddak"
+],
+"0fc6a272c0": [
+"f",
+"biddak"
+],
+"5e1c837454": [
+"m",
+"biddik"
+],
+"50732dbcfa": [
+"f",
+"biddik"
+],
+"da85bf90d6": [
+"m",
+"'i$i"
+],
+"a2883fb02e": [
+"f",
+"'i$i"
+],
+"aac759c581": [
+"m",
+"$i"
+],
+"b22db4a13c": [
+"f",
+"$i"
+],
+"9707de8db9": [
+"m",
+"xubez"
+],
+"2a62fe5de4": [
+"f",
+"xubez"
+],
+"d6f039b458": [
+"m",
+"7aliib"
+],
+"eb916e54ed": [
+"f",
+"7aliib"
+],
+"2119c43d12": [
+"m",
+"mayy"
+],
+"8288782cb0": [
+"f",
+"mayy"
+],
+"034b6a9bc4": [
+"m",
+"2ahwe"
+],
+"978a8b7dc4": [
+"f",
+"2ahwe"
+],
+"621dab6d6a": [
+"m",
+"qahwe"
+],
+"349bca6728": [
+"f",
+"qahwe"
+],
+"bf9c773843": [
+"m",
+"'akel"
+],
+"ad56641a3b": [
+"f",
+"'akel"
+],
+"46abf3bc74": [
+"m",
+"kamaan"
+],
+"33bec341ab": [
+"f",
+"kamaan"
+],
+"26fae47461": [
+"m",
+"jiib"
+],
+"698bcd1799": [
+"f",
+"jiib"
+],
+"9d4ff3f565": [
+"m",
+"jiibi"
+],
+"56c8b34fdf": [
+"f",
+"jiibi"
+],
+"d76743fd04": [
+"m",
+"juu3aane"
+],
+"69bf0162e4": [
+"f",
+"juu3aane"
+],
+"dcbe4f7c37": [
+"m",
+"juu3aan"
+],
+"98587bac24": [
+"f",
+"juu3aan"
+],
+"f45994a2e5": [
+"m",
+"fii"
+],
+"59c310774a": [
+"f",
+"fii"
+],
+"5d8a05d7ed": [
+"f",
+"biddi 2ahwe."
+],
+"8ea0e3f223": [
+"f",
+"$uu biddak?"
+],
+"76e3449db3": [
+"f",
+"jiib xubez."
+],
+"01cb0dc726": [
+"m",
+"fii 7aliib?"
+],
+"051c40f140": [
+"f",
+"'ana juu3aane."
+],
+"f9c751b238": [
+"m",
+"$wayyet"
+],
+"5ed406894b": [
+"f",
+"$wayyet"
+],
+"0640a0ba0c": [
+"m",
+"kamaan $wayyet mayy."
+],
+"a43712de9e": [
+"m",
+"'aloo, 7abiibti. biddik 'i$i?"
+],
+"2f057748aa": [
+"f",
+"'aa, jiib xubez w 7aliib."
+],
+"9abc4210ea": [
+"m",
+"kamaan 'i$i?"
+],
+"6b9a491e5d": [
+"f",
+"mayy, w 2ahwe."
+],
+"ae81fa6b4e": [
+"m",
+"Tayyeb. 'ana juu3aan, fii 'akel?"
+],
+"335ce36991": [
+"f",
+"'aa, fii. yalla, ta3aal."
+],
+"3bacb002e1": [
+"m",
+"lee$"
+],
+"dae4611e2b": [
+"f",
+"lee$"
+],
+"258ee0c4a9": [
+"m",
+"la'inno"
+],
+"4ef0b4dacc": [
+"f",
+"la'inno"
+],
+"5fbeade34c": [
+"m",
+"ma fii$"
+],
+"a94cb111b7": [
+"f",
+"ma fii$"
+],
+"d21bb29d12": [
+"m",
+"ma fii"
+],
+"ae5efadfcb": [
+"f",
+"ma fii"
+],
+"01e011bcff": [
+"m",
+"3indi"
+],
+"ed0d219e3d": [
+"f",
+"3indi"
+],
+"05ca3470b4": [
+"m",
+"3indak"
+],
+"76ea8b6f34": [
+"f",
+"3indak"
+],
+"3fa4c540c9": [
+"m",
+"3indik"
+],
+"1b76ca2f69": [
+"f",
+"3indik"
+],
+"192f64a04e": [
+"m",
+"ma 3indii$"
+],
+"589bf59ecd": [
+"f",
+"ma 3indii$"
+],
+"34ac83218c": [
+"m",
+"ma biddii$"
+],
+"78cb9f323d": [
+"f",
+"ma biddii$"
+],
+"a6faa41965": [
+"m",
+"ba3raf"
+],
+"111ee5b8d7": [
+"f",
+"ba3raf"
+],
+"707c41b4f6": [
+"m",
+"ma ba3raf$"
+],
+"16713559ed": [
+"f",
+"ma ba3raf$"
+],
+"992734ca76": [
+"m",
+"ma7ada"
+],
+"99ce72d0fb": [
+"f",
+"ma7ada"
+],
+"12916cb12c": [
+"m",
+"7ada"
+],
+"dd4ca58219": [
+"f",
+"7ada"
+],
+"99f34ba2b7": [
+"m",
+"kull $i"
+],
+"9bad643b10": [
+"f",
+"kull $i"
+],
+"c0a35df4f8": [
+"m",
+"wa2t"
+],
+"498995eda5": [
+"f",
+"wa2t"
+],
+"f5cda62908": [
+"m",
+"waqt"
+],
+"42ab139752": [
+"f",
+"waqt"
+],
+"10325f5fa8": [
+"f",
+"lee$ mit'axxer?"
+],
+"6218fec606": [
+"m",
+"la'inno ma fii$ baaS."
+],
+"1bf0d5b4c3": [
+"f",
+"ma 3indii$ wa2t."
+],
+"3e1d850098": [
+"m",
+"ma ba3raf$ ween ilma7aTTa."
+],
+"1e2f999895": [
+"f",
+"ma biddii$ 2ahwe, $ukran."
+],
+"1cc2063722": [
+"m",
+"ma fii$ 7ada bilbeet."
+],
+"0ea1dcd1f8": [
+"m",
+"'aloo. ma fii$ baaS!"
+],
+"2daf08f445": [
+"f",
+"lee$?"
+],
+"0dc8c61fb5": [
+"m",
+"ma ba3raf$, walla."
+],
+"d03dd91a20": [
+"f",
+"Tayyeb, 3indak wa2t?"
+],
+"0bcaa3201f": [
+"m",
+"la2, ma 3indii$ wa2t."
+],
+"97b7f922a6": [
+"m",
+"taksi"
+],
+"752e7bdd0e": [
+"f",
+"taksi"
+],
+"aedc629d8e": [
+"f",
+"biddak taksi?"
+],
+"c46b909c27": [
+"m",
+"'aa, biddi. $ukran!"
+],
+"beefff6ee6": [
+"m",
+"laazem"
+],
+"7bd7dfedaf": [
+"f",
+"laazem"
+],
+"fb0db593a7": [
+"m",
+"ba2dar"
+],
+"2a2f2aab07": [
+"f",
+"ba2dar"
+],
+"17296d97e1": [
+"m",
+"bti2dar"
+],
+"36285d0a36": [
+"f",
+"bti2dar"
+],
+"a2be1b8bd9": [
+"m",
+"baqdar"
+],
+"2eeeb9e672": [
+"f",
+"baqdar"
+],
+"ed4e205914": [
+"m",
+"baruu7"
+],
+"1250a9293f": [
+"f",
+"baruu7"
+],
+"90b28578b1": [
+"m",
+"bitruu7"
+],
+"7c3ecff69d": [
+"f",
+"bitruu7"
+],
+"b00e808f8e": [
+"m",
+"baaji"
+],
+"7ebddc88e0": [
+"f",
+"baaji"
+],
+"296007e76d": [
+"m",
+"btiiji"
+],
+"d1d83deafa": [
+"f",
+"btiiji"
+],
+"46ed506a1f": [
+"m",
+"banzel"
+],
+"d6d99062f3": [
+"f",
+"banzel"
+],
+"57d26274ae": [
+"m",
+"'anzel"
+],
+"7d3ee03e32": [
+"f",
+"'anzel"
+],
+"a645ebcd39": [
+"m",
+"ba$tGel"
+],
+"c86e046d70": [
+"f",
+"ba$tGel"
+],
+"bf358e97d9": [
+"m",
+"ba3mal"
+],
+"04bb8c44cf": [
+"f",
+"ba3mal"
+],
+"dc580465e3": [
+"m",
+"bti3mal"
+],
+"23fb42f547": [
+"f",
+"bti3mal"
+],
+"fba2af4e83": [
+"m",
+"ba7ibb"
+],
+"a583c66928": [
+"f",
+"ba7ibb"
+],
+"570887ad1a": [
+"m",
+"ba$uuf"
+],
+"ac17d3a4b4": [
+"f",
+"ba$uuf"
+],
+"fec8ac5c37": [
+"m",
+"ba$uufak"
+],
+"ec007cff2e": [
+"f",
+"ba$uufak"
+],
+"bd7a36e3bf": [
+"m",
+"ba$uufik"
+],
+"03360df859": [
+"f",
+"ba$uufik"
+],
+"ba6af5832d": [
+"m",
+"ta3aal"
+],
+"a3dec2e6d0": [
+"f",
+"ta3aal"
+],
+"7efb73c1fd": [
+"m",
+"ta3aali"
+],
+"1f031ca60a": [
+"f",
+"ta3aali"
+],
+"af73222b88": [
+"f",
+"laazem 'aruu7."
+],
+"3a7cfd81bc": [
+"m",
+"'aaji"
+],
+"43b9ee5f5c": [
+"f",
+"'aaji"
+],
+"47ae80df32": [
+"m",
+"ba2dar 'aaji bukra."
+],
+"85a46247d4": [
+"f",
+"banzel hoon, law sama7t."
+],
+"3101deeb6f": [
+"f",
+"$uu bti3mal?"
+],
+"75c82ececf": [
+"m",
+"ba$tGel ilyoom."
+],
+"6d411c1a72": [
+"m",
+"il2ahwe"
+],
+"7fb3cb9c86": [
+"f",
+"il2ahwe"
+],
+"96a7e9a1a2": [
+"f",
+"ba7ibb il2ahwe."
+],
+"44f2df1ba4": [
+"f",
+"'aloo, ween laazem 'anzel?"
+],
+"23e451dd3e": [
+"m",
+"ma7aTTaat"
+],
+"a81a4647da": [
+"f",
+"ma7aTTaat"
+],
+"d06af49ae4": [
+"m",
+"ba3d talat ma7aTTaat."
+],
+"28da567a9e": [
+"f",
+"Tayyeb. $uu bti3mal halla2?"
+],
+"54a09a652e": [
+"m",
+"ba$tGel, bas ba2dar 'aaji."
+],
+"70da429ba9": [
+"f",
+"la2, ma3le$. ba$uufak bilbeet."
+],
+"000112e50e": [
+"m",
+"maa$i. fii 'akel."
+],
+"1da95aec08": [
+"f",
+"tamaam! yalla, banzel."
+],
+"e480664e83": [
+"m",
+"'aruu7"
+],
+"4ed1b673f9": [
+"f",
+"'aruu7"
+],
+"f1ad5d6e7c": [
+"m",
+"2addee$"
+],
+"96af2aacc6": [
+"f",
+"2addee$"
+],
+"1f8c555021": [
+"m",
+"qaddee$"
+],
+"44a7cbc71a": [
+"f",
+"qaddee$"
+],
+"2b803e721e": [
+"m",
+"3alyamiin"
+],
+"c6f586a3f6": [
+"f",
+"3alyamiin"
+],
+"78a70a8dcf": [
+"m",
+"yamiin"
+],
+"08b0f02e68": [
+"f",
+"yamiin"
+],
+"7e56a59019": [
+"m",
+"3a$$maal"
+],
+"33e8bebfb1": [
+"f",
+"3a$$maal"
+],
+"a71c3c82a8": [
+"m",
+"$maal"
+],
+"07a8203479": [
+"f",
+"$maal"
+],
+"bdf137d2b7": [
+"m",
+"duGri"
+],
+"e7acf12a45": [
+"f",
+"duGri"
+],
+"c10f1d1408": [
+"m",
+"wa22ef"
+],
+"2653e2556f": [
+"f",
+"wa22ef"
+],
+"60c9b3a4b5": [
+"m",
+"wa22fi"
+],
+"9203eb1150": [
+"f",
+"wa22fi"
+],
+"97eb9559a2": [
+"m",
+"waqqef"
+],
+"2fbe74a432": [
+"f",
+"waqqef"
+],
+"0e7f07d730": [
+"m",
+"i$$aare3"
+],
+"ff2e760a8f": [
+"f",
+"i$$aare3"
+],
+"6a4c4e4115": [
+"m",
+"$aare3"
+],
+"c11ffe9283": [
+"f",
+"$aare3"
+],
+"f2e4260fbb": [
+"m",
+"2ariibe"
+],
+"7c3f9129e1": [
+"f",
+"2ariibe"
+],
+"20d6904983": [
+"m",
+"2ariib"
+],
+"8520074637": [
+"f",
+"2ariib"
+],
+"8dd61f6254": [
+"m",
+"qariibe"
+],
+"2e99271483": [
+"f",
+"qariibe"
+],
+"ede8df2153": [
+"m",
+"b3iide"
+],
+"af0807f046": [
+"f",
+"b3iide"
+],
+"f99012490f": [
+"m",
+"b3iid"
+],
+"4713ba53c3": [
+"f",
+"b3iid"
+],
+"d72a55b614": [
+"m",
+"$ofeer"
+],
+"de6d0824d0": [
+"f",
+"$ofeer"
+],
+"7b3585b483": [
+"f",
+"2addee$?"
+],
+"79876933f4": [
+"f",
+"wa22ef hoon, law sama7t."
+],
+"ec23d409d6": [
+"m",
+"duGri, w ba3deen 3alyamiin."
+],
+"f9901820a3": [
+"f",
+"ilma7aTTa 2ariibe?"
+],
+"c40c1e06cd": [
+"f",
+"biddi 'aruu7 3albeet."
+],
+"e3a051fa17": [
+"m",
+"3alma7aTTa"
+],
+"e5b55276d0": [
+"f",
+"3alma7aTTa"
+],
+"41cae240c3": [
+"f2",
+"mar7aba. biddi 'aruu7 3alma7aTTa, law sama7t."
+],
+"76f6e3827a": [
+"m",
+"il"
+],
+"03496e2ca5": [
+"f",
+"il"
+],
+"d879e2e481": [
+"m",
+"'ahlan, tfaDDali. il ma7aTTa b3iide $wayy."
+],
+"c0ffd5539b": [
+"f2",
+"mi$ mu$kile. 2addee$?"
+],
+"f6d93eadb5": [
 "f2",
 "Tayyeb. duGri, w ba3deen 3a$$maal."
 ],
-"d07e9b09e3": [
+"43c4e481cc": [
 "m",
 "hoon?"
 ],
-"94938834ab": [
+"acabd88971": [
 "f2",
 "'aa, wa22ef hoon. $ukran!"
 ],
-"112ad1636e": [
+"1311639404": [
+"m",
+"jamb"
+],
+"b3f8ec28fd": [
+"f",
+"jamb"
+],
+"15a0e14e2c": [
+"m",
+"2uddaam"
+],
+"ee0099d33d": [
+"f",
+"2uddaam"
+],
+"5ce6f5bac4": [
+"m",
+"quddaam"
+],
+"bc3624691b": [
+"f",
+"quddaam"
+],
+"c9aa079cc7": [
+"m",
+"wara"
+],
+"5b545aeca0": [
+"f",
+"wara"
+],
+"31367681ad": [
+"m",
+"foo2"
+],
+"06b0f5bf55": [
+"f",
+"foo2"
+],
+"89b60621b7": [
+"m",
+"fooq"
+],
+"c283b135c5": [
+"f",
+"fooq"
+],
+"3081f478b7": [
+"m",
+"ta7t"
+],
+"652f3da162": [
+"f",
+"ta7t"
+],
+"58f7553c8b": [
+"m",
+"maSaari"
+],
+"14fc24ec37": [
+"f",
+"maSaari"
+],
+"68ef43318b": [
+"m",
+"fraaTa"
+],
+"6364321266": [
+"f",
+"fraaTa"
+],
+"dbbd2de981": [
+"m",
+"Gaali"
+],
+"003ae0df1d": [
+"f",
+"Gaali"
+],
+"52c503a62a": [
+"m",
+"rxiiS"
+],
+"3812e2d76d": [
+"f",
+"rxiiS"
+],
+"d2745d0ec6": [
+"m",
+"maftuu7"
+],
+"f716bc4010": [
+"f",
+"maftuu7"
+],
+"40f50e01ec": [
+"m",
+"msakker"
+],
+"8809e87bb7": [
+"f",
+"msakker"
+],
+"6bd1e8023b": [
+"m",
+"ittaani"
+],
+"bcd2ebb9e0": [
+"f",
+"ittaani"
+],
+"1dcb4ac3f3": [
+"m",
+"taani"
+],
+"cce325d29e": [
+"f",
+"taani"
+],
+"7254652ff5": [
+"m",
+"ilbeet"
+],
+"9441cf7a2b": [
+"f",
+"ilbeet"
+],
+"56e9341ad8": [
+"f",
+"ilma7aTTa jamb ilbeet."
+],
+"4e37157b54": [
+"f",
+"wa22ef 2uddaam ilbeet."
+],
+"2ad6c4d990": [
+"m",
+"ma 3indii$ fraaTa."
+],
+"35216d76a6": [
+"f",
+"haada Gaali $wayy."
+],
+"2ea12ee919": [
+"m",
+"ilma7all"
+],
+"da2fd318cb": [
+"f",
+"ilma7all"
+],
+"73e6dd8e51": [
+"m",
+"ilma7all maftuu7?"
+],
+"a6aa61aac7": [
+"m",
+"ilbaaS ittaani ba3d $wayy."
+],
+"f47c53ba6b": [
+"f2",
+"Sabaa7 ilxeer. 2addee$ haada?"
+],
+"9c349731e1": [
+"m",
+"Sabaa7 innuur. xamsiin $eekel."
+],
+"ca7655cd01": [
+"f2",
+"Gaali $wayy!"
+],
+"5e25141a6b": [
+"m",
+"'arb3iin"
+],
+"7132ecdff8": [
+"f",
+"'arb3iin"
+],
+"17c83d1688": [
+"m",
+"Tayyeb, 'arb3iin."
+],
+"0fc427815c": [
+"f2",
+"maa$i. bas ma 3indii$ fraaTa."
+],
+"1a195d7d53": [
+"f2",
+"$ukran! ya3Tiik il3aafye."
+],
+"26eb6d6871": [
 "m",
 "doktoor"
 ],
-"ff2866ff5f": [
+"a74502b53d": [
 "f",
 "doktoor"
 ],
-"5fad861cbd": [
+"a31d995bca": [
 "m",
 "biyuuja3ni"
 ],
-"2f954b0324": [
+"9e44c9adc6": [
 "f",
 "biyuuja3ni"
 ],
-"07521b6e9f": [
+"2e8c782280": [
 "m",
 "raasi"
 ],
-"08b7717ad7": [
+"c961e920c9": [
 "f",
 "raasi"
 ],
-"f94dbce641": [
+"e9b1bd3c5b": [
 "m",
 "raas"
 ],
-"59d453ad48": [
+"b87feb23aa": [
 "f",
 "raas"
 ],
-"f22e24d044": [
+"553709fdf8": [
 "m",
 "baTni"
 ],
-"84c300852b": [
+"26dde8d368": [
 "f",
 "baTni"
 ],
-"9544b0c5cc": [
+"1eb3fd6cf6": [
 "m",
 "baTen"
 ],
-"bbfe1e2a62": [
+"82eb2f2bdd": [
 "f",
 "baTen"
 ],
-"ab0d348116": [
+"682919f95c": [
+"m",
+"Dahri"
+],
+"9a0d9e4687": [
+"f",
+"Dahri"
+],
+"1474fa480e": [
+"m",
+"Dahr"
+],
+"7e0ed3ecf8": [
+"f",
+"Dahr"
+],
+"c3837ec17e": [
+"m",
+"7al2i"
+],
+"9d7f5323b7": [
+"f",
+"7al2i"
+],
+"0ac136b636": [
 "m",
 "7araara"
 ],
-"c5dccf06b6": [
+"4612eb47e5": [
 "f",
 "7araara"
 ],
-"1be7166e10": [
+"463e080f24": [
 "m",
 "iddawa"
 ],
-"9e20a550c8": [
+"6853140609": [
 "f",
 "iddawa"
 ],
-"3892099583": [
+"9309068ed0": [
 "m",
 "dawa"
 ],
-"d330fb09b9": [
+"eacbbab373": [
 "f",
 "dawa"
 ],
-"37e898a49b": [
+"2d245b870e": [
 "m",
 "ta3baane"
 ],
-"1c146fa9bf": [
+"d08dd6df12": [
 "f",
 "ta3baane"
 ],
-"b2eddec5ab": [
+"cd8624d916": [
 "m",
 "ta3baan"
 ],
-"68aeb2cff8": [
+"656e1afcce": [
 "f",
 "ta3baan"
 ],
-"58f8adc3a8": [
+"b51a7f9be5": [
 "m",
 "mariiDa"
 ],
-"4fa0abe735": [
+"2deaa97ab1": [
 "f",
 "mariiDa"
 ],
-"b800ba5201": [
+"626178243c": [
 "m",
 "mariiD"
 ],
-"4b3bc5516b": [
+"3eaf19ac7e": [
 "f",
 "mariiD"
 ],
-"590d96c4c4": [
+"4d773985dc": [
 "m",
 "salaamtik"
 ],
-"5d8e92f68d": [
+"3a602c7b32": [
 "f",
 "salaamtik"
 ],
-"43239a9699": [
+"a1ace9f182": [
 "m",
 "salaamtak"
 ],
-"0a4392b86b": [
+"27677cfbe6": [
 "f",
 "salaamtak"
 ],
-"a954c7df18": [
+"249491e994": [
+"m",
+"'imbaare7"
+],
+"eef453b33a": [
+"f",
+"'imbaare7"
+],
+"86968a632b": [
+"m",
+"iSSaydaliyye"
+],
+"e86ff16579": [
+"f",
+"iSSaydaliyye"
+],
+"7739792df0": [
+"m",
+"Saydaliyye"
+],
+"34be370891": [
+"f",
+"Saydaliyye"
+],
+"7dc3722ac2": [
 "m",
 "'eemta"
 ],
-"84488223a9": [
+"7ceca09bc8": [
 "f",
 "'eemta"
 ],
-"e94ed737b6": [
+"d4a27fbd41": [
 "f",
 "raasi biyuuja3ni."
 ],
-"ab49051684": [
+"c588e518ed": [
 "f",
 "'ana ta3baane."
 ],
-"f84b322f52": [
+"a41073321c": [
 "m",
 "fii 7araara?"
 ],
-"d69c056957": [
+"c994830543": [
 "m",
 "min 'eemta?"
 ],
-"c788b516a0": [
+"60e37634f8": [
+"f",
+"ween iSSaydaliyye?"
+],
+"07783cef80": [
+"m",
+"Dahri biyuuja3ni min 'imbaare7."
+],
+"eb48476d9b": [
 "f",
 "biddi doktoor."
 ],
-"ce6e07658f": [
+"0f287d0cd5": [
 "f",
 "salaamtak!"
 ],
-"aad9b0de51": [
+"5d719ba482": [
 "m",
 "'ahlan, salaamtik. $uu maalik?"
 ],
-"40ede1ebe4": [
+"366845ef3b": [
 "f2",
 "'ana ta3baane, w raasi biyuuja3ni."
 ],
-"6c2808d6da": [
+"9cb48fe130": [
 "f2",
 "'aa, $wayy."
 ],
-"9a2553f7cb": [
-"m",
-"'imbaare7"
-],
-"e2958773fa": [
-"f",
-"'imbaare7"
-],
-"c2426c6969": [
+"eb4bf039d8": [
 "f2",
 "min 'imbaare7."
 ],
-"655fb29d32": [
+"876e62cd9b": [
 "m",
 "xudi"
 ],
-"a856e11cbe": [
+"af3614d083": [
 "f",
 "xudi"
 ],
-"b8cff73f73": [
+"63a6ecee8d": [
 "m",
 "xudi haada iddawa. salaamtik."
 ],
-"d6b96ca1ab": [
+"3d278acc43": [
 "f2",
 "$ukran, doktoor."
+],
+"7c65a384e4": [
+"m",
+"'in$aalla"
+],
+"d3a8f51c05": [
+"f",
+"'in$aalla"
+],
+"7b4d45a494": [
+"m",
+"'allaahu 'akbar"
+],
+"29fca4c1f2": [
+"f",
+"'allaahu 'akbar"
+],
+"fa3485e184": [
+"m",
+"bamuut fiik"
+],
+"731ad94c49": [
+"f",
+"bamuut fiik"
+],
+"6851c7ce68": [
+"m",
+"bamuut fiiki"
+],
+"19d936a3c1": [
+"f",
+"bamuut fiiki"
+],
+"0b22f93ba7": [
+"m",
+"zalame"
+],
+"c9d0d3e356": [
+"f",
+"zalame"
+],
+"df20ef5133": [
+"m",
+"'isma3"
+],
+"a5498bab97": [
+"f",
+"'isma3"
+],
+"55fbb1a390": [
+"m",
+"'isma3i"
+],
+"bfd1f9cc80": [
+"f",
+"'isma3i"
+],
+"3734d3a439": [
+"m",
+"ba7ibbak"
+],
+"f84b1f9b13": [
+"f",
+"ba7ibbak"
+],
+"244e714cd3": [
+"m",
+"ba7ibbik"
+],
+"bc144c7c65": [
+"f",
+"ba7ibbik"
+],
+"7b6d9739c4": [
+"m",
+"ktiir"
+],
+"e2babb9f53": [
+"f",
+"ktiir"
+],
+"caf532776b": [
+"m",
+"7araam"
+],
+"f6998b9267": [
+"f",
+"7araam"
+],
+"067fbffb31": [
+"m",
+"majnuun"
+],
+"456f21e47c": [
+"f",
+"majnuun"
+],
+"b1e799669c": [
+"m",
+"majnuune"
+],
+"9b315c4840": [
+"f",
+"majnuune"
+],
+"cfdbe0d537": [
+"m",
+"maalak"
+],
+"95c2c5d191": [
+"f",
+"maalak"
+],
+"584d767194": [
+"m",
+"maalik"
+],
+"d9a6ff3d2e": [
+"f",
+"maalik"
+],
+"61169b1b32": [
+"f",
+"'in$aalla bukra."
+],
+"47e722dc99": [
+"f",
+"ba7ibbak ktiir."
+],
+"7295e0ed37": [
+"m",
+"yaa"
+],
+"b7e566779a": [
+"f",
+"yaa"
+],
+"505c04d52b": [
+"m",
+"yaa zalame, 'isma3!"
+],
+"995d6d51ba": [
+"m",
+"bamuut fiiki."
+],
+"de598fab47": [
+"f",
+"mi$ mu$kile."
+],
+"eb5c28cd09": [
+"f",
+"$uu maalak?"
+],
+"e419d91c28": [
+"f",
+"7araam, ta3baan."
+],
+"5161ebacbb": [
+"m",
+"yaa zalame, weenak?"
+],
+"b87b26b8e7": [
+"m2",
+"'aloo, kiifak?"
+],
+"99f3a4dd5d": [
+"m",
+"'ili"
+],
+"8a1e4fc401": [
+"f",
+"'ili"
+],
+"6884c47491": [
+"m",
+"$uu maalak? 'ili saa3a bastanna!"
+],
+"9828843aea": [
+"m2",
+"walla mit'axxer. xamas da2aaye2."
+],
+"921aea7f3d": [
+"m",
+"majnuun! yalla, mi$ mu$kile. ba7ibbak, yaa zalame."
+],
+"dbae7839db": [
+"m2",
+"jaay, jaay, 'in$aalla."
 ]
 }

@@ -10,7 +10,7 @@ for u in U:
         for f,g in forms: G.setdefault(f,(g,id))
 for k,g in GLOSS.items(): G.setdefault(k,(g,None))
 def clip(t,v):
-    k=hashlib.md5((v+t).encode()).hexdigest()[:10];aud[k]=[v,t];return k
+    k=hashlib.md5((v+t+'2').encode()).hexdigest()[:10];aud[k]=[v,t];return k
 W=r"[A-Za-z0-9'$]+"
 def toks(t):
     ws=re.findall(W+r"|[^A-Za-z0-9'$\s]+",t);o=[];i=0
