@@ -14,6 +14,11 @@ export const half=(u:Unit)=>Math.ceil(u.words.length/2);
 export const FIRST={he:'שׁוּ אָאל?',g:'מה הוא אמר?',a:'b7fb3d9f76',q:'שׁוּ קָאל?',qa:'c7b20a2b68',b:'שׁוּ גָאל?',ba:'aa4ffe7ea7'};
 /** The recording of each single word, by its spelling: [man, woman]. */
 export const SPOKEN=new Map<string,[string,string]>(UNITS.flatMap(u=>[...[...u.sents,...u.call.lines].flatMap(s=>s.t.flatMap(t=>t.a?[[t.he,t.a] as [string,[string,string]]]:[])),...u.words.flatMap(w=>w.forms.map(f=>[f.he,f.a] as [string,[string,string]]))]));
+/** How to read a sign that Hebrew does not have, told once: at the first word that uses it. */
+export const READ=new Map<string,string>();
+{const told=new Set<string>(),strip=(s:string)=>s.replace(/[\u0591-\u05c7]/g,'');
+for(const u of UNITS)for(const w of u.words)for(const [r,t] of [[/ח'/,"ח' נשמעת כמו כ' רפויה, כמו ב\"אוכל\"."],[/ח(?!')/,'ח נשמעת עמוק מהגרון, כמו במבטא תימני.'],[/ע'/,"ע' נשמעת קרוב לר' ישראלית."],[/ג'/,"ג' נשמעת כמו ב\"ג'ירפה\"."]] as const)
+  if(!told.has(t)&&!READ.has(w.id)&&r.test(strip(w.forms[0].he))){told.add(t);READ.set(w.id,t)}}
 export const UNIT_OF=new Map(UNITS.flatMap(u=>u.words.map(w=>[w.id,u.id] as const)));
 /** Which voice, m or f, speaks each clip. */
 export const VOICE=new Map<string,string>(UNITS.flatMap(u=>[...u.words.flatMap(w=>[...w.forms,...(w.q?[w.q]:[])].flatMap(f=>[[f.a[0],'m'],[f.a[1],'f']] as [string,string][])),...[...u.sents,...u.call.lines].map(s=>[s.a,s.v] as [string,string])]));
