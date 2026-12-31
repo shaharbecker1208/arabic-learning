@@ -319,6 +319,9 @@ q='כמה היא משלמת בסוף?',opts=['ארבעים שקל','חמישים
 ORDER='basics hello polite smalltalk who where numbers time family grocery no verbs taxi street doctor loud'.split()
 U.sort(key=lambda u:ORDER.index(u['id']))
 
+# which two forms of a word are its man / woman pair; matching shows both, side by side
+MF={**dict.fromkeys('habibi kiif akhbar mnih yatik yafik tfaddal asef please fahme inta jaay hada sahbi late wait jib hungry taal waqqef qarib biid tired sick salamtak amut isma bahibbak majnun shumalak'.split(),[0,1]),
+**dict.fromkeys('ismi ween biddi indi bashuf'.split(),[1,2])}
 # words that show up in sentences but are not taught as items
 GLOSS={"kam":'כמה (לספירה)',"jaayiin":'באים',"'uxtak":'אחותך',"bilma7aTTa":'בתחנה',"ma7aTTaat":'תחנות',"taksi":'מונית',"'aaji":'לבוא (אני)',"il2ahwe":'הקפה',"ilbeet":'הבית',"ilma7all":'החנות, המקום',"'arb3iin":'ארבעים',"$wayyet":'קצת (לפני שם עצם)',"huwwe":'הוא',"kull":'כל',"ba3dak":'אתה עדיין',"Dall":'נשאר',"haada":'זה',"ma3":'עם',"sallmi":'תמסרי ד"ש',"3aleehum":'להם, עליהם',
 "'alla":'אלוהים',"ysallmak":'ישמור אותך',"w":'ו־',"ta3aal":'בוא',"yaa":'יא (פנייה)',"'ili":'יש לי; כבר (זמן)',"daana":'דנה',"7eefa":'חיפה',

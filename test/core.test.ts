@@ -3,8 +3,8 @@ import {readFileSync,existsSync} from 'node:fs';
 import {registerHooks} from 'node:module';
 registerHooks({load(u,c,n){return u.endsWith('content.json')?{format:'module',shortCircuit:true,source:'export default '+readFileSync(new URL(u),'utf8')}:n(u,c)}});
 const {empty,grade,streak,merge,dayKey}=await import('../src/state.ts');
-const {UNITS,WORDS}=await import('../src/content.ts');
-const {lesson,placement,review}=await import('../src/exercises.ts');
+const {UNITS,WORDS,half}=await import('../src/content.ts');
+const {lesson,placement,review,pairs}=await import('../src/exercises.ts');
 const {search}=await import('../src/search.ts');
 test('streak survives until the end of the next day',()=>{
   const now=new Date(2026,11,30,9),d=(n:number)=>dayKey(new Date(2026,11,30-n));
@@ -51,4 +51,11 @@ test('the view outside follows the clock',async()=>{
   for(let d=1;d<31;d++)assert.equal(ride(new Date(2026,6,d,12)).rain,false);
   assert.ok(Array.from({length:30},(_,d)=>ride(new Date(2026,0,d+1,12)).rain).includes(true));
   assert.ok(outside({part:'day',rain:false})&&right(5,0)!==right(4,0)&&summed(3,3)!==summed(1,3));
+});
+test('matching shows a word both to a man and to a woman, and never two alike',()=>{
+  for(const u of UNITS)for(const ws of [u.words.slice(0,half(u)),u.words.slice(half(u))])for(let i=0;i<40;i++){
+    const ps=pairs(ws),f=ps.map(p=>p.w.forms[p.f]);assert.equal(ps.length,5);
+    assert.equal(new Set(f.map(x=>x.g)).size,5);assert.equal(new Set(f.map(x=>x.he)).size,5);
+    if(ws.some(w=>w.mf))assert.ok(ps.some(p=>p.w.mf&&ps.filter(q=>q.w===p.w).length===2),u.id);
+  }
 });

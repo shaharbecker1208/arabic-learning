@@ -8,7 +8,7 @@ import * as fx from './fx.ts';
 import {answerXp} from './state.ts';
 import {between as LINES,right} from './ride.ts';
 import {slide,type Slide} from './Slides.tsx';
-import {q,shuffle,type Ex} from './exercises.ts';
+import {q,shuffle,type Ex,type Pair} from './exercises.ts';
 import {Icon} from './Icon.tsx';
 export type Result={id:string;ok:boolean};
 type P={/** Level check: there is a way to say this one is new, so nobody has to guess. */check?:boolean;ex:Ex;onDone:(ok:boolean,r:Result[],answer?:string)=>void;locked:boolean};
@@ -28,9 +28,9 @@ const Opts=({o,pick,right,on,locked,two}:{two?:boolean;o:{k:string;t:string}[];p
   <div className={"opts"+(two?" two":"")}>{o.map(x=><button type="button" key={x.k} disabled={locked} aria-pressed={pick===x.k} className={locked?(x.k===right?'good':x.k===pick?'bad':''):''} onClick={()=>on(x.k)}>{x.t}</button>)}</div>;
 
 function Intro({ex,onDone}:P&{ex:Extract<Ex,{k:'intro'}>}){
-  const {w}=ex,f=useContext(Female),[x,y]=w.forms,k=x.a[f?1:0];
+  const {w}=ex,f=useContext(Female),x=w.forms[0],more=w.forms.slice(1,1+(w.mf?.[1]??1)),k=x.a[f?1:0];
   return <><Bubble k={k}><p className="ar">{x.he}</p><Sound k={k} auto/></Bubble><h2 className="kind">מילה חדשה</h2><p className="gloss">{x.g}</p>
-    {y&&<div className="also"><button type="button" className="mini" aria-label="להשמיע" onClick={()=>play(y.a[f?0:1])}><Icon n="sound"/></button><b className="ar sm">{y.he}</b><span>{y.g}</span></div>}
+    {more.map(y=><div className="also" key={y.he}><button type="button" className="mini" aria-label="להשמיע" onClick={()=>play(y.a[f?0:1])}><Icon n="sound"/></button><b className="ar sm">{y.he}</b><span>{y.g}</span></div>)}
     {w.q&&<div className="also"><button type="button" className="mini" aria-label="להשמיע במבטא של הכפר" onClick={()=>play(w.q!.a[f?1:0])}><Icon n="sound"/></button><b className="ar sm">{w.q.he}</b><span>כך בחלק מהכפרים</span></div>}
     {w.note&&<p className="note">{w.note}</p>}{READ.has(w.id)&&<p className="note">{READ.get(w.id)}</p>}<div className="foot"><button className="go" onClick={()=>onDone(true,[])}>המשך</button></div></>;
 }
@@ -49,20 +49,20 @@ function Choice({ex,onDone,locked,check}:P&{ex:Extract<Ex,{k:'hear'|'pick'}>}){
 }
 /** Pairs can start from either side. Every tap answers back: chosen, a pair, or not a pair. */
 function Match({ex,onDone,locked}:P&{ex:Extract<Ex,{k:'match'}>}){
-  const [sel,ss]=useState<{side:0|1;w:Item}|null>(null),[done,sd]=useState<string[]>([]),[bad,sb]=useState<[string,string]|null>(null),miss=useRef(new Set<string>());
-  const right=useMemo(()=>shuffle(ex.ws),[ex]),last=ex.ws.find(w=>w.id===done.at(-1));
-  const tap=(side:0|1,w:Item)=>{
-    if(bad)return;if(side===0)play(w.forms[0].a[0]);
-    if(!sel||sel.side===side){ss(sel?.w.id===w.id&&side===1?null:{side,w});return}
-    const [snd,mean]=side===0?[w,sel.w]:[sel.w,w];ss(null);
-    if(snd.id===mean.id){const d=[...done,w.id];sd(d);if(d.length<ex.ws.length)fx.good(d.length-1);else onDone(true,ex.ws.map(x=>({id:x.id,ok:!miss.current.has(x.id)})))}
-    else{miss.current.add(snd.id);fx.bad();sb([snd.id,mean.id]);setTimeout(()=>sb(null),650)}
+  const [sel,ss]=useState<{side:0|1;p:Pair}|null>(null),[done,sd]=useState<string[]>([]),[bad,sb]=useState<[string,string]|null>(null),miss=useRef(new Set<string>());
+  const right=useMemo(()=>shuffle(ex.ps),[ex]),id=(p:Pair)=>p.w.id+p.f,form=(p:Pair)=>p.w.forms[p.f],last=ex.ps.find(p=>id(p)===done.at(-1));
+  const tap=(side:0|1,p:Pair)=>{
+    if(bad)return;if(side===0)play(form(p).a[0]);
+    if(!sel||sel.side===side){ss(sel&&id(sel.p)===id(p)&&side===1?null:{side,p});return}
+    const [snd,mean]=side===0?[p,sel.p]:[sel.p,p];ss(null);
+    if(id(snd)===id(mean)){const d=[...done,id(p)];sd(d);if(d.length<ex.ps.length)fx.good(d.length-1);else onDone(true,[...new Set(ex.ps.map(x=>x.w.id))].map(id=>({id,ok:!miss.current.has(id)})))}
+    else{miss.current.add(snd.w.id);fx.bad();sb([id(snd),id(mean)]);setTimeout(()=>sb(null),650)}
   };
-  const cls=(side:0|1,w:Item)=>done.includes(w.id)?'paired':bad?.[side]===w.id?'bad':'';
-  const say=bad?'זה לא זוג. אפשר לנסות שוב.':sel?(sel.side===0?`${sel.w.forms[0].he}. מה זה אומר?`:`${sel.w.forms[0].g}. איך אומרים את זה?`):last?`נכון: ${last.forms[0].he} = ${last.forms[0].g}`:'';
-  const btn=(side:0|1,w:Item,label:string|undefined,body:React.ReactNode)=><button key={w.id} disabled={locked||done.includes(w.id)} aria-pressed={sel?.side===side&&sel.w.id===w.id} className={cls(side,w)} aria-label={label} onClick={()=>tap(side,w)}>{body}</button>;
-  return <><h2>להתאים מילה לפירוש</h2><p className={'told'+(bad?' no':!sel&&last?' yes':'')} role="status">{!bad&&!sel&&last&&<Icon n="check"/>}<span>{say}</span></p><div className="match"><div>{ex.ws.map(w=>btn(0,w,undefined,<><Icon n={done.includes(w.id)?'check':'sound'}/><span className="ar">{w.forms[0].he}</span></>))}</div>
-    <div>{right.map(w=>btn(1,w,undefined,<>{done.includes(w.id)&&<Icon n="check"/>}{w.forms[0].g}</>))}</div></div></>;
+  const cls=(side:0|1,p:Pair)=>done.includes(id(p))?'paired':bad?.[side]===id(p)?'bad':'';
+  const say=bad?'זה לא זוג. אפשר לנסות שוב.':sel?(sel.side===0?`${form(sel.p).he}. מה זה אומר?`:`${form(sel.p).g}. איך אומרים את זה?`):last?`נכון: ${form(last).he} = ${form(last).g}`:'';
+  const btn=(side:0|1,p:Pair,body:React.ReactNode)=><button key={id(p)} disabled={locked||done.includes(id(p))} aria-pressed={sel?.side===side&&id(sel.p)===id(p)} className={cls(side,p)} onClick={()=>tap(side,p)}>{body}</button>;
+  return <><h2>להתאים מילה לפירוש</h2><p className={'told'+(bad?' no':!sel&&last?' yes':'')} role="status">{!bad&&!sel&&last&&<Icon n="check"/>}<span>{say}</span></p><div className="match"><div>{ex.ps.map(p=>btn(0,p,<><Icon n={done.includes(id(p))?'check':'sound'}/><span className="ar">{form(p).he}</span></>))}</div>
+    <div>{right.map(p=>btn(1,p,<>{done.includes(id(p))&&<Icon n="check"/>}{form(p).g}</>))}</div></div></>;
 }
 function Means({ex,onDone,locked}:P&{ex:Extract<Ex,{k:'means'}>}){
   const [p,sp]=useState<string|null>(null);
@@ -112,7 +112,7 @@ const View=(p:P)=>{const {ex}=p;switch(ex.k){case'intro':return <Intro {...p} ex
 
 const name=(e:Ex)=>e.k+('alt' in e&&e.alt?'q':'')+('w' in e?e.w.id:'s' in e?e.s.a:'');
 /** A lesson left in the middle waits where it stopped. */
-const MID='elkhat-mid',V=WORDS.size;
+const MID='elkhat-mid',V=WORDS.size+1e3;   // changes when the shape of an exercise does
 type Mid={v:number;base:number;id:string;at:number;queue:Ex[];i:number;run:number;won:number;log:Result[];first:boolean[];tries:[string,number][]};
 const half=(id?:string):Mid|null=>{try{const m=JSON.parse(localStorage.getItem(MID)||'null') as Mid|null;return id&&m&&m.v===V&&m.id===id&&Date.now()-m.at<864e5?m:null}catch{return null}};
 const drop=()=>{try{localStorage.removeItem(MID)}catch{/* private mode */}};
@@ -121,7 +121,7 @@ export function Lesson({id,plan:fresh,title,onExit,onFinish,once,unit}:{id?:stri
   const log=useRef<Result[]>(mid?.log??[]),first=useRef<boolean[]>(mid?.first??[]),over=useRef(false),busy=useRef(false),won=useRef(mid?.won??0),[got,setGot]=useState({t:mid?.won??0,g:0}),beat=useRef({at:mid?.i??0,n:Math.floor(Math.random()*3)}),tries=useRef(new Map<string,number>(mid?.tries)),ex=queue[i];
   const [slot,setSlot]=useState<HTMLElement|null>(null),[run,setRun]=useState(mid?.run??0),[move,setMove]=useState(''),playing=usePlaying();
   // in a review or a level check, each word is said by the passenger it was learned from
-  const uid=unit??UNIT_OF.get('w' in ex?ex.w.id:'ws' in ex?ex.ws[0].id:'')??'basics',who=PEOPLE[uid];
+  const uid=unit??UNIT_OF.get('w' in ex?ex.w.id:'ps' in ex?ex.ps[0].w.id:'')??'basics',who=PEOPLE[uid];
   const part=(i+(fb?.ok?1:0))/queue.length;
   const flip=(k:string)=>setMove(m=>k+(m.endsWith('2')?'1':'2'));
   useEffect(()=>()=>stop(),[]);

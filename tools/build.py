@@ -1,7 +1,7 @@
 """content.py -> src/content.json + tools/audio.json + docs/verification.md.  Usage: build.py SRC_DIR"""
 import json,sys,os,hashlib,re
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
-from content import U,GLOSS,CHECKED,REVIEW,QAF
+from content import U,GLOSS,CHECKED,REVIEW,QAF,MF
 from phon import hebrew,he_word
 import verify
 G={};aud={}
@@ -28,7 +28,7 @@ out=[];md=[];cnt={'ok':0,'rev':0}
 for u in U:
     ws=[]
     for id,forms,note,al in u['words']:
-        ws.append(dict(id=id,note=note,alias=al,forms=[dict(he=hebrew(f),g=g,a=[clip(f,'m'),clip(f,'f')]) for f,g in forms],**({'q':dict(he=hebrew(forms[0][0].replace('2','q')),a=[clip(forms[0][0].replace('2','q'),'m'),clip(forms[0][0].replace('2','q'),'f')])} if id in QAF else {})))
+        ws.append(dict(id=id,note=note,alias=al,forms=[dict(he=hebrew(f),g=g,a=[clip(f,'m'),clip(f,'f')]) for f,g in forms],**({'mf':MF[id]} if id in MF else {}),**({'q':dict(he=hebrew(forms[0][0].replace('2','q')),a=[clip(forms[0][0].replace('2','q'),'m'),clip(forms[0][0].replace('2','q'),'f')])} if id in QAF else {})))
         for f,g in forms:
             src=CHECKED.get(f)
             if not src and f not in REVIEW:

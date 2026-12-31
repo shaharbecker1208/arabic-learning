@@ -1,6 +1,6 @@
 import raw from './content.json';
 export type Form={he:string;g:string;a:[string,string]};
-export type Item={id:string;note:string;alias:string[];forms:Form[];/** The same word where qaf is still said as q. */q?:{he:string;a:[string,string]}};
+export type Item={id:string;note:string;alias:string[];forms:Form[];/** The two forms that differ only by man or woman. */mf?:[number,number];/** The same word where qaf is still said as q. */q?:{he:string;a:[string,string]}};
 export type Tok={he:string;g:string;/** Only on small words that are not taught on their own. */a?:[string,string];w?:string;p?:string};
 export type Sent={v:string;t:Tok[];g:string;a:string};
 export type Line=Sent&{s:string};

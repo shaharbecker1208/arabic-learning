@@ -1,9 +1,11 @@
 import {UNITS,WORDS,half,type Item,type Sent,type Unit} from './content.ts';
+/** One form of a word, to be matched with its meaning. */
+export type Pair={w:Item;f:number};
 export type Ex=
  |{k:'intro';w:Item}
  |{k:'hear'|'pick';w:Item;opts:Item[];alt?:boolean}   // alt: said with a q, as in the villages
  |{k:'accent';w:Item}
- |{k:'match';ws:Item[]}
+ |{k:'match';ps:Pair[]}
  |{k:'means';s:Sent;opts:string[]}
  |{k:'build';s:Sent;tiles:{he:string;id:number}[]}   // id is the tile's place in the shuffled list
  |{k:'catch';s:Sent;opts:{id:string;g:string}[];ans:string[]}
@@ -27,13 +29,20 @@ function caught(s:Sent,u:Unit):Ex|null{
   const no=shuffle(u.words.filter(w=>!ans.includes(w.id))).slice(0,3);
   return {k:'catch',s,ans,opts:shuffle([...ans,...no.map(w=>w.id)].map(id=>({id,g:s.t.find(t=>t.w===id)?.g??WORDS.get(id)!.forms[0].g})))};
 }
+/** Five pairs. A word said differently to a man and to a woman comes with both, because telling them apart is the exercise. */
+export function pairs(ws:Item[]):Pair[]{
+  const o:Pair[]=[],r=shuffle(ws),add=(w:Item,fs:number[])=>{const n=fs.map(f=>w.forms[f]);if(o.length+fs.length<=5&&!o.some(p=>n.some(x=>x.g===p.w.forms[p.f].g||x.he===p.w.forms[p.f].he)))fs.forEach(f=>o.push({w,f}))};
+  r.filter(w=>w.mf).slice(0,2).forEach(w=>add(w,w.mf!));
+  r.filter(w=>!o.some(p=>p.w===w)).sort((a,b)=>+!!a.mf-+!!b.mf).forEach(w=>add(w,[0]));
+  return shuffle(o);
+}
 export function lesson(u:Unit,stop:number):Ex[]{
   const h=half(u);
   if(stop<2){
     const ws=stop?u.words.slice(h):u.words.slice(0,h),pool=stop?u.words:ws,o:Ex[]=[];
     let told=false;
     ws.forEach((w,i)=>{o.push({k:'intro',w});if(w.q&&!told&&u.id==='where'){told=true;o.push({k:'accent',w})}o.push(q('hear',w,pool));if(i>1)o.push(q(i%2?'pick':'hear',ws[i-2],pool))});
-    o.push({k:'match',ws:shuffle(ws).slice(0,5)});
+    o.push({k:'match',ps:pairs(ws)});
     shuffle(ws).slice(0,3).forEach((w,i)=>o.push(q(i%2?'hear':'pick',w,pool)));
     ws.filter(w=>w.q).forEach(w=>o.push(q('hear',w,pool,true)));
     return o;
