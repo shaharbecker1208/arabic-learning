@@ -4,7 +4,7 @@ import {FIRST,STOPS,UNITS,WORDS,type Unit} from './content.ts';
 import {lesson,placement,review,type Ex} from './exercises.ts';
 import {dayKey,dueWords,empty,GOAL,LESSON_XP,PERFECT_XP,grade,TOP,known,load,merge,save,streak,xp,type State} from './state.ts';
 import {outside,ride,summed} from './ride.ts';
-import {client,enabled,explain,push,type Session} from './sync.ts';
+import {client,enabled,member,gated,checkGate,explain,push,type Session} from './sync.ts';
 import {Lesson,type Result} from './Lesson.tsx';
 import {Call,share} from './Call.tsx';
 import {CENTRAL,LINES,lineOf,type Way} from './lines.ts';
@@ -37,7 +37,7 @@ const Tab=({title,lead,who,children}:{title:string;lead?:string;who:string;child
 
 export const App=()=><><Main/><Slides/></>;
 function Main(){
-  const [s,set]=useState<State>(load),h=useHash(cover),[ses,ss]=useState<Session|null>(null),[sync,sy]=useState<'idle'|'busy'|'ok'|'err'>('idle'),[recover,srec]=useState(false);
+  const [s,set]=useState<State>(load),h=useHash(cover),[ses,ss]=useState<Session|null>(null),[sync,sy]=useState<'idle'|'busy'|'ok'|'err'>('idle'),[recover,srec]=useState(false),[gate,sgate]=useState(gated);
   const [end,se]=useState<null|{xp:number;won:number;flawless:boolean;right:number;total:number;title:string;first:boolean;unit?:string;before:number}>(null),ref=useRef(s);
   ref.current=s;
   // the light outside follows the clock, also when the app was left open
@@ -48,7 +48,8 @@ function Main(){
   useEffect(()=>{if(!enabled)return;let off=()=>{};let dead=false;
     client().then(c=>{if(dead)return;const {data}=c.auth.onAuthStateChange((e,x)=>{ss(x);if(e==='PASSWORD_RECOVERY'){srec(true);go('/me')}});off=()=>data.subscription.unsubscribe()}).catch(()=>{});
     return()=>{dead=true;off()}},[]);
-  const uid=ses?.user.id;
+  useEffect(()=>{checkGate().then(sgate)},[]);
+  const uid=ses?.user.id,inside=!!ses||member(),locked=gate&&!inside;
   const pushNow=useCallback(async()=>{if(!uid)return;sy('busy');try{const m=await push(ref.current,uid);set(x=>merge(x,m));sy('ok')}catch{sy('err')}},[uid]);
   useEffect(()=>{pushNow()},[pushNow]);
   useEffect(()=>{const f=()=>{pushNow()};addEventListener('online',f);return()=>removeEventListener('online',f)},[pushNow]);
@@ -64,7 +65,9 @@ function Main(){
   const caught=(k:string)=>(got:boolean,ids:string[])=>update(x=>{const words={...x.words},d=dayKey();ids.forEach(id=>{words[id]=grade(words[id],true)});return {...x,words,done:got?{...x.done,[k]:x.done[k]??Date.now()}:x.done,days:{...x.days,[d]:(x.days[d]||0)+ids.length+(got?LESSON_XP:0)}}});
   const [,a,b,c]=h.split('/');
   const plan=useMemo<Ex[]>(()=>{if(a==='l'){const u=UNITS.find(u=>u.id===b);return u&&+c<4?lesson(u,+c):[]}if(a==='review-run')return review([...new Set([...dueWords(ref.current),...Object.keys(ref.current.words).sort((x,y)=>ref.current.words[x].b-ref.current.words[y].b)])]);return[]},[h]);
-  if(s.start===null)return <Start onDone={(n,ok)=>{update(x=>{const words={...x.words};UNITS.slice(0,n).forEach(u=>u.words.forEach(w=>{words[w.id]??={b:2,due:Date.now()+2*864e5,s:Date.now()}}));ok.forEach(id=>{words[id]=grade(words[id],true)});return {...x,start:n,from:UNITS[n].id,words}});go(`/l/${UNITS[n].id}/0`)}} login={()=>{update(x=>({...x,start:0}));go('/me')}}/>;
+  if(recover)return <div className="shell"><Me ses={ses} sync={sync} s={s} recover={recover} onRecovered={()=>srec(false)} out={()=>set(empty())}/></div>;
+  if(locked&&s.start!==null)return <Join s={s}/>;
+  if(s.start===null)return <Start locked={locked} inside={inside} wait={inside&&sync!=='ok'&&sync!=='err'} onDone={(n,ok)=>{update(x=>{const words={...x.words};UNITS.slice(0,n).forEach(u=>u.words.forEach(w=>{words[w.id]??={b:2,due:Date.now()+2*864e5,s:Date.now()}}));ok.forEach(id=>{words[id]=grade(words[id],true)});return {...x,start:n,from:UNITS[n].id,words}});go(`/l/${UNITS[n].id}/0`)}} login={()=>{update(x=>({...x,start:0}));go('/me')}}/>;
   if(a==='l'){
     const u=UNITS.find(u=>u.id===b);
     if(u&&+c===4)return <Call key={h} u={u} s={s} onExit={()=>go('/')} onFinish={ok=>finish(`${b}-4`,u.call.title,ok?[...new Set(u.call.lines.flatMap(l=>l.t.flatMap(t=>t.w&&known(s,t.w)?[t.w]:[])))].map(id=>({id,ok:true})):[],ok?5:0,5)}/>;
@@ -82,17 +85,24 @@ function Main(){
 }
 
 const LEVELS=[['מתחילים מאפס','יאללה, אהלן, ואולי וואלה.',0],['יש כמה מילים','ברכות, "איפה", "רוצה".',LINES[0].units.length],['אפשר לעקוב אחרי שיחה פשוטה','חסר ביטחון ואוצר מילים.',LINES[0].units.length+LINES[1].units.length]] as const;
-function Start({onDone,login}:{onDone:(n:number,ok:string[])=>void;login:()=>void}){
+/** The way in. What was learned on this device before is carried into the account by the first sync. */
+function Join({s}:{s?:State}){
+  const [m,sm]=useState(''),n=s?Object.values(s.words).filter(w=>w.b>0).length:0;
+  return <main className="start join"><Crowd/><section><h1>{n?'לשמור את מה שכבר נלמד':'רגע לפני שעולים'}</h1><p>{n?`${n} מילים ו־${xp(s!)} נקודות מחכות כאן. נרשמים פעם אחת, והכול עובר לחשבון.`:'אימייל וסיסמה, וההתקדמות נשמרת בכל מכשיר. בחינם.'}</p><Account first say={sm}/><p role="status" className="hint">{m}</p></section></main>;
+}
+function Start({onDone,login,locked,inside,wait}:{onDone:(n:number,ok:string[])=>void;login:()=>void;locked:boolean;inside:boolean;wait:boolean}){
   const [max,sm]=useState<number|null>(null),t=useMemo(()=>placement(max??0),[max]);
   const [r,sr]=useState<null|{n:number;ok:string[]}>(null);
-  const [hi,shi]=useState(true),[woke,sw]=useState(false),talk=!!usePlaying(),um=PEOPLE.smalltalk;
+  const [hi,shi]=useState(!inside),[woke,sw]=useState(false),talk=!!usePlaying(),um=PEOPLE.smalltalk;
   if(hi)return <main className="start hi"><h1>הנה המילה הראשונה שלך</h1><button className={'first'+(woke?' on':'')} onClick={()=>{sw(true);play(FIRST.qa)}}><span className="ar">{FIRST.q}</span><span>{woke?`משמעותה: ${FIRST.g}`:'נגיעה, ושומעים'}</span>{woke&&<small>בעיר הק' נעלמת: {FIRST.he}</small>}</button>
     <div className={'peek'+(woke?' on':'')}><Face p={um} talk={talk}/></div><div className="up"><button className={'go'+(woke?' on':'')} onClick={()=>slide({k:'stop',over:'עלינו',title:'הדלתות נסגרות',open:{over:'יאללה',title:'הדלתות נפתחות'}},()=>shi(false))}>{woke?'לעלות לאוטובוס':'לדלג'}</button></div></main>;
+  if(locked)return <Join/>;
+  if(wait)return <main className="start"><Crowd/><section><p role="status">בודקים אם יש כבר התקדמות בחשבון...</p></section></main>;
   if(r)return <main className="start"><Crowd/><section><h1>{r.n?`מתחילים ב${lineOf(UNITS[r.n].id)!.name}: ${UNITS[r.n].title}`:'מתחילים מהתחנה הראשונה'}</h1><p>{PEOPLE[UNITS[r.n].id].name} כבר באוטובוס. {r.n?'הנוסעים מהתחנות הקודמות מחכים גם הם, ומילים שלהם יחזרו בחזרות.':'כל שיעור לוקח כמה דקות.'}</p><button className="go" onClick={()=>onDone(r.n,r.ok)}>לדרך</button></section></main>;
   if(max)return <Lesson once plan={t.map(x=>x.ex)} title="בדיקת רמה" onExit={()=>sm(null)} onFinish={(_,__,___,first)=>{let n=0;while(n<max&&t.every((x,i)=>x.unit!==n||first[i]))n++;sr({n:Math.min(n,UNITS.length-1),ok:t.flatMap((x,i)=>first[i]&&x.ex.k==='hear'?[x.ex.w.id]:[])})}}/>;
   return <main className="start"><Crowd/><section><Mark/><h1>להבין את השיחה שליד המושב</h1><p>ערבית מדוברת, בתעתיק עברי. כמה כבר יש?</p>
     <div className="opts">{LEVELS.map(([t,d,n])=><button key={n} onClick={()=>n?sm(n):onDone(0,[])}><b>{t}</b><small>{d}{n?' מתחילים בבדיקת שמיעה קצרה.':''}</small></button>)}</div>
-    {enabled&&<button className="link" onClick={login}>יש לי כבר חשבון</button>}</section></main>;
+    {enabled&&!inside&&<button className="link" onClick={login}>יש לי כבר חשבון</button>}</section></main>;
 }
 const Crowd=()=><div className="crowd" aria-hidden="true">{['hello','loud','where','time'].map((k,i)=><Face key={k} p={PEOPLE[k]}/>)}</div>;
 function nextStop(s:State){
@@ -149,26 +159,31 @@ function Done({e,n,s}:{e:{xp:number;won:number;flawless:boolean;right:number;tot
       {more&&<a className="go" href={`#/l/${e.unit}/5`}>{p!.name} עוד בטלפון. להקשיב?</a>}{on&&!more&&<a className="go" href={on.href}>{on.t}</a>}<a className={on||more?'link':'go'} href="#/">חזרה לאוטובוס</a></section></main>;
 }
 
-function Me({ses,sync,s,out,recover,onRecovered}:{ses:Session|null;sync:string;s:State;out:()=>void;recover:boolean;onRecovered:()=>void}){
-  const [up,su]=useState(false),[m,sm]=useState(''),[busy,sb]=useState(false),[ask,sa]=useState(false);
+/** Email and password: a new account, an existing one, or a new password. */
+function Account({first=false,recover=false,onRecovered,say}:{first?:boolean;recover?:boolean;onRecovered?:()=>void;say:(m:string)=>void}){
+  const [up,su]=useState(first),[busy,sb]=useState(false),sm=say;
   const act=async(f:FormData)=>{sb(true);sm('');try{const c=await client(),email=String(f.get('email')||''),password=String(f.get('password')||'');
-    if(recover){const {error}=await c.auth.updateUser({password});if(error)throw error;onRecovered();sm('הסיסמה הוחלפה.')}
+    if(recover){const {error}=await c.auth.updateUser({password});if(error)throw error;onRecovered?.();sm('הסיסמה הוחלפה.')}
     else if(up){const {data,error}=await c.auth.signUp({email,password,options:{emailRedirectTo:location.origin}});if(error)throw error;if(!data.session)sm('כמעט שם: נשלח קישור לאימייל כדי לאשר את החשבון.')}
     else{const {error}=await c.auth.signInWithPassword({email,password});if(error)throw error}
   }catch(e){sm(explain((e as Error).message||''))}sb(false)};
   const forgot=async()=>{const email=(document.getElementById('email') as HTMLInputElement).value;if(!email){sm('צריך למלא קודם את האימייל.');return}const {error}=await (await client()).auth.resetPasswordForEmail(email,{redirectTo:location.origin});sm(error?explain(error.message):'אם יש חשבון כזה, נשלח אליו קישור להחלפת סיסמה.')};
+  return <form onSubmit={e=>{e.preventDefault();act(new FormData(e.currentTarget))}}>{!first&&<p className="lead">{recover?'בחירת סיסמה חדשה':'עם חשבון, ההתקדמות עוברת בין הטלפון למחשב. מה שנלמד עד עכשיו יישמר.'}</p>}
+      {!recover&&<label>אימייל<input id="email" name="email" type="email" dir="ltr" autoComplete="email" required/></label>}<label>סיסמה<input id="password" name="password" type="password" dir="ltr" minLength={8} autoComplete={up||recover?'new-password':'current-password'} required/>{(up||recover)&&<small>לפחות 8 תווים</small>}</label>
+      <button className="go" disabled={busy}>{recover?'שמירה':up?'הרשמה':'התחברות'}</button>{!recover&&<div><button type="button" className="link" onClick={()=>{su(!up);sm('')}}>{up?'יש לי כבר חשבון':'לפתוח חשבון חדש'}</button>{!up&&<button type="button" className="link" onClick={forgot}>שכחתי סיסמה</button>}</div>}</form>;
+}
+function Me({ses,sync,s,out,recover,onRecovered}:{ses:Session|null;sync:string;s:State;out:()=>void;recover:boolean;onRecovered:()=>void}){
+  const [m,sm]=useState(''),[ask,sa]=useState(false);
   return <Tab who="verbs" title="החשבון שלי"><div className="big sm"><div><b><Badge n="flame"/>{streak(s.days)}</b><span>ימים ברצף</span></div><div><b><Badge n="bolt"/>{xp(s)}</b><span>נקודות</span></div><div><b>{Object.values(s.words).filter(w=>w.b>0).length}</b><span>מילים מוכרות</span></div></div>
     {!enabled?<p className="lead">ההתקדמות נשמרת בדפדפן הזה. סנכרון בין מכשירים יופעל כשהאתר יחובר לחשבון.</p>
     :ses&&!recover?<><p className="lead">מחובר/ת כ־<bdi>{ses.user.email}</bdi>. {sync==='err'?'הסנכרון האחרון לא הצליח. ההתקדמות שמורה כאן, וננסה שוב.':sync==='busy'?'מסנכרן...':'ההתקדמות מסונכרנת.'}</p>
       {ask?<><p>{sync==='err'?'יש התקדמות שעוד לא סונכרנה. ביציאה היא תימחק מהמכשיר הזה.':'ביציאה ההתקדמות תוסר מהמכשיר הזה ותישאר בחשבון.'}</p><button className="ghost" onClick={async()=>{const {error}=await (await client()).auth.signOut({scope:'local'});if(!error)out()}}>לצאת</button> <button className="link" onClick={()=>sa(false)}>ביטול</button></>:<button className="ghost" onClick={()=>sa(true)}>יציאה מהחשבון</button>}</>
-    :<form onSubmit={e=>{e.preventDefault();act(new FormData(e.currentTarget))}}><p className="lead">{recover?'בחירת סיסמה חדשה':'עם חשבון, ההתקדמות עוברת בין הטלפון למחשב. מה שנלמד עד עכשיו יישמר.'}</p>
-      {!recover&&<label>אימייל<input id="email" name="email" type="email" dir="ltr" autoComplete="email" required/></label>}<label>סיסמה<input id="password" name="password" type="password" dir="ltr" minLength={8} autoComplete={up||recover?'new-password':'current-password'} required/></label>
-      <button className="go" disabled={busy}>{recover?'שמירה':up?'פתיחת חשבון':'התחברות'}</button>{!recover&&<div><button type="button" className="link" onClick={()=>{su(!up);sm('')}}>{up?'יש לי כבר חשבון':'לפתוח חשבון חדש'}</button>{!up&&<button type="button" className="link" onClick={forgot}>שכחתי סיסמה</button>}</div>}</form>}
+    :<Account recover={recover} onRecovered={onRecovered} say={sm}/>}
     <p role="status" className="hint">{m}</p>
     <Sounds/>
     <section className="about"><details><summary>איך קוראים את התעתיק</summary><ul><li><b className="ar sm">ח'</b> כמו כ' רפויה, ב"אוכל".</li><li><b className="ar sm">ח</b> עמוקה מהגרון, כמו במבטא תימני.</li><li><b className="ar sm">ע'</b> קרוב לר' ישראלית.</li><li><b className="ar sm">ג'</b> כמו ב"ג'ירפה".</li><li><b className="ar sm">ר</b> מתגלגלת, בקצה הלשון.</li><li><b className="ar sm">פ</b> תמיד רפה, כמו ב"סוף". אין P.</li></ul></details>
       <details><summary>אותה מילה, כמה מבטאים</summary><p>בעיר הק' נעלמת: "{FIRST.he}". בחלק מהכפרים ואצל דרוזים היא נשארת: "{FIRST.q}". אצל בדואים היא הופכת לג' קשה: "{FIRST.b}". המשמעות זהה, מה הוא אמר?</p></details>
       <details><summary>על התוכן והקולות</summary><p>הניב הוא פלסטיני עירוני. המילים נבדקו מול <a href="https://aclanthology.org/2022.wanlp-1.13">Maknuune</a>, לקסיקון אקדמי של הניב, ומול <a href="https://tfaddalu.com/tools/palestinian-arabic-frequency-list">רשימת השכיחויות של Tfaddalu</a> (CC BY 4.0). המשפטים נכתבו לאתר, והקולות ממוחשבים: המודלים <a href="https://huggingface.co/OpenVoiceOS/phoonnx_ar-SA_dii_espeak">dii</a> ו־<a href="https://huggingface.co/OpenVoiceOS/phoonnx_ar-SA_miro_espeak_V2">miro</a> של OpenVoiceOS ו־TigreGotico. ההקלטות ברישיון <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, לשימוש לא מסחרי. דובר או דוברת ילידיים עוד לא עברו עליהם.</p></details>
-      <details><summary>פרטיות</summary><p>בלי חשבון, ההתקדמות נשמרת רק בדפדפן הזה. עם חשבון נשמרים אצלנו האימייל וההתקדמות. הקלטות הקול לא נשלחות לשום מקום ונמחקות מיד. אין פרסומות ואין מעקב.</p></details></section><By/></Tab>;
+      <details><summary>פרטיות</summary><p>בחשבון נשמרים האימייל, הסיסמה (מוצפנת) וההתקדמות. בלי חשבון, ההתקדמות נשמרת רק בדפדפן הזה. הקלטות הקול לא נשלחות לשום מקום ונמחקות מיד. אין פרסומות ואין מעקב.</p></details></section><By/></Tab>;
 }
 const Sounds=()=>{const [on,so]=useState(fx.fxOn);return <label className="switch"><input type="checkbox" checked={on} onChange={e=>{fx.setFx(e.target.checked);so(e.target.checked);if(e.target.checked)fx.good()}}/>צלילי משחק</label>};
