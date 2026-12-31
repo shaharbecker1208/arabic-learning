@@ -2,8 +2,10 @@ import riders from './riders.json';
 /** The passengers, one for each unit.
     They are people first: always in full colour, always with a name. Progress is shown around them, never on their skin.
     Skin tones run across the real range here and are not tied to a role or a mood. Clothes are never a skin colour. */
-export type Hair='short'|'long'|'cap'|'bun'|'beard'|'glasses'|'curly'|'scarf'|'mustache'|'doctor';
-export type Person={name:string;f:boolean;hair:Hair;tint:string;skin:number;shirt:string;/** Colour of a head scarf. */cloth?:string;tease:string;story:string};
+export type Hair='bald'|'short'|'long'|'cap'|'bun'|'beard'|'glasses'|'curly'|'scarf'|'mustache'|'doctor';
+/** What can be chosen for a character. A Person is drawn from it. */
+export type Look={skin:number;hair:Hair;tint:string;shirt:string;cloth?:string;specs?:boolean;beard?:'mustache'|'beard'};
+export type Person={name:string;f:boolean;hair:Hair;tint:string;skin:number;shirt:string;/** Colour of a head scarf. */cloth?:string;specs?:boolean;beard?:'mustache'|'beard';tease:string;story:string};
 const WHITE='#ffffff',DARK='#2f3b45',SAGE='#5f7f78',CREAM='#f3ead9';
 export const PEOPLE:Record<string,Person>={
   basics:{name:'סאמי',f:false,hair:'short',tint:'#2b1d18',skin:1,shirt:DARK,tease:'בשיחת טלפון קצרה.',story:'סוגר עניין בשתי מילים: כן, יאללה.'},

@@ -1,6 +1,9 @@
+import type {Look} from './people.ts';
 export type Word={b:number;due:number;s:number};            // box, due time, last seen
 /** from: the unit the level check chose. It is an id, so new units can be added anywhere. */
-export type State={start:number|null;from?:string;done:Record<string,number>;words:Record<string,Word>;days:Record<string,number>;heard:Record<string,number>};
+/** What the learner is called and looks like. The later change wins. */
+export type Self={name:string;look?:Look;at:number};
+export type State={me?:Self;start:number|null;from?:string;done:Record<string,number>;words:Record<string,Word>;days:Record<string,number>;heard:Record<string,number>};
 export const empty=():State=>({start:null,done:{},words:{},days:{},heard:{}});
 export const GOAL=30;
 const DAY=864e5,GAP=[0,1,2,4,8,16,32,64,128,256];   // long gaps at the end: with a thousand words, the daily review must stay short
@@ -27,7 +30,8 @@ const join=<T,>(a:Record<string,T>,b:Record<string,T>,f:(x:T,y:T)=>T)=>{const o=
 export function merge(a:State,b:Partial<State>|null|undefined):State{
   const c={...empty(),...(b||{})};
   const from=a.from??c.from;
-  return {...(from?{from}:{}),start:a.start===null?c.start:c.start===null?a.start:Math.max(a.start,c.start),done:join(a.done,c.done,Math.min),words:join(a.words,c.words,(x,y)=>y.s>x.s?y:x),
+  const me=(a.me?.at??0)>=(c.me?.at??0)?a.me:c.me;
+  return {...(me?{me}:{}),...(from?{from}:{}),start:a.start===null?c.start:c.start===null?a.start:Math.max(a.start,c.start),done:join(a.done,c.done,Math.min),words:join(a.words,c.words,(x,y)=>y.s>x.s?y:x),
     days:join(a.days,c.days,Math.max),heard:join(a.heard,c.heard,Math.max)};
 }
 const K='elkhat';

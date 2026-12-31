@@ -80,3 +80,7 @@ test('the level check result survives new passengers and a second device',()=>{
   const a={...empty(),start:5,from:'where'};assert.equal(merge(a,empty()).from,'where');assert.equal(merge(empty(),a).from,'where');
 });
 test('a word known for long comes back rarely',()=>{let w=grade(undefined,true,0);for(let i=0;i<12;i++)w=grade(w,true,w.due);assert.ok(w.due-864e5*200>0);assert.ok(grade(w,true,w.due).due-w.due>=864e5*200)});
+test('the later name and character win, and survive a device that has none',()=>{
+  const a={...empty(),me:{name:'א',at:1}},b={...empty(),me:{name:'ב',at:2}};
+  assert.equal(merge(a,b).me?.name,'ב');assert.equal(merge(b,a).me?.name,'ב');assert.equal(merge(a,empty()).me?.name,'א');assert.equal(merge(empty(),a).me?.name,'א');assert.ok(!('me' in merge(empty(),empty())));
+});

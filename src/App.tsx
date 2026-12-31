@@ -9,7 +9,7 @@ import {Lesson,type Result} from './Lesson.tsx';
 import {Call,share} from './Call.tsx';
 import {CENTRAL,LINES,lineOf,type Way} from './lines.ts';
 import {Catching,Gift} from './Catching.tsx';
-import {PEOPLE} from './people.ts';
+import {PEOPLE,type Look} from './people.ts';
 import {Face,usePlaying,Outside} from './Face.tsx';
 import {go,useHash} from './route.ts';
 import * as fx from './fx.ts';
@@ -33,8 +33,9 @@ const origin=(s:State)=>Math.max(0,UNITS.findIndex(u=>u.id===(s.from??OLD[s.star
 const Mark=()=><span className="mark"><svg viewBox="68 116 376 318" aria-hidden="true"><path d="M136 120h240a64 64 0 0 1 64 64v112a64 64 0 0 1-64 64H222l-86 70v-70a64 64 0 0 1-64-64V184a64 64 0 0 1 64-64z" fill="var(--lg)"/><path d="M148 170h64a32 32 0 0 1 32 32v52a32 32 0 0 1-32 32h-64a32 32 0 0 1-32-32v-52a32 32 0 0 1 32-32zM300 170h64a32 32 0 0 1 32 32v52a32 32 0 0 1-32 32h-64a32 32 0 0 1-32-32v-52a32 32 0 0 1 32-32z" fill="var(--lgw)"/><path d="M332 196a28 28 0 1 1 0 56 28 28 0 0 1 0-56zM284 286c2-30 20-42 48-42s46 12 48 42z" fill="var(--t3)"/></svg>שו קאל?</span>;
 const By=()=><footer className="by"><Mark/><span>נוצר ע"י שחר בקר</span><a href="https://github.com/shaharbecker1208" target="_blank" rel="noreferrer" aria-label="שחר בקר ב־GitHub"><Brand n="github"/></a><a href="https://www.linkedin.com/in/shahar-becker/" target="_blank" rel="noreferrer" aria-label="שחר בקר ב־LinkedIn"><Brand n="linkedin"/></a></footer>;
 /** The top of every tab: the same window as at home, and someone sitting by it. */
-const Tab=({title,lead,who,children}:{title:string;lead?:string;who:string;children:React.ReactNode})=><main className="tab"><header><Outside/><div><h1>{title}</h1>{lead&&<p>{lead}</p>}</div><span className="by-window"><Face p={PEOPLE[who]}/></span></header><div className="page">{children}</div></main>;
+const Tab=({title,lead,who,children}:{title:string;lead?:string;who:string|Look;children:React.ReactNode})=><main className="tab"><header><Outside/><div><h1>{title}</h1>{lead&&<p>{lead}</p>}</div><span className="by-window"><Face p={typeof who==='string'?PEOPLE[who]:who}/></span></header><div className="page">{children}</div></main>;
 
+import {Self} from './Self.tsx';
 export const App=()=><><Main/><Slides/></>;
 function Main(){
   const [s,set]=useState<State>(load),h=useHash(cover),[ses,ss]=useState<Session|null>(null),[sync,sy]=useState<'idle'|'busy'|'ok'|'err'>('idle'),[recover,srec]=useState(false);
@@ -64,9 +65,10 @@ function Main(){
   const caught=(k:string)=>(got:boolean,ids:string[])=>update(x=>{const words={...x.words},d=dayKey();ids.forEach(id=>{words[id]=grade(words[id],true)});return {...x,words,done:got?{...x.done,[k]:x.done[k]??Date.now()}:x.done,days:{...x.days,[d]:(x.days[d]||0)+ids.length+(got?LESSON_XP:0)}}});
   const [,a,b,c]=h.split('/');
   const plan=useMemo<Ex[]>(()=>{if(a==='l'){const u=UNITS.find(u=>u.id===b);return u&&+c<4?lesson(u,+c):[]}if(a==='review-run')return review([...new Set([...dueWords(ref.current),...Object.keys(ref.current.words).sort((x,y)=>ref.current.words[x].b-ref.current.words[y].b)])]);return[]},[h]);
-  if(recover)return <div className="shell"><Me ses={ses} sync={sync} s={s} recover={recover} onRecovered={()=>srec(false)} out={()=>set(empty())}/></div>;
-  if(locked&&s.start!==null)return <Join s={s}/>;
-  if(s.start===null)return <Start locked={locked} inside={inside} wait={inside&&sync!=='ok'&&sync!=='err'} onDone={(n,ok)=>{update(x=>{const words={...x.words};UNITS.slice(0,n).forEach(u=>u.words.forEach(w=>{words[w.id]??={b:2,due:Date.now()+2*864e5,s:Date.now()}}));ok.forEach(id=>{words[id]=grade(words[id],true)});return {...x,start:n,from:UNITS[n].id,words}});go(`/l/${UNITS[n].id}/0`)}}/>;
+  const named=(name:string)=>update(x=>({...x,me:{...x.me,name,at:Date.now()}}));
+  if(recover)return <div className="shell"><Me named={named} ses={ses} sync={sync} s={s} recover={recover} onRecovered={()=>srec(false)} out={()=>set(empty())}/></div>;
+  if(locked&&s.start!==null)return <Join s={s} named={named}/>;
+  if(s.start===null)return <Start named={named} locked={locked} inside={inside} wait={inside&&sync!=='ok'&&sync!=='err'} onDone={(n,ok)=>{update(x=>{const words={...x.words};UNITS.slice(0,n).forEach(u=>u.words.forEach(w=>{words[w.id]??={b:2,due:Date.now()+2*864e5,s:Date.now()}}));ok.forEach(id=>{words[id]=grade(words[id],true)});return {...x,start:n,from:UNITS[n].id,words}});go(`/l/${UNITS[n].id}/0`)}}/>;
   if(a==='l'){
     const u=UNITS.find(u=>u.id===b);
     if(u&&+c===4)return <Call key={h} u={u} s={s} onExit={()=>go('/')} onFinish={ok=>finish(`${b}-4`,u.call.title,ok?[...new Set(u.call.lines.flatMap(l=>l.t.flatMap(t=>t.w&&known(s,t.w)?[t.w]:[])))].map(id=>({id,ok:true})):[],ok?5:0,5)}/>;
@@ -76,26 +78,27 @@ function Main(){
   if(a==='c'&&CENTRAL[b])return <Catching key={h} c={CENTRAL[b]} id="smalltalk" from={`מפת קו ${b}. אפשר לעלות לקו הבא`} next={LABEL(s)} had={!!s.done['line-'+b]} onExit={()=>go('/')} onEnd={caught('line-'+b)}/>;
   if(a==='review-run'&&plan.length)return <Lesson key={h} plan={plan} title="חזרה" onExit={()=>go('/review')} onFinish={(r,x,t,_,w)=>finish(null,'חזרה',r,x,t,w)}/>;
   if(a==='done'&&end)return <Done e={end} n={streak(s.days)} s={s}/>;
+  if(a==='self')return <Self me={s.me} onSave={(name,look)=>{update(x=>({...x,me:{name,look,at:Date.now()}}));go('/me')}}/>;
   const rider=a==='p'&&UNITS.find(u=>u.id===b);
   if(rider)return <Rider u={rider} s={s}/>;
   const tab=a||'';
-  return <div className="shell">{tab==='calls'?<Calls s={s}/>:tab==='review'?<Review s={s}/>:tab==='me'?<Me ses={ses} sync={sync} s={s} recover={recover} onRecovered={()=>srec(false)} out={()=>set(empty())}/>:<Home s={s} now={outside(out)}/>}
+  return <div className="shell">{tab==='calls'?<Calls s={s}/>:tab==='review'?<Review s={s}/>:tab==='me'?<Me named={named} ses={ses} sync={sync} s={s} recover={recover} onRecovered={()=>srec(false)} out={()=>set(empty())}/>:<Home s={s} now={outside(out)}/>}
     <nav aria-label="ניווט ראשי">{([['','bus','האוטובוס'],['calls','phone','שיחות'],['review','again','חזרה']] as const).map(([k,i,t])=><a key={k} href={'#/'+k} aria-current={tab===k?'page':undefined}><Icon n={i}/>{t}{k==='review'&&dueWords(s).length>0&&<em aria-label="יש מילים לחזרה"/>}</a>)}</nav></div>;
 }
 
 const LEVELS=[['מתחילים מאפס','יאללה, אהלן, ואולי וואלה.',0],['יש כמה מילים','ברכות, "איפה", "רוצה".',LINES[0].units.length],['אפשר לעקוב אחרי שיחה פשוטה','חסר ביטחון ואוצר מילים.',LINES[0].units.length+LINES[1].units.length]] as const;
 /** The way in. What was learned on this device before is carried into the account by the first sync. */
-function Join({s}:{s?:State}){
+function Join({s,named}:{s?:State;named:(n:string)=>void}){
   const [m,sm]=useState(''),n=s?Object.values(s.words).filter(w=>w.b>0).length:0;
-  return <main className="start join"><Crowd/><section><h1>{n?'לשמור את מה שכבר נלמד':'רגע לפני שעולים'}</h1><p>{n?`${n} מילים ו־${xp(s!)} נקודות מחכות כאן. נרשמים פעם אחת, והכול עובר לחשבון.`:'אימייל וסיסמה, וההתקדמות נשמרת בכל מכשיר. בחינם.'}</p><Account first say={sm}/><p role="status" className="hint">{m}</p></section></main>;
+  return <main className="start join"><Crowd/><section><h1>{n?'לשמור את מה שכבר נלמד':'רגע לפני שעולים'}</h1><p>{n?`${n} מילים ו־${xp(s!)} נקודות מחכות כאן. נרשמים פעם אחת, והכול עובר לחשבון.`:'ההתקדמות נשמרת בחשבון, בכל מכשיר. בחינם.'}</p><Account first named={named} say={sm}/><p role="status" className="hint">{m}</p></section></main>;
 }
-function Start({onDone,locked,inside,wait}:{onDone:(n:number,ok:string[])=>void;locked:boolean;inside:boolean;wait:boolean}){
+function Start({onDone,named,locked,inside,wait}:{named:(n:string)=>void;onDone:(n:number,ok:string[])=>void;locked:boolean;inside:boolean;wait:boolean}){
   const [max,sm]=useState<number|null>(null),t=useMemo(()=>placement(max??0),[max]);
   const [r,sr]=useState<null|{n:number;ok:string[]}>(null);
   const [hi,shi]=useState(!inside),[woke,sw]=useState(false),talk=!!usePlaying(),um=PEOPLE.smalltalk;
   if(hi)return <main className="start hi"><h1>הנה המילה הראשונה שלך</h1><button className={'first'+(woke?' on':'')} onClick={()=>{sw(true);play(FIRST.qa)}}><span className="ar">{FIRST.q}</span><span>{woke?`משמעותה: ${FIRST.g}`:'נגיעה, ושומעים'}</span>{woke&&<small>בעיר הק' נעלמת: {FIRST.he}</small>}</button>
     <div className={'peek'+(woke?' on':'')}><Face p={um} talk={talk}/></div><div className="up"><button className={'go'+(woke?' on':'')} onClick={()=>slide({k:'stop',over:'עלינו',title:'הדלתות נסגרות',open:{over:'יאללה',title:'הדלתות נפתחות'}},()=>shi(false))}>{woke?'לעלות לאוטובוס':'לדלג'}</button></div></main>;
-  if(locked)return <Join/>;
+  if(locked)return <Join named={named}/>;
   if(wait)return <main className="start"><Crowd/><section><p role="status">בודקים אם יש כבר התקדמות בחשבון...</p></section></main>;
   if(r)return <main className="start"><Crowd/><section><h1>{r.n?`מתחילים ב${lineOf(UNITS[r.n].id)!.name}: ${UNITS[r.n].title}`:'מתחילים מהתחנה הראשונה'}</h1><p>{PEOPLE[UNITS[r.n].id].name} כבר באוטובוס. {r.n?'הנוסעים מהתחנות הקודמות מחכים גם הם, ומילים שלהם יחזרו בחזרות.':'כל שיעור לוקח כמה דקות.'}</p><button className="go" onClick={()=>onDone(r.n,r.ok)}>לדרך</button></section></main>;
   if(max)return <Lesson once plan={t.map(x=>x.ex)} title="בדיקת רמה" onExit={()=>sm(null)} onFinish={(_,__,___,first)=>{let n=0;while(n<max&&t.every((x,i)=>x.unit!==n||first[i]))n++;sr({n:Math.min(n,UNITS.length-1),ok:t.flatMap((x,i)=>first[i]&&x.ex.k==='hear'?[x.ex.w.id]:[])})}}/>;
@@ -116,7 +119,7 @@ function Fold({title,meta,children}:{title:string;meta?:string;children:()=>Reac
 function Home({s,now}:{s:State;now:string}){
   const n=nextStop(s),today=s.days[dayKey()]||0,sk=streak(s.days),w=n&&PEOPLE[n.u.id],[pick,setL]=useState<string|null>(null),l=LINES.find(x=>x.id===pick)??lineOf(n?.u.id)??LINES[0],list=useRef<HTMLElement>(null);
   const legs=n?doneIn(s,n.u.id):0;
-  return <div className="home"><section className={'hero'+(n?'':' alone')}><Outside/><div className="top"><Mark/><span className={'stat'+(today?'':' off')} role="img" aria-label={`${sk} ${sk===1?'יום':'ימים'} ברצף`}><Badge n="flame"/><b>{sk}</b></span><span className="stat" role="img" aria-label={`${xp(s)} נקודות`}><Badge n="bolt"/><b>{xp(s)}</b></span><a className="me" href="#/me" aria-label="החשבון שלי"><Icon n="user"/></a></div>
+  return <div className="home"><section className={'hero'+(n?'':' alone')}><Outside/><div className="top"><Mark/><span className={'stat'+(today?'':' off')} role="img" aria-label={`${sk} ${sk===1?'יום':'ימים'} ברצף`}><Badge n="flame"/><b>{sk}</b></span><span className="stat" role="img" aria-label={`${xp(s)} נקודות`}><Badge n="bolt"/><b>{xp(s)}</b></span><a className="me" href="#/me" aria-label="החשבון שלי">{s.me?.look?<span className="pic"><Face p={s.me.look}/></span>:<Icon n="user"/>}</a></div>
       {n?<><a className="meet" href={'#/p/'+n.u.id}><h1 className={w!.name.length>6?'long':''}>{w!.name}</h1><p className="now">{now}</p></a><div className="who" style={{viewTransitionName:'p-'+n.u.id}}><Face p={w!}/></div>
         <div className="act"><b>{n.u.title}</b><small>שיעור {n.i+1} מתוך 5: {STOPS[n.i]}</small><div className="legs" role="img" aria-label={`${legs} מתוך 5 הושלמו`}>{[0,1,2,3,4].map(i=><i key={i} className={i<legs?'f':''}/>)}</div><a className="go ride" href={`#/l/${n.u.id}/${n.i}`}>{legs?'להמשיך':'להתחיל'}</a></div></>
        :<><div className="meet"><h1 className="long">כולם מוכרים</h1><p>אפשר לחזור לשיחות, הפעם רק עם צד אחד.</p></div><div className="who"><Face p={PEOPLE.smalltalk}/></div><div className="act"><a className="go ride" href="#/calls">לחזור על השיחות</a></div></>}</section>
@@ -158,30 +161,34 @@ function Done({e,n,s}:{e:{xp:number;won:number;flawless:boolean;right:number;tot
       {more&&<a className="go" href={`#/l/${e.unit}/5`}>{p!.name} עוד בטלפון. להקשיב?</a>}{on&&!more&&<a className="go" href={on.href}>{on.t}</a>}<a className={on||more?'link':'go'} href="#/">חזרה לאוטובוס</a></section></main>;
 }
 
+const tidy=(n:string)=>n.trim().replace(/\s+/g,' ').slice(0,20);
 /** Email and password: a new account, an existing one, or a new password. */
-function Account({first=false,recover=false,onRecovered,say}:{first?:boolean;recover?:boolean;onRecovered?:()=>void;say:(m:string)=>void}){
+function Account({first=false,recover=false,onRecovered,named,say}:{named?:(n:string)=>void;first?:boolean;recover?:boolean;onRecovered?:()=>void;say:(m:string)=>void}){
   const [up,su]=useState(first),[busy,sb]=useState(false),sm=say;
   const act=async(f:FormData)=>{sb(true);sm('');try{const c=await client(),email=String(f.get('email')||''),password=String(f.get('password')||'');
+    if((up||recover)&&password!==String(f.get('again')||'')){sm('שתי הסיסמאות לא זהות.');sb(false);return}
     if(recover){const {error}=await c.auth.updateUser({password});if(error)throw error;onRecovered?.();sm('הסיסמה הוחלפה.')}
-    else{if(up)await join(email,password);const {error}=await c.auth.signInWithPassword({email,password});if(error)throw error}
+    else{if(up){await join(email,password);named?.(tidy(String(f.get('name')||'')))}const {error}=await c.auth.signInWithPassword({email,password});if(error)throw error}
   }catch(e){sm(explain((e as Error).message||''))}sb(false)};
   const forgot=async()=>{const email=(document.getElementById('email') as HTMLInputElement).value;if(!email){sm('צריך למלא קודם את האימייל.');return}const {error}=await (await client()).auth.resetPasswordForEmail(email,{redirectTo:location.origin});sm(error?explain(error.message):'אם יש חשבון כזה, נשלח אליו קישור להחלפת סיסמה.')};
   return <form onSubmit={e=>{e.preventDefault();act(new FormData(e.currentTarget))}}>{!first&&<p className="lead">{recover?'בחירת סיסמה חדשה':'עם חשבון, ההתקדמות עוברת בין הטלפון למחשב. מה שנלמד עד עכשיו יישמר.'}</p>}
-      {!recover&&<label>אימייל<input id="email" name="email" type="email" dir="ltr" autoComplete="email" required/></label>}<label>סיסמה<input id="password" name="password" type="password" dir="ltr" minLength={8} autoComplete={up||recover?'new-password':'current-password'} required/>{(up||recover)&&<small>לפחות 8 תווים</small>}</label>
+      {up&&!recover&&<label>איך לקרוא לך?<input name="name" maxLength={20} autoComplete="nickname" pattern=".*\S.*" required/></label>}
+      {!recover&&<label>אימייל<input id="email" name="email" type="email" dir="ltr" autoComplete="email" required/></label>}<label>סיסמה<input id="password" name="password" type="password" dir="ltr" minLength={8} autoComplete={up||recover?'new-password':'current-password'} required/>{(up||recover)&&<small>לפחות 8 תווים</small>}</label>{(up||recover)&&<label>שוב הסיסמה<input name="again" type="password" dir="ltr" minLength={8} autoComplete="new-password" required/></label>}
       <button className="go" disabled={busy}>{recover?'שמירה':up?'הרשמה':'התחברות'}</button>{!recover&&<div><button type="button" className="link" onClick={()=>{su(!up);sm('')}}>{up?'יש לי כבר חשבון':'לפתוח חשבון חדש'}</button>{!up&&<button type="button" className="link" onClick={forgot}>שכחתי סיסמה</button>}</div>}</form>;
 }
-function Me({ses,sync,s,out,recover,onRecovered}:{ses:Session|null;sync:string;s:State;out:()=>void;recover:boolean;onRecovered:()=>void}){
+function Me({ses,sync,s,out,recover,named,onRecovered}:{named:(n:string)=>void;ses:Session|null;sync:string;s:State;out:()=>void;recover:boolean;onRecovered:()=>void}){
   const [m,sm]=useState(''),[ask,sa]=useState(false);
-  return <Tab who="verbs" title="החשבון שלי"><div className="big sm"><div><b><Badge n="flame"/>{streak(s.days)}</b><span>ימים ברצף</span></div><div><b><Badge n="bolt"/>{xp(s)}</b><span>נקודות</span></div><div><b>{Object.values(s.words).filter(w=>w.b>0).length}</b><span>מילים מוכרות</span></div></div>
+  return <Tab who={s.me?.look??'verbs'} title={s.me?.name||'החשבון שלי'}><div className="big sm"><div><b><Badge n="flame"/>{streak(s.days)}</b><span>ימים ברצף</span></div><div><b><Badge n="bolt"/>{xp(s)}</b><span>נקודות</span></div><div><b>{Object.values(s.words).filter(w=>w.b>0).length}</b><span>מילים מוכרות</span></div></div>
+    <a className={s.me?.look?'ghost btn':'go'} href="#/self">{s.me?.look?'לשנות שם או דמות':'לבחור שם ודמות'}</a>
     {!enabled?<p className="lead">ההתקדמות נשמרת בדפדפן הזה. סנכרון בין מכשירים יופעל כשהאתר יחובר לחשבון.</p>
     :ses&&!recover?<><p className="lead">מחובר/ת כ־<bdi>{ses.user.email}</bdi>. {sync==='err'?'הסנכרון האחרון לא הצליח. ההתקדמות שמורה כאן, וננסה שוב.':sync==='busy'?'מסנכרן...':'ההתקדמות מסונכרנת.'}</p>
       {ask?<><p>{sync==='err'?'יש התקדמות שעוד לא סונכרנה. ביציאה היא תימחק מהמכשיר הזה.':'ביציאה ההתקדמות תוסר מהמכשיר הזה ותישאר בחשבון.'}</p><button className="ghost" onClick={async()=>{const {error}=await (await client()).auth.signOut({scope:'local'});if(!error)out()}}>לצאת</button> <button className="link" onClick={()=>sa(false)}>ביטול</button></>:<button className="ghost" onClick={()=>sa(true)}>יציאה מהחשבון</button>}</>
-    :<Account recover={recover} onRecovered={onRecovered} say={sm}/>}
+    :<Account recover={recover} named={named} onRecovered={onRecovered} say={sm}/>}
     <p role="status" className="hint">{m}</p>
     <Sounds/>
     <section className="about"><details><summary>איך קוראים את התעתיק</summary><ul><li><b className="ar sm">ח'</b> כמו כ' רפויה, ב"אוכל".</li><li><b className="ar sm">ח</b> עמוקה מהגרון, כמו במבטא תימני.</li><li><b className="ar sm">ע'</b> קרוב לר' ישראלית.</li><li><b className="ar sm">ג'</b> כמו ב"ג'ירפה".</li><li><b className="ar sm">ר</b> מתגלגלת, בקצה הלשון.</li><li><b className="ar sm">פ</b> תמיד רפה, כמו ב"סוף". אין P.</li></ul></details>
       <details><summary>אותה מילה, כמה מבטאים</summary><p>בעיר הק' נעלמת: "{FIRST.he}". בחלק מהכפרים ואצל דרוזים היא נשארת: "{FIRST.q}". אצל בדואים היא הופכת לג' קשה: "{FIRST.b}". המשמעות זהה, מה הוא אמר?</p></details>
       <details><summary>על התוכן והקולות</summary><p>הניב הוא פלסטיני עירוני. המילים נבדקו מול <a href="https://aclanthology.org/2022.wanlp-1.13">Maknuune</a>, לקסיקון אקדמי של הניב, ומול <a href="https://tfaddalu.com/tools/palestinian-arabic-frequency-list">רשימת השכיחויות של Tfaddalu</a> (CC BY 4.0). המשפטים נכתבו לאתר, והקולות ממוחשבים: המודלים <a href="https://huggingface.co/OpenVoiceOS/phoonnx_ar-SA_dii_espeak">dii</a> ו־<a href="https://huggingface.co/OpenVoiceOS/phoonnx_ar-SA_miro_espeak_V2">miro</a> של OpenVoiceOS ו־TigreGotico. ההקלטות ברישיון <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, לשימוש לא מסחרי. דובר או דוברת ילידיים עוד לא עברו עליהם.</p></details>
-      <details><summary>פרטיות</summary><p>בחשבון נשמרים האימייל, הסיסמה (מוצפנת) וההתקדמות. בלי חשבון, ההתקדמות נשמרת רק בדפדפן הזה. הקלטות הקול לא נשלחות לשום מקום ונמחקות מיד. אין פרסומות ואין מעקב.</p></details></section><By/></Tab>;
+      <details><summary>פרטיות</summary><p>בחשבון נשמרים השם והדמות, האימייל, הסיסמה (מוצפנת) וההתקדמות. בלי חשבון, ההתקדמות נשמרת רק בדפדפן הזה. הקלטות הקול לא נשלחות לשום מקום ונמחקות מיד. אין פרסומות ואין מעקב.</p></details></section><By/></Tab>;
 }
 const Sounds=()=>{const [on,so]=useState(fx.fxOn);return <label className="switch"><input type="checkbox" checked={on} onChange={e=>{fx.setFx(e.target.checked);so(e.target.checked);if(e.target.checked)fx.good()}}/>צלילי משחק</label>};
