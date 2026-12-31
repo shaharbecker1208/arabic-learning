@@ -9,7 +9,7 @@ import {answerXp} from './state.ts';
 import {between as LINES,right} from './ride.ts';
 import {slide,type Slide} from './Slides.tsx';
 import {q,shuffle,type Ex,type Pair} from './exercises.ts';
-import {Icon} from './Icon.tsx';
+import {Badge,Icon} from './Icon.tsx';
 export type Result={id:string;ok:boolean};
 type P={/** Level check: there is a way to say this one is new, so nobody has to guess. */check?:boolean;ex:Ex;onDone:(ok:boolean,r:Result[],answer?:string)=>void;locked:boolean};
 const Slot=createContext<HTMLElement|null>(null),Female=createContext(false);
@@ -159,7 +159,7 @@ export function Lesson({id,plan:fresh,title,onExit,onFinish,once,unit}:{id?:stri
     if(!ok&&!once&&(tries.current.get(name(ex))??0)<2){tries.current.set(name(ex),(tries.current.get(name(ex))??0)+1);rq=[...queue,ex.k==='hear'||ex.k==='pick'?q(ex.k,ex.w,ex.opts,ex.alt):ex];sq(rq)}
     if(scored&&!once)sf({ok,a,back:rq!==queue});else if(once&&i%2&&first.current.slice(-2).includes(false))next(queue.slice(0,i+1));else next(rq);
   };
-  return <Slot value={slot}><Female value={who.f}><main className={'lesson '+move+' x-'+(old?'intro':ex.k)}><header><button className="x" aria-label="יציאה מהשיעור" onClick={onExit}><Icon n="x"/></button>{seen.length>0&&<button className="x prev" aria-label="למילה הקודמת" disabled={ago>=seen.length} onClick={()=>{stop();setAgo(ago+1);window.scrollTo(0,0)}}><Icon n="back"/></button>}<div className="bar" role="progressbar" aria-label={title} aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={i}><i style={{width:`${part*100}%`}}/></div>{!once&&<b className="run"><span key={got.t}>{got.t}</span> XP{got.g>0&&<i key={'g'+got.t} dir="ltr" aria-hidden="true">+{got.g}</i>}</b>}</header>
+  return <Slot value={slot}><Female value={who.f}><main className={'lesson '+move+' x-'+(old?'intro':ex.k)}><header><button className="x" aria-label="יציאה מהשיעור" onClick={onExit}><Icon n="x"/></button>{seen.length>0&&<button className="x prev" aria-label="למילה הקודמת" disabled={ago>=seen.length} onClick={()=>{stop();setAgo(ago+1);window.scrollTo(0,0)}}><Icon n="back"/></button>}<div className="bar" role="progressbar" aria-label={title} aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={i}><i style={{width:`${part*100}%`}}/></div>{!once&&<b className="run" aria-label={`${got.t} נקודות`}><Badge n="bolt"/><span key={got.t}>{got.t}</span>{got.g>0&&<i key={'g'+got.t} dir="ltr" aria-hidden="true">+{got.g}</i>}</b>}</header>
     <Stage p={who} id={uid} talk={!!playing&&VOICE.get(playing)===(who.f?'f':'m')}><div className="slot" ref={setSlot} key={i} hidden={!!old}/>{old&&<div className="slot" ref={setSlot2} key="old"/>}</Stage>
     {old&&<Slot value={slot2}><section key={'old'+ago} className="ex old"><Intro ex={old} locked={false} go={ex.k==='intro'?'חזרה למילה החדשה':'חזרה לתרגיל'} onDone={()=>{stop();setAgo(0)}}/></section></Slot>}
     <section key={i} className="ex" hidden={!!old}><View ex={ex} onDone={done} locked={!!fb} check={once}/></section>

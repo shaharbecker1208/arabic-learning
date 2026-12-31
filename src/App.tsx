@@ -14,7 +14,7 @@ import {go,useHash} from './route.ts';
 import * as fx from './fx.ts';
 import {Slides,slide} from './Slides.tsx';
 import {search} from './search.ts';
-import {Icon} from './Icon.tsx';
+import {Badge,Icon} from './Icon.tsx';
 /** Slides that open a lesson and close it. Everything else glides. */
 const cover=(from:string,to:string,then:()=>void)=>{
   const [,a,b,c]=to.split('/'),u=UNITS.find(u=>u.id===b);
@@ -97,7 +97,7 @@ const NUM=['','כבר הכרת נוסע אחד','כבר הכרת שני נוסע
 function Home({s,now}:{s:State;now:string}){
   const n=nextStop(s),today=s.days[dayKey()]||0,sk=streak(s.days),m=met(s),w=n&&PEOPLE[n.u.id];
   const legs=n?doneIn(s,n.u.id):0;
-  return <div className="home"><section className="hero"><Outside/><div className="top"><Mark/><span className="stat"><Icon n="flame"/><b>{sk}</b> {sk===1?'יום':'ימים'}</span><span className="stat"><b>{xp(s)}</b> XP</span><a className="me" href="#/me" aria-label="החשבון שלי"><Icon n="user"/></a></div>
+  return <div className="home"><section className="hero"><Outside/><div className="top"><Mark/><span className={'stat'+(today?'':' off')} role="img" aria-label={`${sk} ${sk===1?'יום':'ימים'} ברצף`}><Badge n="flame"/><b>{sk}</b></span><span className="stat" role="img" aria-label={`${xp(s)} נקודות`}><Badge n="bolt"/><b>{xp(s)}</b></span><a className="me" href="#/me" aria-label="החשבון שלי"><Icon n="user"/></a></div>
       {n?<><a className="meet" href={'#/p/'+n.u.id}><h1 className={w!.name.length>6?'long':''}>{w!.name}</h1><p className="now">{now}</p></a><div className="who" style={{viewTransitionName:'p-'+n.u.id}}><Face p={w!}/></div>
         <div className="act"><b>{n.u.title}</b><small>שיעור {n.i+1} מתוך 5: {STOPS[n.i]}</small><div className="legs" role="img" aria-label={`${legs} מתוך 5 הושלמו`}>{[0,1,2,3,4].map(i=><i key={i} className={i<legs?'f':''}/>)}</div><a className="go ride" href={`#/l/${n.u.id}/${n.i}`}>{legs?'להמשיך':'להתחיל'}</a></div></>
        :<><div className="meet"><h1 className="long">כולם מוכרים</h1><p>אפשר לחזור לשיחות, הפעם רק עם צד אחד.</p></div><div className="who"><Face p={PEOPLE.smalltalk}/></div><div className="act"><a className="go ride" href="#/calls">לחזור על השיחות</a></div></>}</section>
