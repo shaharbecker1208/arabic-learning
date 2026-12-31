@@ -27,12 +27,14 @@ export function Sound({k,big,auto}:{k:string;big?:boolean;auto?:boolean}){
 const Opts=({o,pick,right,on,locked,two}:{two?:boolean;o:{k:string;t:string}[];pick:string|null;right:string;on:(k:string)=>void;locked:boolean})=>
   <div className={"opts"+(two?" two":"")}>{o.map(x=><button type="button" key={x.k} disabled={locked} aria-pressed={pick===x.k} className={locked?(x.k===right?'good':x.k===pick?'bad':''):''} onClick={()=>on(x.k)}>{x.t}</button>)}</div>;
 
+/** A word's note. The Arabic in it is a button: tap to hear. */
+export const Note=({w,f}:{w:Item;f?:boolean})=>w.note.length?<p className="note">{w.note.map((x,i)=>typeof x==='string'?x:<button type="button" key={i} onClick={()=>play(x.a[f?1:0])}><Icon n="sound"/>{x.he}</button>)}</p>:null;
 function Intro({ex,onDone}:P&{ex:Extract<Ex,{k:'intro'}>}){
   const {w}=ex,f=useContext(Female),x=w.forms[0],more=w.forms.slice(1,1+(w.mf?.[1]??1)),k=x.a[f?1:0];
   return <><Bubble k={k}><p className="ar">{x.he}</p><Sound k={k} auto/></Bubble><h2 className="kind">מילה חדשה</h2><p className="gloss">{x.g}</p>
     {more.map(y=><div className="also" key={y.he}><button type="button" className="mini" aria-label="להשמיע" onClick={()=>play(y.a[f?0:1])}><Icon n="sound"/></button><b className="ar sm">{y.he}</b><span>{y.g}</span></div>)}
     {w.q&&<div className="also"><button type="button" className="mini" aria-label="להשמיע במבטא של הכפר" onClick={()=>play(w.q!.a[f?1:0])}><Icon n="sound"/></button><b className="ar sm">{w.q.he}</b><span>כך בחלק מהכפרים</span></div>}
-    {w.note&&<p className="note">{w.note}</p>}{READ.has(w.id)&&<p className="note">{READ.get(w.id)}</p>}<div className="foot"><button className="go" onClick={()=>onDone(true,[])}>המשך</button></div></>;
+    <Note w={w} f={f}/>{READ.has(w.id)&&<p className="note">{READ.get(w.id)}</p>}<div className="foot"><button className="go" onClick={()=>onDone(true,[])}>המשך</button></div></>;
 }
 /** One word, three accents. The qaf is the first thing that changes from place to place. */
 function Accent({ex,onDone}:P&{ex:Extract<Ex,{k:'accent'}>}){

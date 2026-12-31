@@ -11,6 +11,8 @@ for u in U:
 for k,g in GLOSS.items(): G.setdefault(k,(g,None))
 def clip(t,v):
     k=hashlib.md5((v+t+'2').encode()).hexdigest()[:10];aud[k]=[v,t];return k
+def parts(n):   # {law sama7t} inside a note: spelled like everywhere else, and can be heard
+    return [dict(he=hebrew(x),a=[clip(x,'m'),clip(x,'f')]) if i%2 else x for i,x in enumerate(re.split(r'\{(.+?)\}',n)) if x]
 W=r"[A-Za-z0-9'$]+"
 def toks(t):
     ws=re.findall(W+r"|[^A-Za-z0-9'$\s]+",t);o=[];i=0
@@ -28,7 +30,7 @@ out=[];md=[];cnt={'ok':0,'rev':0}
 for u in U:
     ws=[]
     for id,forms,note,al in u['words']:
-        ws.append(dict(id=id,note=note,alias=al,forms=[dict(he=hebrew(f),g=g,a=[clip(f,'m'),clip(f,'f')]) for f,g in forms],**({'mf':MF[id]} if id in MF else {}),**({'q':dict(he=hebrew(forms[0][0].replace('2','q')),a=[clip(forms[0][0].replace('2','q'),'m'),clip(forms[0][0].replace('2','q'),'f')])} if id in QAF else {})))
+        ws.append(dict(id=id,note=parts(note),alias=al,forms=[dict(he=hebrew(f),g=g,a=[clip(f,'m'),clip(f,'f')]) for f,g in forms],**({'mf':MF[id]} if id in MF else {}),**({'q':dict(he=hebrew(forms[0][0].replace('2','q')),a=[clip(forms[0][0].replace('2','q'),'m'),clip(forms[0][0].replace('2','q'),'f')])} if id in QAF else {})))
         for f,g in forms:
             src=CHECKED.get(f)
             if not src and f not in REVIEW:

@@ -5,7 +5,7 @@ import {lesson,placement,review,type Ex} from './exercises.ts';
 import {dayKey,dueWords,empty,GOAL,LESSON_XP,PERFECT_XP,grade,known,load,merge,save,streak,xp,type State} from './state.ts';
 import {outside,ride,summed} from './ride.ts';
 import {client,enabled,explain,push,type Session} from './sync.ts';
-import {Lesson,type Result} from './Lesson.tsx';
+import {Lesson,type Result,Note} from './Lesson.tsx';
 import {Call,share} from './Call.tsx';
 import {PEOPLE} from './people.ts';
 import {Face,usePlaying,Outside} from './Face.tsx';
@@ -26,7 +26,7 @@ const doneIn=(s:State,id:string)=>[0,1,2,3,4].filter(i=>s.done[`${id}-${i}`]).le
 const met=(s:State)=>UNITS.filter(u=>doneIn(s,u.id)===5).length;
 /** The logo: a speech bubble that is also a bus, with one passenger at the window. */
 const Mark=()=><span className="mark"><svg viewBox="68 116 376 318" aria-hidden="true"><path d="M136 120h240a64 64 0 0 1 64 64v112a64 64 0 0 1-64 64H222l-86 70v-70a64 64 0 0 1-64-64V184a64 64 0 0 1 64-64z" fill="var(--lg)"/><path d="M148 170h64a32 32 0 0 1 32 32v52a32 32 0 0 1-32 32h-64a32 32 0 0 1-32-32v-52a32 32 0 0 1 32-32zM300 170h64a32 32 0 0 1 32 32v52a32 32 0 0 1-32 32h-64a32 32 0 0 1-32-32v-52a32 32 0 0 1 32-32z" fill="var(--lgw)"/><path d="M332 196a28 28 0 1 1 0 56 28 28 0 0 1 0-56zM284 286c2-30 20-42 48-42s46 12 48 42z" fill="var(--t3)"/></svg>שו קאל?</span>;
-const By=()=><p className="by">נוצר ע"י שחר בקר <a href="https://github.com/shaharbecker1208" target="_blank" rel="noreferrer">GitHub</a></p>;
+const By=()=><p className="by">נוצר ע"י שחר בקר <a href="https://github.com/shaharbecker1208" target="_blank" rel="noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/shahar-becker/" target="_blank" rel="noreferrer">LinkedIn</a></p>;
 
 export const App=()=><><Main/><Slides/></>;
 function Main(){
@@ -113,7 +113,7 @@ function Lookup({s,up}:{s:State;up:(f:(x:State)=>State)=>void}){
   return <main className="page"><h1>מה שמעתי?</h1><p className="lead">כותבים בעברית, איך שזה נשמע.</p>
     <input id="heard" type="search" autoComplete="off" placeholder="למשל: וינכ" value={t} onChange={e=>st(e.target.value)} aria-label="המילה ששמעתי"/>
     {t.trim().length<2?<><div className="try">{['וינכ','חלס','אינשאללה','בידי'].map(x=><button key={x} onClick={()=>st(x)}>{x}</button>)}</div>{n>0&&<section><h2>נשמעו בחוץ</h2><p className="tags">{Object.keys(s.heard).sort((a,b)=>s.heard[b]-s.heard[a]).map(k=>WORDS.get(k)&&<span key={k}><b className="ar">{WORDS.get(k)!.forms[0].he}</b> {WORDS.get(k)!.forms[0].g}</span>)}</p></section>}</>
-     :r.length?<ul className="hits">{r.map(({w,f})=><li key={w.id}><button className="mini" aria-label="להשמיע" onClick={()=>play(w.forms[f].a[0])}><Icon n="sound"/></button><div><p className="ar">{w.forms[f].he}</p><p className="mean">{w.forms[f].g}</p>{w.note&&<p className="note">{w.note}</p>}</div>
+     :r.length?<ul className="hits">{r.map(({w,f})=><li key={w.id}><button className="mini" aria-label="להשמיע" onClick={()=>play(w.forms[f].a[0])}><Icon n="sound"/></button><div><p className="ar">{w.forms[f].he}</p><p className="mean">{w.forms[f].g}</p><Note w={w}/></div>
        <button className={'tick'+(s.heard[w.id]?' on':'')} aria-pressed={!!s.heard[w.id]} onClick={()=>up(x=>({...x,heard:{...x.heard,[w.id]:Date.now()}}))}>{s.heard[w.id]?'שמעתי בחוץ':'זה מה ששמעתי'}</button></li>)}</ul>
      :<p className="none">לא מצאתי מילה דומה. יש כאן {WORDS.size} מילים בינתיים, אז ייתכן שזו מילה שעוד לא נכנסה.</p>}</main>;
 }
