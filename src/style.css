@@ -89,7 +89,7 @@ nav{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:center;
 .foot .link{flex:1;text-decoration:none}
 .done .big{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}.done .big b{font-size:var(--s4)}.done .big span{font-size:var(--s1)}
 .rest h2,.hi h1{font-size:var(--s3)}.stops{gap:4px;margin-inline:-16px}.stops a{padding-inline:16px}.x-match .orb{display:none}.hits li:last-child{border:0}.lesson header .x{margin-inline-start:-10px}
-.call .orb{display:none}
+.view:has(.say) .orb{display:none}
 /* logo */
 .mark{--lg:var(--m);--lgw:#fff;display:inline-flex;align-items:center;gap:8px;font:400 26px/1.2 var(--f);white-space:nowrap}.mark svg{width:42px;height:36px;flex:none}[data-part=night] .top .mark{--lg:#fff;--lgw:var(--m)}.hero>a.meet,.hero>div.meet{padding-top:16px}.start section .mark{margin-bottom:8px}
 .by{margin-top:32px;font-size:var(--s1);color:var(--mut)}.by a{display:inline-block;padding:12px 6px;color:var(--link);text-underline-offset:4px}

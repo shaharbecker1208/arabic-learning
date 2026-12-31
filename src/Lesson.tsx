@@ -11,7 +11,7 @@ import {slide,type Slide} from './Slides.tsx';
 import {q,shuffle,type Ex} from './exercises.ts';
 import {Icon} from './Icon.tsx';
 export type Result={id:string;ok:boolean};
-type P={ex:Ex;onDone:(ok:boolean,r:Result[],answer?:string)=>void;locked:boolean};
+type P={/** Level check: there is a way to say this one is new, so nobody has to guess. */check?:boolean;ex:Ex;onDone:(ok:boolean,r:Result[],answer?:string)=>void;locked:boolean};
 const Slot=createContext<HTMLElement|null>(null),Female=createContext(false);
 /** Mostly the passenger's own voice; now and then the other side of the call, so the ear learns both. */
 const useVoice=(ex:Ex)=>{const f=useContext(Female);return useMemo(()=>(Math.random()<.7?f:!f)?1:0,[ex,f])};
@@ -41,11 +41,11 @@ function Accent({ex,onDone}:P&{ex:Extract<Ex,{k:'accent'}>}){
     <ul className="accents">{rows.map(([where,how,he,a])=><li key={where}>{a?<button type="button" className="mini" aria-label={`להשמיע: ${where}`} onClick={()=>play(a)}><Icon n="sound"/></button>:<i/>}<div><b className="ar sm">{he}</b><span>{where}: {how}</span></div></li>)}</ul>
     <p className="note">כאן לומדים את הניב של העיר. מי שאומר ק' או ג' אומר בדיוק את אותו הדבר.</p><div className="foot"><button className="go" onClick={()=>onDone(true,[])}>הבנתי</button></div></>;
 }
-function Choice({ex,onDone,locked}:P&{ex:Extract<Ex,{k:'hear'|'pick'}>}){
+function Choice({ex,onDone,locked,check}:P&{ex:Extract<Ex,{k:'hear'|'pick'}>}){
   const [p,sp]=useState<string|null>(null),f=ex.alt&&ex.w.q?{...ex.w.forms[0],...ex.w.q}:ex.w.forms[0],v=useVoice(ex),hear=ex.k==='hear';
   const on=(k:string)=>{sp(k);if(!hear)play(ex.opts.find(o=>o.id===k)!.forms[0].a[v]);onDone(k===ex.w.id,[{id:ex.w.id,ok:k===ex.w.id}],`${f.he} = ${f.g}${ex.alt?`. בעיר: ${ex.w.forms[0].he}`:''}`)};
   return <>{hear&&<Bubble k={f.a[v]}><p className="ar">{f.he}</p><Sound k={f.a[v]} auto/></Bubble>}<h2>{ex.alt?'והפעם במבטא של הכפר. מה זה אומר?':hear?'מה זה אומר?':`איך אומרים "${f.g}"?`}</h2>
-    <Opts two locked={locked} right={ex.w.id} pick={p} o={ex.opts.map(o=>({k:o.id,t:hear?o.forms[0].g:o.forms[0].he}))} on={on}/></>;
+    <Opts two locked={locked} right={ex.w.id} pick={p} o={ex.opts.map(o=>({k:o.id,t:hear?o.forms[0].g:o.forms[0].he}))} on={on}/>{check&&<div className="foot"><button type="button" className="link" onClick={()=>onDone(false,[{id:ex.w.id,ok:false}])}>לא מוכר לי</button></div>}</>;
 }
 /** Pairs can start from either side. Every tap answers back: chosen, a pair, or not a pair. */
 function Match({ex,onDone,locked}:P&{ex:Extract<Ex,{k:'match'}>}){
@@ -157,6 +157,6 @@ export function Lesson({id,plan:fresh,title,onExit,onFinish,once,unit}:{id?:stri
   };
   return <Slot value={slot}><Female value={who.f}><main className={'lesson '+move+' x-'+ex.k}><header><button className="x" aria-label="יציאה מהשיעור" onClick={onExit}><Icon n="x"/></button><div className="bar" role="progressbar" aria-label={title} aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={i}><i style={{width:`${part*100}%`}}/></div>{!once&&<b className="run"><span key={got.t}>{got.t}</span> XP{got.g>0&&<i key={'g'+got.t} dir="ltr" aria-hidden="true">+{got.g}</i>}</b>}</header>
     <Stage p={who} id={uid} talk={!!playing&&VOICE.get(playing)===(who.f?'f':'m')}><div className="slot" ref={setSlot} key={i}/></Stage>
-    <section key={i} className="ex"><View ex={ex} onDone={done} locked={!!fb}/></section>
+    <section key={i} className="ex"><View ex={ex} onDone={done} locked={!!fb} check={once}/></section>
     {fb&&<div className={'fb '+(fb.ok?'good':'bad')} role="status"><div><b>{fb.ok?right(run,i):'התשובה הנכונה:'}</b>{fb.a&&<p>{fb.a}</p>}</div><button className={'go'+(auto?' auto':'')} autoFocus onClick={()=>next()}>המשך</button></div>}</main></Female></Slot>;
 }
