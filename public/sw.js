@@ -1,4 +1,4 @@
-const C='elkhat-v4',A='elkhat-audio',MAX=1500;   // recordings: their names change with their content, so they outlive a version
+const C='elkhat-v4',A='elkhat-audio-2',MAX=1500;   // recordings outlive a version. A clip that is recorded again keeps its name, so raise this number then
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==A).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const keep=async(q,r)=>{if(r.status===200){const c=await caches.open(A);await c.put(q,r.clone());const k=await c.keys();if(k.length>MAX)await Promise.all(k.slice(0,k.length-MAX+100).map(x=>c.delete(x)))}return r};
