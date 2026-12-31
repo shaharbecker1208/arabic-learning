@@ -5,7 +5,7 @@ import {lesson,placement,review,type Ex} from './exercises.ts';
 import {dayKey,dueWords,empty,GOAL,LESSON_XP,PERFECT_XP,grade,TOP,known,load,merge,save,streak,xp,type State} from './state.ts';
 import {outside,ride,summed} from './ride.ts';
 import {client,enabled,explain,push,type Session} from './sync.ts';
-import {Lesson,type Result,Note} from './Lesson.tsx';
+import {Lesson,type Result} from './Lesson.tsx';
 import {Call,share} from './Call.tsx';
 import {CENTRAL,LINES,lineOf,type Way} from './lines.ts';
 import {Catching,Gift} from './Catching.tsx';
@@ -14,7 +14,6 @@ import {Face,usePlaying,Outside} from './Face.tsx';
 import {go,useHash} from './route.ts';
 import * as fx from './fx.ts';
 import {Slides,slide} from './Slides.tsx';
-import {search} from './search.ts';
 import {Badge,Brand,Icon} from './Icon.tsx';
 /** Slides that open a lesson and close it. Everything else glides. */
 const cover=(from:string,to:string,then:()=>void)=>{
@@ -78,8 +77,8 @@ function Main(){
   const rider=a==='p'&&UNITS.find(u=>u.id===b);
   if(rider)return <Rider u={rider} s={s}/>;
   const tab=a||'';
-  return <div className="shell">{tab==='calls'?<Calls s={s}/>:tab==='heard'?<Lookup s={s} up={update}/>:tab==='review'?<Review s={s}/>:tab==='me'?<Me ses={ses} sync={sync} s={s} recover={recover} onRecovered={()=>srec(false)} out={()=>set(empty())}/>:<Home s={s} now={outside(out)}/>}
-    <nav aria-label="ניווט ראשי">{([['','bus','האוטובוס'],['calls','phone','שיחות'],['heard','ear','מה שמעתי?'],['review','again','חזרה']] as const).map(([k,i,t])=><a key={k} href={'#/'+k} aria-current={tab===k?'page':undefined}><Icon n={i}/>{t}{k==='review'&&dueWords(s).length>0&&<em aria-label="יש מילים לחזרה"/>}</a>)}</nav></div>;
+  return <div className="shell">{tab==='calls'?<Calls s={s}/>:tab==='review'?<Review s={s}/>:tab==='me'?<Me ses={ses} sync={sync} s={s} recover={recover} onRecovered={()=>srec(false)} out={()=>set(empty())}/>:<Home s={s} now={outside(out)}/>}
+    <nav aria-label="ניווט ראשי">{([['','bus','האוטובוס'],['calls','phone','שיחות'],['review','again','חזרה']] as const).map(([k,i,t])=><a key={k} href={'#/'+k} aria-current={tab===k?'page':undefined}><Icon n={i}/>{t}{k==='review'&&dueWords(s).length>0&&<em aria-label="יש מילים לחזרה"/>}</a>)}</nav></div>;
 }
 
 const LEVELS=[['מתחילים מאפס','יאללה, אהלן, ואולי וואלה.',0],['יש כמה מילים','ברכות, "איפה", "רוצה".',LINES[0].units.length],['אפשר לעקוב אחרי שיחה פשוטה','חסר ביטחון ואוצר מילים.',LINES[0].units.length+LINES[1].units.length]] as const;
@@ -125,15 +124,6 @@ function Rider({u,s}:{u:Unit;s:State}){
 }
 const CallList=({us,s}:{us:Unit[];s:State})=><ul className="calls">{us.map(u=>{const p=share(u,s);return <li key={u.id}><a href={`#/l/${u.id}/4`}><span className="pic"><Face p={PEOPLE[u.id]}/></span><div><b>{u.call.title}</b><small>{u.call.scene}</small></div><strong aria-label={`${p}% מוכר`}>{p}%</strong></a></li>})}</ul>;
 const Calls=({s}:{s:State})=>{const now=lineOf(nextStop(s)?.u.id)??LINES[0];return <Tab who="hello" title="שיחות מהאוטובוס" lead={`${Math.round(UNITS.reduce((a,u)=>a+share(u,s),0)/UNITS.length)}% מהמילים בשיחות כבר מוכרות.`}>{CallList({us:now.units,s})}<div className="folds">{LINES.filter(l=>l!==now&&l.units.length).map(l=><Fold key={l.id} title={l.name} meta={l.goal}>{()=>CallList({us:l.units,s})}</Fold>)}</div></Tab>};
-function Lookup({s,up}:{s:State;up:(f:(x:State)=>State)=>void}){
-  const [t,st]=useState(''),r=useMemo(()=>search(t),[t]),n=Object.keys(s.heard).length;
-  return <Tab who="loud" title="מה שמעתי?" lead="כותבים בעברית, איך שזה נשמע.">
-    <input id="heard" type="search" autoComplete="off" placeholder="למשל: וינכ" value={t} onChange={e=>st(e.target.value)} aria-label="המילה ששמעתי"/>
-    {t.trim().length<2?<><div className="try">{['וינכ','חלס','אינשאללה','בידי'].map(x=><button key={x} onClick={()=>st(x)}>{x}</button>)}</div>{n>0&&<section><h2>{n>12?`נשמעו בחוץ: ${n}, והאחרונות`:'נשמעו בחוץ'}</h2><p className="tags">{Object.keys(s.heard).sort((a,b)=>s.heard[b]-s.heard[a]).slice(0,12).map(k=>WORDS.get(k)&&<span key={k}><b className="ar">{WORDS.get(k)!.forms[0].he}</b> {WORDS.get(k)!.forms[0].g}</span>)}</p></section>}</>
-     :r.length?<ul className="hits">{r.map(({w,f})=><li key={w.id}><button className="mini" aria-label="להשמיע" onClick={()=>play(w.forms[f].a[0])}><Icon n="sound"/></button><div><p className="ar">{w.forms[f].he}</p><p className="mean">{w.forms[f].g}</p><Note w={w}/></div>
-       <button className={'tick'+(s.heard[w.id]?' on':'')} aria-pressed={!!s.heard[w.id]} onClick={()=>up(x=>({...x,heard:{...x.heard,[w.id]:Date.now()}}))}>{s.heard[w.id]?'שמעתי בחוץ':'זה מה ששמעתי'}</button></li>)}</ul>
-     :<p className="none">לא מצאתי מילה דומה. יש כאן {WORDS.size} מילים בינתיים, אז ייתכן שזו מילה שעוד לא נכנסה.</p>}</Tab>;
-}
 const ROUND=12;
 const WordList=({ks,s}:{ks:string[];s:State})=><ul className="words">{ks.map(k=>{const w=WORDS.get(k)!;return <li key={k}><button className="mini" aria-label="להשמיע" onClick={()=>play(w.forms[0].a[0])}><Icon n="sound"/></button><span className="ar sm">{w.forms[0].he}</span><span>{w.forms[0].g}</span><i className="str" role="img" aria-label={`חוזק ${s.words[k].b} מתוך ${TOP}`}><u style={{width:Math.min(s.words[k].b/6,1)*100+'%'}}/></i></li>})}</ul>;
 /** Stays short with any number of words: one round, the few that need it most, and the rest filed by line and passenger. */
