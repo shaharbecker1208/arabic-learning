@@ -8,10 +8,11 @@ export type {Session};
 const part=(f:()=>string|null)=>{try{return f()}catch{return null}};
 /** Someone signed in here before. Read straight from storage, so that a ride without reception is never locked. */
 export const member=()=>enabled&&!!part(()=>localStorage.getItem(`sb-${new URL(url!).hostname.split('.')[0]}-auth-token`));
-/** An account is needed to learn, but only while anyone can really open one: as long as the project insists on
-    confirming by email, and has no mail server of its own, new people would be stuck outside. */
-export const gated=()=>enabled&&part(()=>localStorage.getItem('elkhat-gate'))==='1';
-export const checkGate=async()=>{if(!enabled)return false;try{const r=await fetch(url+'/auth/v1/settings',{headers:{apikey:key!}});if(!r.ok)return gated();const j=await r.json(),on=j.mailer_autoconfirm===true&&!j.disable_signup;part(()=>{localStorage.setItem('elkhat-gate',on?'1':'0');return null});return on}catch{return gated()}};
+/** A new account, ready at once: supabase/functions/join opens it without a confirmation email. */
+export async function join(email:string,password:string){
+  const r=await fetch(url+'/functions/v1/join',{method:'POST',headers:{apikey:key!,'content-type':'application/json'},body:JSON.stringify({email,password})});
+  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'server');
+}
 /** Read, merge, write. Safe to call from several devices: merge never drops progress. */
 export async function push(local:State,uid:string):Promise<State>{
   const s=await client(),{data,error}=await s.from('learner_state').select('state').eq('user_id',uid).maybeSingle();

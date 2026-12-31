@@ -4,7 +4,7 @@ import {FIRST,STOPS,UNITS,WORDS,type Unit} from './content.ts';
 import {lesson,placement,review,type Ex} from './exercises.ts';
 import {dayKey,dueWords,empty,GOAL,LESSON_XP,PERFECT_XP,grade,TOP,known,load,merge,save,streak,xp,type State} from './state.ts';
 import {outside,ride,summed} from './ride.ts';
-import {client,enabled,member,gated,checkGate,explain,push,type Session} from './sync.ts';
+import {client,enabled,member,join,explain,push,type Session} from './sync.ts';
 import {Lesson,type Result} from './Lesson.tsx';
 import {Call,share} from './Call.tsx';
 import {CENTRAL,LINES,lineOf,type Way} from './lines.ts';
@@ -37,7 +37,7 @@ const Tab=({title,lead,who,children}:{title:string;lead?:string;who:string;child
 
 export const App=()=><><Main/><Slides/></>;
 function Main(){
-  const [s,set]=useState<State>(load),h=useHash(cover),[ses,ss]=useState<Session|null>(null),[sync,sy]=useState<'idle'|'busy'|'ok'|'err'>('idle'),[recover,srec]=useState(false),[gate,sgate]=useState(gated);
+  const [s,set]=useState<State>(load),h=useHash(cover),[ses,ss]=useState<Session|null>(null),[sync,sy]=useState<'idle'|'busy'|'ok'|'err'>('idle'),[recover,srec]=useState(false);
   const [end,se]=useState<null|{xp:number;won:number;flawless:boolean;right:number;total:number;title:string;first:boolean;unit?:string;before:number}>(null),ref=useRef(s);
   ref.current=s;
   // the light outside follows the clock, also when the app was left open
@@ -48,8 +48,7 @@ function Main(){
   useEffect(()=>{if(!enabled)return;let off=()=>{};let dead=false;
     client().then(c=>{if(dead)return;const {data}=c.auth.onAuthStateChange((e,x)=>{ss(x);if(e==='PASSWORD_RECOVERY'){srec(true);go('/me')}});off=()=>data.subscription.unsubscribe()}).catch(()=>{});
     return()=>{dead=true;off()}},[]);
-  useEffect(()=>{checkGate().then(sgate)},[]);
-  const uid=ses?.user.id,inside=!!ses||member(),locked=gate&&!inside;
+  const uid=ses?.user.id,inside=!!ses||member(),locked=enabled&&!inside;
   const pushNow=useCallback(async()=>{if(!uid)return;sy('busy');try{const m=await push(ref.current,uid);set(x=>merge(x,m));sy('ok')}catch{sy('err')}},[uid]);
   useEffect(()=>{pushNow()},[pushNow]);
   useEffect(()=>{const f=()=>{pushNow()};addEventListener('online',f);return()=>removeEventListener('online',f)},[pushNow]);
@@ -67,7 +66,7 @@ function Main(){
   const plan=useMemo<Ex[]>(()=>{if(a==='l'){const u=UNITS.find(u=>u.id===b);return u&&+c<4?lesson(u,+c):[]}if(a==='review-run')return review([...new Set([...dueWords(ref.current),...Object.keys(ref.current.words).sort((x,y)=>ref.current.words[x].b-ref.current.words[y].b)])]);return[]},[h]);
   if(recover)return <div className="shell"><Me ses={ses} sync={sync} s={s} recover={recover} onRecovered={()=>srec(false)} out={()=>set(empty())}/></div>;
   if(locked&&s.start!==null)return <Join s={s}/>;
-  if(s.start===null)return <Start locked={locked} inside={inside} wait={inside&&sync!=='ok'&&sync!=='err'} onDone={(n,ok)=>{update(x=>{const words={...x.words};UNITS.slice(0,n).forEach(u=>u.words.forEach(w=>{words[w.id]??={b:2,due:Date.now()+2*864e5,s:Date.now()}}));ok.forEach(id=>{words[id]=grade(words[id],true)});return {...x,start:n,from:UNITS[n].id,words}});go(`/l/${UNITS[n].id}/0`)}} login={()=>{update(x=>({...x,start:0}));go('/me')}}/>;
+  if(s.start===null)return <Start locked={locked} inside={inside} wait={inside&&sync!=='ok'&&sync!=='err'} onDone={(n,ok)=>{update(x=>{const words={...x.words};UNITS.slice(0,n).forEach(u=>u.words.forEach(w=>{words[w.id]??={b:2,due:Date.now()+2*864e5,s:Date.now()}}));ok.forEach(id=>{words[id]=grade(words[id],true)});return {...x,start:n,from:UNITS[n].id,words}});go(`/l/${UNITS[n].id}/0`)}}/>;
   if(a==='l'){
     const u=UNITS.find(u=>u.id===b);
     if(u&&+c===4)return <Call key={h} u={u} s={s} onExit={()=>go('/')} onFinish={ok=>finish(`${b}-4`,u.call.title,ok?[...new Set(u.call.lines.flatMap(l=>l.t.flatMap(t=>t.w&&known(s,t.w)?[t.w]:[])))].map(id=>({id,ok:true})):[],ok?5:0,5)}/>;
@@ -90,7 +89,7 @@ function Join({s}:{s?:State}){
   const [m,sm]=useState(''),n=s?Object.values(s.words).filter(w=>w.b>0).length:0;
   return <main className="start join"><Crowd/><section><h1>{n?'לשמור את מה שכבר נלמד':'רגע לפני שעולים'}</h1><p>{n?`${n} מילים ו־${xp(s!)} נקודות מחכות כאן. נרשמים פעם אחת, והכול עובר לחשבון.`:'אימייל וסיסמה, וההתקדמות נשמרת בכל מכשיר. בחינם.'}</p><Account first say={sm}/><p role="status" className="hint">{m}</p></section></main>;
 }
-function Start({onDone,login,locked,inside,wait}:{onDone:(n:number,ok:string[])=>void;login:()=>void;locked:boolean;inside:boolean;wait:boolean}){
+function Start({onDone,locked,inside,wait}:{onDone:(n:number,ok:string[])=>void;locked:boolean;inside:boolean;wait:boolean}){
   const [max,sm]=useState<number|null>(null),t=useMemo(()=>placement(max??0),[max]);
   const [r,sr]=useState<null|{n:number;ok:string[]}>(null);
   const [hi,shi]=useState(!inside),[woke,sw]=useState(false),talk=!!usePlaying(),um=PEOPLE.smalltalk;
@@ -102,7 +101,7 @@ function Start({onDone,login,locked,inside,wait}:{onDone:(n:number,ok:string[])=
   if(max)return <Lesson once plan={t.map(x=>x.ex)} title="בדיקת רמה" onExit={()=>sm(null)} onFinish={(_,__,___,first)=>{let n=0;while(n<max&&t.every((x,i)=>x.unit!==n||first[i]))n++;sr({n:Math.min(n,UNITS.length-1),ok:t.flatMap((x,i)=>first[i]&&x.ex.k==='hear'?[x.ex.w.id]:[])})}}/>;
   return <main className="start"><Crowd/><section><Mark/><h1>להבין את השיחה שליד המושב</h1><p>ערבית מדוברת, בתעתיק עברי. כמה כבר יש?</p>
     <div className="opts">{LEVELS.map(([t,d,n])=><button key={n} onClick={()=>n?sm(n):onDone(0,[])}><b>{t}</b><small>{d}{n?' מתחילים בבדיקת שמיעה קצרה.':''}</small></button>)}</div>
-    {enabled&&!inside&&<button className="link" onClick={login}>יש לי כבר חשבון</button>}</section></main>;
+    </section></main>;
 }
 const Crowd=()=><div className="crowd" aria-hidden="true">{['hello','loud','where','time'].map((k,i)=><Face key={k} p={PEOPLE[k]}/>)}</div>;
 function nextStop(s:State){
@@ -164,8 +163,7 @@ function Account({first=false,recover=false,onRecovered,say}:{first?:boolean;rec
   const [up,su]=useState(first),[busy,sb]=useState(false),sm=say;
   const act=async(f:FormData)=>{sb(true);sm('');try{const c=await client(),email=String(f.get('email')||''),password=String(f.get('password')||'');
     if(recover){const {error}=await c.auth.updateUser({password});if(error)throw error;onRecovered?.();sm('הסיסמה הוחלפה.')}
-    else if(up){const {data,error}=await c.auth.signUp({email,password,options:{emailRedirectTo:location.origin}});if(error)throw error;if(!data.session)sm('כמעט שם: נשלח קישור לאימייל כדי לאשר את החשבון.')}
-    else{const {error}=await c.auth.signInWithPassword({email,password});if(error)throw error}
+    else{if(up)await join(email,password);const {error}=await c.auth.signInWithPassword({email,password});if(error)throw error}
   }catch(e){sm(explain((e as Error).message||''))}sb(false)};
   const forgot=async()=>{const email=(document.getElementById('email') as HTMLInputElement).value;if(!email){sm('צריך למלא קודם את האימייל.');return}const {error}=await (await client()).auth.resetPasswordForEmail(email,{redirectTo:location.origin});sm(error?explain(error.message):'אם יש חשבון כזה, נשלח אליו קישור להחלפת סיסמה.')};
   return <form onSubmit={e=>{e.preventDefault();act(new FormData(e.currentTarget))}}>{!first&&<p className="lead">{recover?'בחירת סיסמה חדשה':'עם חשבון, ההתקדמות עוברת בין הטלפון למחשב. מה שנלמד עד עכשיו יישמר.'}</p>}
