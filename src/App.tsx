@@ -2,7 +2,7 @@ import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {play} from './audio.ts';
 import {FIRST,STOPS,UNITS,WORDS,type Unit} from './content.ts';
 import {lesson,placement,review,type Ex} from './exercises.ts';
-import {dayKey,dueWords,empty,GOAL,LESSON_XP,PERFECT_XP,grade,TOP,known,load,merge,save,streak,xp,type State} from './state.ts';
+import {dayKey,dueWords,empty,GOAL,LESSON_XP,PERFECT_XP,grade,TOP,known,learn,load,merge,save,streak,xp,type State} from './state.ts';
 import {outside,ride,summed} from './ride.ts';
 import {client,enabled,member,join,explain,push,type Session} from './sync.ts';
 import {Lesson,type Result} from './Lesson.tsx';
@@ -11,6 +11,7 @@ import {CENTRAL,LINES,lineOf,type Way} from './lines.ts';
 import {Catching,Gift} from './Catching.tsx';
 import {PEOPLE,type Look} from './people.ts';
 import {Face,usePlaying,Outside} from './Face.tsx';
+import {LETTERS} from './letters.ts';
 import {go,useHash} from './route.ts';
 import * as fx from './fx.ts';
 import {Slides,slide} from './Slides.tsx';
@@ -57,16 +58,15 @@ function Main(){
   const update=(f:(x:State)=>State)=>{set(f);clearTimeout(stamp.current);stamp.current=window.setTimeout(pushNow,1200)};
   const finish=(id:string|null,title:string,r:Result[],right:number,total:number,won=right)=>{
     const flawless=total>0&&right===total,gain=LESSON_XP+won+(flawless?PERFECT_XP:0),d=dayKey(),was=!!s.days[d],unit=id?.slice(0,id.lastIndexOf('-')),before=unit?doneIn(s,unit):0;
-    update(x=>{const words={...x.words};for(const y of r)words[y.id]=grade(words[y.id],y.ok); // in order: a miss that is then fixed ends as known, due soon
-
-      return {...x,words,done:id?{...x.done,[id]:x.done[id]??Date.now()}:x.done,days:{...x.days,[d]:(x.days[d]||0)+gain}}});
+    update(x=>{return {...learn(x,r),done:id?{...x.done,[id]:x.done[id]??Date.now()}:x.done,days:{...x.days,[d]:(x.days[d]||0)+gain}}});
     se({xp:gain,won,flawless,right,total,title,first:!was,unit,before});go('/done');
   };
   const caught=(k:string)=>(got:boolean,ids:string[])=>update(x=>{const words={...x.words},d=dayKey();ids.forEach(id=>{words[id]=grade(words[id],true)});return {...x,words,done:got?{...x.done,[k]:x.done[k]??Date.now()}:x.done,days:{...x.days,[d]:(x.days[d]||0)+ids.length+(got?LESSON_XP:0)}}});
   const [,a,b,c]=h.split('/');
-  const plan=useMemo<Ex[]>(()=>{if(a==='l'){const u=UNITS.find(u=>u.id===b);return u&&+c<4?lesson(u,+c):[]}if(a==='review-run')return review([...new Set([...dueWords(ref.current),...Object.keys(ref.current.words).sort((x,y)=>ref.current.words[x].b-ref.current.words[y].b)])]);return[]},[h]);
+  const plan=useMemo<Ex[]>(()=>{if(a==='l'){const u=UNITS.find(u=>u.id===b);return u&&+c<4?lesson(u,+c,ref.current):[]}if(a==='review-run')return review([...new Set([...dueWords(ref.current),...Object.keys(ref.current.words).sort((x,y)=>ref.current.words[x].b-ref.current.words[y].b)])]);return[]},[h]);
+  const abc=(on:boolean)=>update(x=>({...x,abc:{on,at:Date.now()}}));
   const named=(name:string)=>update(x=>({...x,me:{...x.me,name,at:Date.now()}}));
-  if(recover)return <div className="shell"><Me named={named} ses={ses} sync={sync} s={s} recover={recover} onRecovered={()=>srec(false)} out={()=>set(empty())}/></div>;
+  if(recover)return <div className="shell"><Me abc={abc} named={named} ses={ses} sync={sync} s={s} recover={recover} onRecovered={()=>srec(false)} out={()=>set(empty())}/></div>;
   if(locked&&s.start!==null)return <Join s={s} named={named}/>;
   if(s.start===null)return <Start named={named} locked={locked} inside={inside} wait={inside&&sync!=='ok'&&sync!=='err'} onDone={(n,ok)=>{update(x=>{const words={...x.words};UNITS.slice(0,n).forEach(u=>u.words.forEach(w=>{words[w.id]??={b:2,due:Date.now()+2*864e5,s:Date.now()}}));ok.forEach(id=>{words[id]=grade(words[id],true)});return {...x,start:n,from:UNITS[n].id,words}});go(`/l/${UNITS[n].id}/0`)}}/>;
   if(a==='l'){
@@ -82,7 +82,7 @@ function Main(){
   const rider=a==='p'&&UNITS.find(u=>u.id===b);
   if(rider)return <Rider u={rider} s={s}/>;
   const tab=a||'';
-  return <div className="shell">{tab==='calls'?<Calls s={s}/>:tab==='review'?<Review s={s}/>:tab==='me'?<Me named={named} ses={ses} sync={sync} s={s} recover={recover} onRecovered={()=>srec(false)} out={()=>set(empty())}/>:<Home s={s} now={outside(out)}/>}
+  return <div className="shell">{tab==='calls'?<Calls s={s}/>:tab==='review'?<Review s={s}/>:tab==='me'?<Me abc={abc} named={named} ses={ses} sync={sync} s={s} recover={recover} onRecovered={()=>srec(false)} out={()=>set(empty())}/>:<Home s={s} abc={abc} now={outside(out)}/>}
     <nav aria-label="ניווט ראשי">{([['','bus','האוטובוס'],['calls','phone','שיחות'],['review','again','חזרה']] as const).map(([k,i,t])=><a key={k} href={'#/'+k} aria-current={tab===k?'page':undefined}><Icon n={i}/>{t}{k==='review'&&dueWords(s).length>0&&<em aria-label="יש מילים לחזרה"/>}</a>)}</nav></div>;
 }
 
@@ -116,14 +116,14 @@ function nextStop(s:State){
 const Sign=({w}:{w:Way})=><span className="sig" aria-hidden="true">{+w.sign?w.sign:<Icon n={w.sign}/>}</span>;
 /** A group that opens. What is inside is drawn only then, so long lists cost nothing until someone asks. */
 function Fold({title,meta,children}:{title:string;meta?:string;children:()=>React.ReactNode}){const [o,so]=useState(false);return <details className="fold" onToggle={e=>{if(e.target===e.currentTarget)so(e.currentTarget.open)}}><summary><b>{title}</b>{meta&&<small>{meta}</small>}</summary>{o&&children()}</details>}
-function Home({s,now}:{s:State;now:string}){
+function Home({s,now,abc}:{s:State;now:string;abc:(on:boolean)=>void}){
   const n=nextStop(s),today=s.days[dayKey()]||0,sk=streak(s.days),w=n&&PEOPLE[n.u.id],[pick,setL]=useState<string|null>(null),l=LINES.find(x=>x.id===pick)??lineOf(n?.u.id)??LINES[0],list=useRef<HTMLElement>(null);
   const legs=n?doneIn(s,n.u.id):0;
   return <div className="home"><section className={'hero'+(n?'':' alone')}><Outside/><div className="top"><Mark/><span className={'stat'+(today?'':' off')} role="img" aria-label={`${sk} ${sk===1?'יום':'ימים'} ברצף`}><Badge n="flame"/><b>{sk}</b></span><span className="stat" role="img" aria-label={`${xp(s)} נקודות`}><Badge n="bolt"/><b>{xp(s)}</b></span><a className="me" href="#/me" aria-label="החשבון שלי">{s.me?.look?<span className="pic"><Face p={s.me.look}/></span>:<Icon n="user"/>}</a></div>
       {n?<><a className="meet" href={'#/p/'+n.u.id}><h1 className={w!.name.length>6?'long':''}>{w!.name}</h1><p className="now">{now}</p></a><div className="who" style={{viewTransitionName:'p-'+n.u.id}}><Face p={w!}/></div>
         <div className="act"><b>{n.u.title}</b><small>שיעור {n.i+1} מתוך 5: {STOPS[n.i]}</small><div className="legs" role="img" aria-label={`${legs} מתוך 5 הושלמו`}>{[0,1,2,3,4].map(i=><i key={i} className={i<legs?'f':''}/>)}</div><a className="go ride" href={`#/l/${n.u.id}/${n.i}`}>{legs?'להמשיך':'להתחיל'}</a></div></>
        :<><div className="meet"><h1 className="long">כולם מוכרים</h1><p>אפשר לחזור לשיחות, הפעם רק עם צד אחד.</p></div><div className="who"><Face p={PEOPLE.smalltalk}/></div><div className="act"><a className="go ride" href="#/calls">לחזור על השיחות</a></div></>}</section>
-    <main className="rest" ref={list}><div className="line"><Sign w={l}/><div><h2>{l.name}</h2><p>{l.goal}</p></div></div>
+    <main className="rest" ref={list}>{!s.abc&&LINES[0].units.every(u=>doneIn(s,u.id)===5)&&<section className="offer"><span className="arb" lang="ar" aria-hidden="true">أهلا</span><h2>ללמוד גם לקרוא ערבית?</h2><p>אות אחת בסוף שיעור, רק מתוך מילים שכבר מוכרות מהשמיעה. אפשר לשנות בכל רגע בחשבון.</p><div><button className="go" onClick={()=>abc(true)}>כן, גם לקרוא</button><button className="link" onClick={()=>abc(false)}>רק לשמוע ולדבר</button></div></section>}<div className="line"><Sign w={l}/><div><h2>{l.name}</h2><p>{l.goal}</p></div></div>
       <div className="gauges"><div><span>{today>=GOAL?'היעד היומי הושלם. אפשר לרדת.':`${today} מתוך ${GOAL} נקודות היום`}</span><div className="bar"><i style={{width:Math.min(today/GOAL*100,100)+'%'}}/></div></div></div>
       <ol className="route">{l.units.map(u=>{const d=doneIn(s,u.id),p=PEOPLE[u.id],here=u===n?.u;return <li key={u.id} className={(d===5?'met':'')+(here?' here':'')}><a href={'#/p/'+u.id} aria-current={here?'step':undefined}><span className="pic" style={here?undefined:{viewTransitionName:'p-'+u.id}}><Face p={p}/></span><span><b>{u.title}</b><small>{p.name}{d>0&&d<5?`, ${d} מתוך 5`:d===5&&u.listen&&!s.done[u.id+'-5']?', עוד בטלפון':''}</small></span>{d===5&&(s.done[u.id+'-5']&&u.listen?<Gift n={u.listen.gift}/>:<Icon n="check"/>)}</a></li>})}
         {CENTRAL[l.id]&&<li><a href={'#/c/'+l.id}><span className="pic end"><Icon n="bus"/></span><span><b>תחנה מרכזית</b><small>כולם ביחד, בלי לעצור</small></span>{s.done['line-'+l.id]&&<Gift n={CENTRAL[l.id].gift}/>}</a></li>}</ol>
@@ -176,7 +176,7 @@ function Account({first=false,recover=false,onRecovered,named,say}:{named?:(n:st
       {!recover&&<label>אימייל<input id="email" name="email" type="email" dir="ltr" autoComplete="email" required/></label>}<label>סיסמה<input id="password" name="password" type="password" dir="ltr" minLength={8} autoComplete={up||recover?'new-password':'current-password'} required/>{(up||recover)&&<small>לפחות 8 תווים</small>}</label>{(up||recover)&&<label>שוב הסיסמה<input name="again" type="password" dir="ltr" minLength={8} autoComplete="new-password" required/></label>}
       <button className="go" disabled={busy}>{recover?'שמירה':up?'הרשמה':'התחברות'}</button>{!recover&&<div><button type="button" className="link" onClick={()=>{su(!up);sm('')}}>{up?'יש לי כבר חשבון':'לפתוח חשבון חדש'}</button>{!up&&<button type="button" className="link" onClick={forgot}>שכחתי סיסמה</button>}</div>}</form>;
 }
-function Me({ses,sync,s,out,recover,named,onRecovered}:{named:(n:string)=>void;ses:Session|null;sync:string;s:State;out:()=>void;recover:boolean;onRecovered:()=>void}){
+function Me({abc,ses,sync,s,out,recover,named,onRecovered}:{abc:(on:boolean)=>void;named:(n:string)=>void;ses:Session|null;sync:string;s:State;out:()=>void;recover:boolean;onRecovered:()=>void}){
   const [m,sm]=useState(''),[ask,sa]=useState(false);
   return <Tab who={s.me?.look??'verbs'} title={s.me?.name||'החשבון שלי'}><div className="big sm"><div><b><Badge n="flame"/>{streak(s.days)}</b><span>ימים ברצף</span></div><div><b><Badge n="bolt"/>{xp(s)}</b><span>נקודות</span></div><div><b>{Object.values(s.words).filter(w=>w.b>0).length}</b><span>מילים מוכרות</span></div></div>
     <a className={s.me?.look?'ghost btn':'go'} href="#/self">{s.me?.look?'לשנות שם או דמות':'לבחור שם ודמות'}</a>
@@ -185,7 +185,7 @@ function Me({ses,sync,s,out,recover,named,onRecovered}:{named:(n:string)=>void;s
       {ask?<><p>{sync==='err'?'יש התקדמות שעוד לא סונכרנה. ביציאה היא תימחק מהמכשיר הזה.':'ביציאה ההתקדמות תוסר מהמכשיר הזה ותישאר בחשבון.'}</p><button className="ghost" onClick={async()=>{const {error}=await (await client()).auth.signOut({scope:'local'});if(!error)out()}}>לצאת</button> <button className="link" onClick={()=>sa(false)}>ביטול</button></>:<button className="ghost" onClick={()=>sa(true)}>יציאה מהחשבון</button>}</>
     :<Account recover={recover} named={named} onRecovered={onRecovered} say={sm}/>}
     <p role="status" className="hint">{m}</p>
-    <Sounds/>
+    <label className="switch"><input type="checkbox" checked={!!s.abc?.on} onChange={e=>abc(e.target.checked)}/>ללמוד גם לקרוא ערבית{s.abc?.on&&<small>{Object.values(s.letters).filter(w=>w.b>0).length} מתוך {LETTERS.length} אותיות</small>}</label><Sounds/>
     <section className="about"><details><summary>איך קוראים את התעתיק</summary><ul><li><b className="ar sm">ח'</b> כמו כ' רפויה, ב"אוכל".</li><li><b className="ar sm">ח</b> עמוקה מהגרון, כמו במבטא תימני.</li><li><b className="ar sm">ע'</b> קרוב לר' ישראלית.</li><li><b className="ar sm">ג'</b> כמו ב"ג'ירפה".</li><li><b className="ar sm">ר</b> מתגלגלת, בקצה הלשון.</li><li><b className="ar sm">פ</b> תמיד רפה, כמו ב"סוף". אין P.</li></ul></details>
       <details><summary>אותה מילה, כמה מבטאים</summary><p>בעיר הק' נעלמת: "{FIRST.he}". בחלק מהכפרים ואצל דרוזים היא נשארת: "{FIRST.q}". אצל בדואים היא הופכת לג' קשה: "{FIRST.b}". המשמעות זהה, מה הוא אמר?</p></details>
       <details><summary>על התוכן והקולות</summary><p>הניב הוא פלסטיני עירוני. המילים נבדקו מול <a href="https://aclanthology.org/2022.wanlp-1.13">Maknuune</a>, לקסיקון אקדמי של הניב, ומול <a href="https://tfaddalu.com/tools/palestinian-arabic-frequency-list">רשימת השכיחויות של Tfaddalu</a> (CC BY 4.0). המשפטים נכתבו לאתר, והקולות ממוחשבים: המודלים <a href="https://huggingface.co/OpenVoiceOS/phoonnx_ar-SA_dii_espeak">dii</a> ו־<a href="https://huggingface.co/OpenVoiceOS/phoonnx_ar-SA_miro_espeak_V2">miro</a> של OpenVoiceOS ו־TigreGotico. ההקלטות ברישיון <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, לשימוש לא מסחרי. דובר או דוברת ילידיים עוד לא עברו עליהם.</p></details>

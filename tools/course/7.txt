@@ -11,7 +11,7 @@
 - fikra: fikra=רעיון, מושג | {ma 3indii$ fikra}: אין לי מושג.
 - hek: heek=ככה | 
 - shu_yani: $uu ya3ni=אז מה? מה זאת אומרת | 
-- tsalla: btitsalla=משתעשע, מעביר זמן; batsalla=אני מעביר זמן | 
+- tsalla: btitsalla=אתה משתעשע, מעביר זמן; batsalla=אני מעביר זמן | 
 s m xayyi, haada bijannen! = אחי, זה מהמם!
 s f 3anjadd? = ברצינות?
 s m fhimit, xalaS. = הבנתי, מספיק.
@@ -44,7 +44,7 @@ r m2 haada fhimit! = את זה הבנתי!
 - simti: smi3t=שמעתי; smi3ti=שמעת (לאישה) | 
 - sirr: sirr=סוד; issirr=הסוד | 
 - la_thki: la ti7ki=אל תספרי | 
-~ la=ל־
+~ la7ada=לאף אחד
 - biqul: bi2uul=הוא אומר; bi2uulu=אומרים | 
 - *habb: 7abbat=התאהבה, אהבה; 7abb=אהב | 
 - tarak: tarak=עזב | 
@@ -55,7 +55,7 @@ r m2 haada fhimit! = את זה הבנתי!
 - min_qal: miin 2aal=מי אמר | 
 - *ghariba: Gariibe=מוזרה; Gariib=מוזר | 
 s f smi3t 'i$i. = שמעתי משהו.
-s f la ti7ki la 7ada! = אל תספרי לאף אחד!
+s f la ti7ki la7ada! = אל תספרי לאף אחד!
 s m miin 2aal? = מי אמר?
 s f innaas 7akat. = אנשים דיברו.
 s m ma baSadde2$! = לא מאמין!
@@ -64,7 +64,7 @@ s m haada kizib. = זה שקר.
 c בינינו | היא יודעת משהו, וממש קשה לה.
 n f smi3ti? = שמעת?
 r f2 la2, $uu? = לא, מה?
-n f la ti7ki la 7ada. = אל תספרי לאף אחד.
+n f la ti7ki la7ada. = אל תספרי לאף אחד.
 r f2 'akiid. $uu issirr? = בטח. מה הסוד?
 n f daana tjawwazat! = דנה התחתנה!
 r f2 3anjadd? miin 2aal? = ברצינות? מי אמר?

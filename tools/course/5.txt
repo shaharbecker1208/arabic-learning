@@ -50,14 +50,14 @@ n m la2eet jizdaani, xalaS! = מצאתי את הארנק שלי, זהו!
 - *mudhek: muD7ike=מצחיקה; muD7ik=מצחיק | קרוב ל"מצחיק", בחילוף אותיות.
 - *hadi: raay2a=רגועה; raaye2=רגוע | גם "במצב רוח טוב".
 - *latif: laTiife=נחמדה; laTiif=נחמד | 
-- shaar: $a3er=שיער; $a3ro=השיער שלו; $a3ha=השיער שלה | 
+- shaar: $a3er=שיער; $a3ro=השיער שלו; $a3erha=השיער שלה | 
 - nadara: naDDaaraat=משקפיים | 
 - *labes: laabse=לובשת; laabes=לובש | 
 - *aswad: sooda=שחורה; 'aswad=שחור | 
 - *abyad: beeDa=לבנה; 'abyaD=לבן | 
 ~ 2amiiS=חולצה
 s f huwwe Tawiil w hiyye 2aSiire. = הוא גבוה והיא נמוכה.
-s m $a3ha 'aswad. = השיער שלה שחור.
+s m $a3erha 'aswad. = השיער שלה שחור.
 s f laabes 2amiiS 'abyaD. = הוא לובש חולצה לבנה.
 s m hiyye zakiyye w muD7ike. = היא חכמה ומצחיקה.
 s f ma3 naDDaaraat? = עם משקפיים?
@@ -137,7 +137,7 @@ r f sukkar? mi$ $ab3aan? = סוכר? לא שבע?
 n m $ab3aan! bas $wayyet fawaake, zaakye! = שבע! אבל קצת פירות, טעים!
 ? מה הוא שותה? | קפה בלי סוכר | מים | תה עם סוכר
 # shop2 | מידה, צבע, קבלה | למדוד, להחליף, לשלם | סמר | f | long | light | 0 | white | יורדת עם שקית אחת, לפעמים שלוש. | קנתה, מדדה בבית, וחזרה להחליף. | shirt
-- qamis: ilqamiiS=החולצה | 
+- qamis: il2amiiS=החולצה | 
 - qiyas: ma2aas=מידה; ma2aasi=המידה שלי | 
 - loon: loon=צבע; illoon=הצבע | 
 - *akbar: 'akbar=יותר גדול; 'azGar=יותר קטן | המילה לא משתנה בין גבר לאישה.
@@ -156,9 +156,9 @@ s f fii 'akbar? = יש יותר גדול?
 s m haada 'arxaS. = זה יותר זול.
 s f 3ajabni illoon! = הצבע מצא חן בעיניי!
 s m 3indik fatuura? = יש לך קבלה?
-s f biddi 'aGayyer ilqamiiS. = אני רוצה להחליף את החולצה.
+s f biddi 'aGayyer il2amiiS. = אני רוצה להחליף את החולצה.
 c זה לא המידה | היא חזרה לחנות עם שקית.
-n f mar7aba, biddi 'aGayyer ilqamiiS. = שלום, אני רוצה להחליף את החולצה.
+n f mar7aba, biddi 'aGayyer il2amiiS. = שלום, אני רוצה להחליף את החולצה.
 r m lee$? ma 3ajabik$? = למה? לא מצאה חן בעינייך?
 ~ ma 3ajabik$=לא מצא חן בעינייך
 n f 3ajabni, bas mi$ ma2aasi. fii 'akbar? = מצאה חן, אבל זו לא המידה שלי. יש יותר גדול?

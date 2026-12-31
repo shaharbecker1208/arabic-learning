@@ -3,6 +3,7 @@ import json,sys,os,hashlib,re
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
 from content import U,GLOSS,CHECKED,REVIEW,QAF,MF,LISTEN,CENTRAL,PEOPLE,WAYS
 from phon import hebrew,he_word
+from arab import arabic
 import verify,course
 G={};aud={}
 for u in U:
@@ -12,7 +13,7 @@ for k,g in GLOSS.items(): G.setdefault(k,(g,None))
 def clip(t,v):
     k=hashlib.md5((v+t+'2').encode()).hexdigest()[:10];aud[k]=[v,t];return k
 def parts(n):   # {law sama7t} inside a note: spelled like everywhere else, and can be heard
-    return [dict(he=hebrew(x),a=[clip(x,'m'),clip(x,'f')]) if i%2 else x for i,x in enumerate(re.split(r'\{(.+?)\}',n)) if x]
+    return [dict(he=hebrew(x.replace("'allah ","'alla ").replace('bituu','btuu')),a=[clip(x,'m'),clip(x,'f')]) if i%2 else x for i,x in enumerate(re.split(r'\{(.+?)\}',n)) if x]
 W=r"[A-Za-z0-9'$]+"
 def toks(t):
     ws=re.findall(W+r"|[^A-Za-z0-9'$\s]+",t);o=[];i=0
@@ -23,7 +24,8 @@ def toks(t):
             k=' '.join(ws[i:i+n])
             if k in G: break
         else: raise SystemExit(f'no gloss: {ws[i]} in {t}')
-        g,id=G[k];o.append({'he':hebrew(k),'g':g,**({'w':id} if id else {'a':[clip(k,'m'),clip(k,'f')]})});i+=n
+        if k=='il' and i+1<len(ws) and 'il'+ws[i+1] in G: k='il'+ws[i+1];n=2   # recorded in two parts, written as one word
+        g,id=G[k];o.append({'he':hebrew(k),'g':g,**({'w':id} if id else {'ar':arabic(k),'a':[clip(k,'m'),clip(k,'f')]})});i+=n
     return o
 clip('$uu 2aal?','f');clip('$uu qaal?','f');clip('$uu gaal?','f')   # the first word, on the opening screen: FIRST in src/content.ts
 def listen(L): return {**L,'lines':[dict(s=s if s in('near','far') else 'near',v=v[0],t=toks(t),g=g,a=clip(t,v),**({} if s in('near','far') else {'who':s})) for s,v,t,g in L['lines']]}
@@ -31,7 +33,7 @@ out=[];md=[];cnt={'ok':0,'rev':0}
 for u in U:
     ws=[]
     for id,forms,note,al in u['words']:
-        ws.append(dict(id=id,note=parts(note),alias=al,forms=[dict(he=hebrew(f),g=g,a=[clip(f,'m'),clip(f,'f')]) for f,g in forms],**({'mf':MF[id]} if id in MF else {}),**({'q':dict(he=hebrew(forms[0][0].replace('2','q')),a=[clip(forms[0][0].replace('2','q'),'m'),clip(forms[0][0].replace('2','q'),'f')])} if id in QAF else {})))
+        ws.append(dict(id=id,note=parts(note),alias=al,forms=[dict(he=hebrew(f),ar=arabic(f),g=g,a=[clip(f,'m'),clip(f,'f')]) for f,g in forms],**({'mf':MF[id]} if id in MF else {}),**({'q':dict(he=hebrew(forms[0][0].replace('2','q')),a=[clip(forms[0][0].replace('2','q'),'m'),clip(forms[0][0].replace('2','q'),'f')])} if id in QAF else {})))
         for f,g in forms:
             src=CHECKED.get(f)
             if not src and f not in REVIEW:
@@ -41,7 +43,7 @@ for u in U:
     c=u['call']
     L=LISTEN.get(u['id'])
     if L:
-        assert set(L['pick'])<={w[0] for w in u['words']}
+        assert set(L['pick'])<={w[0] for x in U[:U.index(u)+1] for w in x['words']}
         L=listen(L)
     out.append(dict(id=u['id'],title=u['title'],sub=u['sub'],words=ws,
       sents=[dict(v=v[0],t=toks(t),g=g,a=clip(t,v)) for t,g,v in u['sents']],

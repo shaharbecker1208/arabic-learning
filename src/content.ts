@@ -1,7 +1,7 @@
 import raw from './content.json';
-export type Form={he:string;g:string;a:[string,string]};
+export type Form={he:string;/** In Arabic script. */ar:string;g:string;a:[string,string]};
 export type Item={id:string;/** Plain text, and Arabic that can be heard. */note:(string|{he:string;a:[string,string]})[];alias:string[];forms:Form[];/** The two forms that differ only by man or woman. */mf?:[number,number];/** The same word where qaf is still said as q. */q?:{he:string;a:[string,string]}};
-export type Tok={he:string;g:string;/** Only on small words that are not taught on their own. */a?:[string,string];w?:string;p?:string};
+export type Tok={he:string;g:string;/** In Arabic script. A taught word keeps it with its form. */ar?:string;/** Only on small words that are not taught on their own. */a?:[string,string];w?:string;p?:string};
 export type Sent={v:string;t:Tok[];g:string;a:string};
 export type Line=Sent&{who?:string;s:string};
 /** The sixth stop, and the terminal of a line, where who says which passenger speaks: a call that never waits. pick: the words to catch. */
@@ -24,3 +24,7 @@ for(const u of UNITS)for(const w of u.words)for(const [r,t] of [[/ח'/,"ח' נש
 export const UNIT_OF=new Map(UNITS.flatMap(u=>u.words.map(w=>[w.id,u.id] as const)));
 /** Which voice, m or f, speaks each clip. */
 export const VOICE=new Map<string,string>(UNITS.flatMap(u=>[...u.words.flatMap(w=>[...w.forms,...(w.q?[w.q]:[]),...w.note.filter(x=>typeof x!=='string')].flatMap(f=>[[f.a[0],'m'],[f.a[1],'f']] as [string,string][])),...[...u.sents,...u.call.lines,...u.listen?.lines??[]].map(s=>[s.a,s.v] as [string,string])]));
+
+/** Sentences where a word that is not taught is heard for the first time. Only there the text is shown at once. */
+export const FRESH=new Set<string>();
+{const met=new Set<string>();UNITS.forEach((u,i)=>{for(const s of [...u.sents,...u.call.lines])for(const t of s.t){const late=!t.w||UNITS.findIndex(x=>x.id===UNIT_OF.get(t.w!))>i;if(late&&!met.has(t.he)){met.add(t.he);FRESH.add(s.a)}}})}

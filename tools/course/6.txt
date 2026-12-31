@@ -24,8 +24,8 @@ c יש תוכנית | היא מספרת לו מה הם עושים בשבוע ה�
 n f 3indi xuTTa! = יש לי תוכנית!
 r m $uu ilxuTTa? = מה התוכנית?
 n f il'usbuu3 ijjaay ra7 'asaafer. = בשבוע הבא אני נוסעת.
-r m bi TTayyaara? = במטוס?
-~ bi=ב־; TTayyaara=המטוס
+r m biTTayyaara? = במטוס?
+~ biTTayyaara=במטוס
 n f 'aa! biddak tiiji? = כן! אתה רוצה לבוא?
 ~ tiiji=לבוא (אתה)
 r m ra7 n$uuf. = נראה.
@@ -53,11 +53,11 @@ n f ra7 n$uuf! = נראה!
 - walla2: walaa=ולא, אף | 
 - mumtaz: ma3 haada=ובכל זאת | 
 - *mutakkid: mit'akkde=בטוחה; mit'akked=בטוח | 
-- muhimm: muhimm=חשוב; muhimme=חשובה | אותה מילה כמו "מהמם"? ממש לא.
+- muhimm: muhimm=חשוב; muhimme=חשובה | 
 - sabab: sabab=סיבה; issabab=הסיבה | 
 - mishkle2: ilmu$kile=הבעיה | 
 - hal: 7all=פתרון; il7all=הפתרון | 
-~ btuuja3ni=כואבת לי; 3a$aan=בגלל
+~ btuuja3ni=כואבת לי; 3a$aan=בגלל; bitaksi=במונית
 s m mit'axxer bisabab i$$uGul. = מאחר בגלל העבודה.
 s f 'iza fii wa2t, baaji. = אם יש זמן, אני באה.
 s m ma3 'inno ta3baan, jaay. = למרות שהוא עייף, הוא בא.
@@ -133,8 +133,7 @@ n f 'aa... walla haada. = כן... או זה.
 # opinion | מה דעתך? | לדעתי, מסכים, תלוי | ד"ר סלמא | f | glasses | grey | 1 | sage | שומעת את כולם ורק אז עונה. | הסכימה עם שני הצדדים, ואז ביקשה תה. | book
 - raye: ra2yi=לדעתי; ra2yak=דעתך | שימי לב: {$uu ra2yak?} מה דעתך?
 - mwafeq: mwaaf2a=מסכימה; mwaafe2=מסכים | 
-- *baqul: b2uul=אני אומר/ת; bit2uul=אתה אומר | 
-- mumkin2: yimkin=אולי | 
+- *baqul: ba2uul=אני אומר/ת; bit2uul=אתה אומר | 
 - sah: Sa77=נכון | 
 - ghalat: GalaT=טעות, לא נכון | אותה מילה כמו "גלט"? לא. פשוט "טעות".
 - hasab: 7asab=תלוי | 
@@ -157,16 +156,16 @@ n f 7asab. = תלוי.
 r m 7asab $uu? = תלוי במה?
 n f bafakker 'inno 'inta mi$ GalaT. = אני חושבת שאתה לא טועה.
 r m ya3ni Sa77! = אז אני צודק!
-n f yimkin. = אולי.
+n f yimken. = אולי.
 r m bizZabT! = בדיוק!
 ? מה סלמא אמרה בסוף? | אולי | נכון | טעות
-g שני צדדים מתווכחים, וסלמא שותה תה. | sah ghalat hasab raye faker mumkin2
+g שני צדדים מתווכחים, וסלמא שותה תה. | sah ghalat hasab raye faker yimkin
 r m ra2yi 'inno haada Sa77. = לדעתי זה נכון.
 r m2 GalaT! ra2yi 'inno GalaT! = טעות! לדעתי זו טעות!
 n f 7asab. = תלוי.
 r m Sa77 willa la2? = נכון או לא?
-n f bafakker... yimkin. = אני חושבת... אולי.
-r m2 yimkin Sa77, yimkin GalaT? = אולי נכון, אולי טעות?
+n f bafakker... yimken. = אני חושבת... אולי.
+r m2 yimken Sa77, yimken GalaT? = אולי נכון, אולי טעות?
 n f 7asab... = תלוי...
 r m bafakker 'inno haada mi$ Sa77! = אני חושב שזה לא נכון!
 n f bafakker 'inno fii $aay hoon. = אני חושבת שיש פה תה.
@@ -240,8 +239,7 @@ s m kull sane w 'inti saalme! = שנה טובה!
 s f il3aruus 7ilwe ktiir! = הכלה יפה מאוד!
 c כמעט בחתונה | היא בדרך, והמתנה לא בטוח.
 r f2 'aloo, ween 'inti? il3urs halla2! = הלו, איפה את? החתונה עכשיו!
-n f bi TTariiq! = בדרך!
-~ TTariiq=הדרך
+n f biTTarii2! = בדרך!
 r f2 w ilhadiyye? = והמתנה?
 n f ma3i. w il3aruus? = איתי. והכלה?
 r f2 7ilwe ktiir! = יפה מאוד!
@@ -311,7 +309,7 @@ r f riyaaDa! = ספורט!
 reasons m il2iTaar mit'axxer bisabab i$$ita. = הרכבת מאחרת בגלל הגשם.
 weather m2 bit$atti, bizZabT! = יורד גשם, בדיוק!
 opinion f ra2yi 'inno 7asab. = לדעתי תלוי.
-future f 3indi xuTTa: ra7 'aruu7 bi taksi! = יש לי תוכנית: אסע במונית!
+future f 3indi xuTTa: ra7 'aruu7 bitaksi! = יש לי תוכנית: אסע במונית!
 compare f ittaksi 'asra3, bas il2iTaar 'a7san. = המונית מהירה יותר, אבל הרכבת טובה יותר.
 health m ma$i? 'ijri btuuja3ni. = הליכה? כואבת לי הרגל.
 invite f il3urs halla2! = החתונה עכשיו!

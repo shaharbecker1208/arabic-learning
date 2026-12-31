@@ -132,3 +132,10 @@ h1,.hero h1,.rider h1,.name,.sign b,.count b,.count span,.s-who p,.coach>b,.firs
 .btn{display:inline-grid;place-items:center;text-decoration:none;color:inherit}.me .pic{width:42px;height:42px;border-radius:50%;overflow:hidden;background:#fff;display:block}.me .pic .face{margin-top:3px}.tab .page>.btn+.lead,.tab .page>.go+.lead{margin-top:20px}
 .self .view .who{bottom:26px;width:min(52%,210px);inset-inline:0;margin-inline:auto}.self .view .out{inset-block-end:0}.top .me{margin-inline-start:4px}
 .top .me .pic{width:44px;height:44px;flex:none}
+
+/* Arabic script. Set larger than the Hebrew: its small dots are what is being learned. */
+.arb{font-family:'Noto Sans Arabic','Geeza Pro',Tahoma,sans-serif;font-weight:400;font-size:var(--s4);line-height:1.6}.arb.sm{font-size:26px}.arb.big{font-size:84px;line-height:1.3;min-width:96px;text-align:center;margin:-14px 0 6px}.say:has(.big){width:max-content}.opts.arb button{font:400 28px/1.5 'Noto Sans Arabic','Geeza Pro',Tahoma,sans-serif}
+.shapes{display:flex;gap:10px}.shapes div{flex:1;display:grid;justify-items:center;padding:6px 4px 10px;border-radius:var(--r);background:var(--soft)}.shapes b{font-size:40px}.shapes span{font-size:var(--s1);line-height:1.2;color:var(--mut);text-align:center}
+.dots{display:inline-block;width:26px;height:7px;margin:0 3px;vertical-align:middle;background:radial-gradient(circle,currentColor 2.6px,transparent 3px) 0/33.33% 100%}.talk .ar .shut{color:var(--mut);min-width:40px;border-bottom-color:transparent}
+.offer{display:grid;gap:8px;margin-bottom:32px;padding:20px;border-radius:var(--r);background:var(--soft)}.offer .arb{font-size:44px;line-height:1.3;color:var(--act)}.offer div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:6px}
+.switch small{color:var(--mut);font-size:var(--s1)}

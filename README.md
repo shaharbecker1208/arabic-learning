@@ -26,6 +26,8 @@ React, TypeScript ו־Vite. Supabase לשמירת התקדמות בין מכשי
 ## תוכן והקלטות
 התוכן נמצא ב־`tools/content.py` (קווים 1 ו־2, ובסיס לקו 3) וב־`tools/course/*.txt` (מקו 3 והלאה). כל מילה נכתבת פעם אחת בכתיב פונטי (`tools/phon.py`), וממנו נוצרים התעתיק העברי וההקלטה.
 
+**כתב ערבי (רשות).** מי שבוחרים בכך לומדים אות אחת בסוף כל שיעור, רק מתוך מילים שכבר מוכרות מהשמיעה. האותיות והסדר שלהן ב־`src/letters.ts`, והכתיב נוצר מהכתיב הפונטי ב־`tools/arab.py` (כללים, ורשימת חריגים). הכתיב עוד לא עבר דובר או דוברת ילידיים.
+
 0. `python tools/maknuune.py SRC` ממיר את מאגר Maknuune ל־`mk.json`.
 1. `python tools/build.py SRC` יוצר את `src/content.json` ואת `docs/verification.md`. `SRC` מכיל את Maknuune (`mk.json`) ואת רשימת השכיחויות של Tfaddalu.
    נוסע חדש עולה לאתר רק אחרי שכל ההקלטות שלו קיימות. `python tools/lint.py` בודק את הטקסט לפני שמקליטים.

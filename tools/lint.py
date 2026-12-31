@@ -32,7 +32,7 @@ for u in U:
         said=[k for l in L['lines'] for k in ts(l[2])]
         for k in said:
             i=G[k][0] if k in G else None
-            if not((i in taught) or (i or k) in met or k in('daana','saami','w')):print('NEW in game',n,k)
+            if not((i in taught) or (i or k) in met or k in('daana','saami','w','bitaksi')):print('NEW in game',n,k)
         for p in L['pick']:
             c=sum(G.get(k,[0])[0]==p for k in said)
             if p not in taught or c<2:print('PICK',n,p,c)

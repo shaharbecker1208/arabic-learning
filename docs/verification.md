@@ -16,6 +16,7 @@
 | חַבִּיבִּי | 7abiibi | חביבי, יקירי | Maknuune حَبِيب: beloved  ; boyfriend; It is an idiomatic e |
 | חַבִּיבְּתִי | 7abiibti | חביבתי, יקירתי | Maknuune حَبِيب: beloved  ; boyfriend; It is an idiomatic e |
 | תַמָאם | tamaam | מצוין, הכול טוב | Maknuune تَمَام: OK!  ; fine! |
+| וּ | w | ו־ | **לבדיקת דובר/ת** |
 | אַלוֹ | 'aloo | הלו | Maknuune ألو: opens a phone call |
 | מַרְחַבַּא | mar7aba | שלום | Maknuune مَرْحَبَا: Hello!  ; Hi!; Most welcome! |
 | אַהְלַן | 'ahlan | אהלן, ברוך הבא | Maknuune أَهْلاً: welcome!; welcome! |
@@ -31,6 +32,9 @@
 | מְנָאח | mnaa7 | טובים, בסדר (רבים) | Maknuune مْنَاح: very well/good |
 | מִין | miin | מי | Maknuune مِين: who? |
 | מַעִסַּלָאמֶה | ma3issalaame | להתראות | Tfaddalu ma3-salaame: goodbye |
+| אַנַא | 'ana | אני | Maknuune أَنَا: I  ; me |
+| אִנְתַא | 'inta | אתה | Maknuune إِنْتَ: you |
+| אִנְתִי | 'inti | את | Maknuune إِنْتَ: you |
 | סַבָּאח אִלְחֵ'יר | Sabaa7 ilxeer | בוקר טוב | Maknuune صَبَاح: morning  ; forehead; morning; Good morning |
 | סַבָּאח אִנּוּר | Sabaa7 innuur | בוקר אור | Maknuune صَبَاح: morning  ; forehead; morning; Good morning |
 | מַסַא לְחֵ'יר | masa lxeer | ערב טוב | Maknuune مَسَا: evening; good evening!; in the evening |
@@ -45,6 +49,10 @@
 | אָאסֶף | 'aasef | סליחה, מצטער | Maknuune آسِف: sorry |
 | מִשׁ | mi$ | לא (לפני תואר או שם) | Maknuune ش: not |
 | מֻשְׁכִּלֶה | mu$kile | בעיה | Maknuune مُشْكِلِة: problem  ; trouble |
+| הוֹן | hoon | כאן, פה | Maknuune هَون: here |
+| שְׁוַיּ | $wayy | קצת | Maknuune شويّ: a little bit |
+| שְׁוַי | $way | לאט (כשאומרים פעמיים) | short form of $wayy |
+| שֻׁכְּרַן | $ukran | תודה | Maknuune شُكْرَا: Thank you! |
 | אִסְמִי | 'ismi | השם שלי | Maknuune اسم: name |
 | אִסְמַךּ | 'ismak | השם שלך (לגבר) | Maknuune اسم: name |
 | אִסְמִךּ | 'ismik | השם שלך (לאישה) | Maknuune اسم: name |
@@ -55,11 +63,14 @@
 | עַרַבִּי | 3arabi | ערבית | Maknuune عَرَبِي: Arab |
 | פָאהְמֶה | faahme | מבינה | Maknuune فَاهِم: understanding  ; being aware.  ; having kn |
 | פָאהֶם | faahem | מבין | Maknuune فَاهِم: understanding  ; being aware.  ; having kn |
-| שֻׁכְּרַן | $ukran | תודה | Maknuune شُكْرَا: Thank you! |
 | עַפְוַן | 3afwan | בבקשה, אין על מה | Maknuune عَفْواً: excuse me!.  ; pardon! |
 | לַו סַמַחְת | law sama7t | בבקשה, סליחה (לגבר) | Tfaddalu law-sama7t: please |
 | לַו סַמַחְתִי | law sama7ti | בבקשה, סליחה (לאישה) | Tfaddalu law-sama7t: please |
 | בַּס | bas | אבל, רק | Tfaddalu bass: only; but |
+| וֵין | ween | איפה | Maknuune وَين: where |
+| וֵינַךּ | weenak | איפה אתה | Maknuune وَين: where |
+| וֵינִךּ | weenik | איפה את | Maknuune وَين: where |
+| כֻּלּ שִׁי | kull $i | הכול | Maknuune كِلّ: be very tired.  ; be fed up; be sick of sth |
 | סָאכְּנֶה | saakne | גרה | Tfaddalu lives (f); living (in a place) |
 | סָאכֶּן | saaken | גר | Maknuune سَاكِن: stationary  ; static |
 | אַרְיֶה | 2arye | כפר | Maknuune قَرْيِة: village |
@@ -82,6 +93,7 @@
 | זְעִ'ירֶה | zGiire | קטנה | **לבדיקת דובר/ת** |
 | זְעִ'יר | zGiir | קטן | **לבדיקת דובר/ת** |
 | בַּתְעַלַּם | bat3allam | אני לומד, לומדת | Maknuune يِتْعَلَّم: learn |
+| אַדֵּישׁ | 2addee$ | כמה | Maknuune قَدَّيش: how much? |
 | הֻוֶּה | huwwe | הוא | Maknuune هُوَّا: he |
 | הִיֶּה | hiyye | היא | Maknuune هِيَّ: she |
 | אִחְנַא | 'i7na | אנחנו | Maknuune إِحْنَا: we  ; us |
@@ -97,16 +109,11 @@
 | סָאחִבְּתִי | Saa7ibti | חברה שלי | Maknuune صَاحِب: befriend  ; have a relationship with |
 | מַע | ma3 | עם | Maknuune مَع: with  ; sb has/owns |
 | מַעִי | ma3i | איתי | Maknuune مَع: with  ; sb has/owns |
-| וֵין | ween | איפה | Maknuune وَين: where |
-| וֵינַךּ | weenak | איפה אתה | Maknuune وَين: where |
-| וֵינִךּ | weenik | איפה את | Maknuune وَين: where |
-| אַנַא | 'ana | אני | Maknuune أَنَا: I  ; me |
-| אִנְתַא | 'inta | אתה | Maknuune إِنْتَ: you |
-| אִנְתִי | 'inti | את | Maknuune إِنْتَ: you |
+| גָ'איֶה | jaaye | באה, בדרך (נקבה) | Maknuune جَاي: coming |
+| גָ'אי | jaay | בא, בדרך (זכר) | Maknuune جَاي: coming |
 | בִּלְבָּאס | bilbaaS | באוטובוס | same as baaS |
 | אִלְבָּאס | ilbaaS | האוטובוס | same as baaS |
 | בָּאס | baaS | אוטובוס | Maknuune example sentence (للباص) |
-| הוֹן | hoon | כאן, פה | Maknuune هَون: here |
 | בִּטַּרִיא | biTTarii2 | בדרך | Maknuune طَرِيق: way  ; road  ; path; about to happen.  ; a |
 | טַרִיא | Tarii2 | דרך | Maknuune طَرِيق: way  ; road  ; path; about to happen.  ; a |
 | בִּלְבֵּית | bilbeet | בבית | Maknuune بَيت: house; verse; verse; the parents have many c |
@@ -114,11 +121,30 @@
 | בֵּית | beet | בית | Maknuune بَيت: house; verse; verse; the parents have many c |
 | בִּשֻּׁעֻ'ל | bi$$uGul | בעבודה | Maknuune شُغُل: work; use black magic to hurt the person in |
 | שֻׁעֻ'ל | $uGul | עבודה | Maknuune شُغُل: work; use black magic to hurt the person in |
-| גָ'איֶה | jaaye | באה, בדרך (נקבה) | Maknuune جَاي: coming |
-| גָ'אי | jaay | בא, בדרך (זכר) | Maknuune جَاي: coming |
 | אִלְמַחַטַּא | ilma7aTTa | התחנה | Maknuune مَحَطَّة: station; It is an idiomatic expression t |
 | מַחַטַּא | ma7aTTa | תחנה | Maknuune مَحَطَّة: station; It is an idiomatic expression t |
 | בִּלְמַחַטַּא | bilma7aTTa | בתחנה | Maknuune مَحَطَّة: station; It is an idiomatic expression t |
+| אִלְיוֹם | ilyoom | היום | Tfaddalu today |
+| יוֹם | yoom | יום | Maknuune يَوم: day; hopefully; an eventful day; today; ever |
+| תַכְּסִי | taksi | מונית | **לבדיקת דובר/ת** |
+| בַּעְדַךּ | ba3dak | אתה עדיין | Tfaddalu after |
+| הַלַּא | halla2 | עכשיו | Maknuune هَلَّق: now |
+| בַּעְד | ba3d | אחרי, בעוד | Tfaddalu after |
+| בַּעְדֵין | ba3deen | אחר כך | Maknuune بَعْدَين: then; it is an expression that the speak |
+| דַאִיאַא | da2ii2a | דקה | Maknuune دَقِيقَة: minute; silcence for one minute |
+| דַאָאיֶא | da2aaye2 | דקות | Maknuune دَقَايِق: minute; silcence for one minute |
+| סָאעַא | saa3a | שעה | Maknuune ساعة: hour |
+| אִסָּאעַא | issaa3a | השעה | Maknuune سَاعِي: striving  ; making an effort |
+| בֻּכְּרַא | bukra | מחר | Maknuune بُكْرَة: tomorrow; the truth will out; the ice sha |
+| מִתְאַחְ'רַא | mit'axxra | מאחרת | Maknuune مِتْأَخِّر: latecomer  ; late |
+| מִתְאַחֶ'ר | mit'axxer | מאחר | Maknuune مِتْأَخِّر: latecomer  ; late |
+| אִסְתַנַּא | 'istanna | חכה | Maknuune اِسْتَنَّى: wait |
+| אִסְתַנִּי | 'istanni | חכי | Maknuune اِسْتَنَّى: wait |
+| בַּסְתַנַּא | bastanna | אני מחכה | Maknuune يِسْتَنَّى: wait |
+| בַּסְתַנָּאכִּי | bastannaaki | אני מחכה לך (לאישה) | Maknuune استنّى: wait + -ki |
+| בִּדִּי | biddi | אני רוצה | Maknuune بدّ: I want |
+| בִּדַּךּ | biddak | אתה רוצה | Maknuune بُدّ: see phrases; not that much.  ; not as much a |
+| בִּדִּךּ | biddik | את רוצה | Maknuune بُدّ: see phrases; not that much.  ; not as much a |
 | וָאחַד | waa7ad | אחד | Maknuune وَاحَد: a male; the same; a female; It is an idiom |
 | תְנֵין | tneen | שניים, שתיים | Tfaddalu two |
 | תַלָאתֶה | talaate | שלוש | Maknuune ثَلَاثِة: three  ; 3 |
@@ -140,24 +166,6 @@
 | עִשְׁרִין | 3i$riin | עשרים | Maknuune عِشْرِين: twenty  ; 20 |
 | חַ'מְסִין | xamsiin | חמישים | Maknuune خَمْسِين: fifty  ; 50 |
 | מִיֶּה | miyye | מאה | Maknuune مِيِّة: 100  ; one hundred; It is an idiomatic exp |
-| הַלַּא | halla2 | עכשיו | Maknuune هَلَّق: now |
-| בַּעְד | ba3d | אחרי, בעוד | Tfaddalu after |
-| בַּעְדֵין | ba3deen | אחר כך | Maknuune بَعْدَين: then; it is an expression that the speak |
-| שְׁוַיּ | $wayy | קצת | Maknuune شويّ: a little bit |
-| שְׁוַי | $way | לאט (כשאומרים פעמיים) | short form of $wayy |
-| דַאִיאַא | da2ii2a | דקה | Maknuune دَقِيقَة: minute; silcence for one minute |
-| דַאָאיֶא | da2aaye2 | דקות | Maknuune دَقَايِق: minute; silcence for one minute |
-| סָאעַא | saa3a | שעה | Maknuune ساعة: hour |
-| אִסָּאעַא | issaa3a | השעה | Maknuune سَاعِي: striving  ; making an effort |
-| אִלְיוֹם | ilyoom | היום | Tfaddalu today |
-| יוֹם | yoom | יום | Maknuune يَوم: day; hopefully; an eventful day; today; ever |
-| בֻּכְּרַא | bukra | מחר | Maknuune بُكْرَة: tomorrow; the truth will out; the ice sha |
-| מִתְאַחְ'רַא | mit'axxra | מאחרת | Maknuune مِتْأَخِّر: latecomer  ; late |
-| מִתְאַחֶ'ר | mit'axxer | מאחר | Maknuune مِتْأَخِّر: latecomer  ; late |
-| אִסְתַנַּא | 'istanna | חכה | Maknuune اِسْتَنَّى: wait |
-| אִסְתַנִּי | 'istanni | חכי | Maknuune اِسْتَنَّى: wait |
-| בַּסְתַנַּא | bastanna | אני מחכה | Maknuune يِسْتَنَّى: wait |
-| בַּסְתַנָּאכִּי | bastannaaki | אני מחכה לך (לאישה) | Maknuune استنّى: wait + -ki |
 | אִלְאַחַד | il'a7ad | יום ראשון | Maknuune أَحَد: Sunday; one (of).  ; someone  ; anyone  ; n |
 | אִתְּנֵין | ittneen | יום שני | Tfaddalu two |
 | אִתַּלָאתַא | ittalaata | יום שלישי | Maknuune ثَلَاثِة: three  ; 3 |
@@ -204,9 +212,6 @@
 | מַרְתִי | marti | אשתי | **לבדיקת דובר/ת** |
 | לִוְלָאד | liwlaad | הילדים | **לבדיקת דובר/ת** |
 | וְלָאד | wlaad | ילדים | **לבדיקת דובר/ת** |
-| בִּדִּי | biddi | אני רוצה | Maknuune بدّ: I want |
-| בִּדַּךּ | biddak | אתה רוצה | Maknuune بُدّ: see phrases; not that much.  ; not as much a |
-| בִּדִּךּ | biddik | את רוצה | Maknuune بُدّ: see phrases; not that much.  ; not as much a |
 | אִשִׁי | 'i$i | משהו | Maknuune إِشِي: thing; a lot.  ; many |
 | שִׁי | $i | דבר | Tfaddalu some; something; thing (in set phrases) |
 | חֻ'בֶּז | xubez | לחם | Maknuune example sentence (خبز) |
@@ -233,7 +238,6 @@
 | מַא בַּעְרַפְשׁ | ma ba3raf$ | אני לא יודע, לא יודעת | **לבדיקת דובר/ת** |
 | מַחַדַא | ma7ada | אף אחד | **לבדיקת דובר/ת** |
 | חַדַא | 7ada | מישהו | Maknuune حَدَا: someone  ; somebody |
-| כֻּלּ שִׁי | kull $i | הכול | Maknuune كِلّ: be very tired.  ; be fed up; be sick of sth |
 | וַאְת | wa2t | זמן | Tfaddalu time |
 | לָאזֶם | laazem | צריך, צריכה | Maknuune لَازِم: stick to sb.  ; adhere to sb |
 | בַּאְדַר | ba2dar | אני יכול, יכולה | Maknuune يِقْدَر: can  ; manage |
@@ -254,7 +258,6 @@
 | תַעָאל | ta3aal | בוא | Maknuune تَعَال: come |
 | תַעָאלִי | ta3aali | בואי | Maknuune تَعَالِي: arrogance |
 | אַרוּח | 'aruu7 | ללכת, לנסוע (אני) | Maknuune روح: go |
-| אַדֵּישׁ | 2addee$ | כמה | Maknuune قَدَّيش: how much? |
 | עַלְיַמִין | 3alyamiin | ימינה | Maknuune يَمِين: right; vow  ; oath; vow  ; oath; vow  ; oa |
 | יַמִין | yamiin | ימין | Maknuune يَمِين: right; vow  ; oath; vow  ; oath; vow  ; oa |
 | עַשְּׁמָאל | 3a$$maal | שמאלה | **לבדיקת דובר/ת** |
@@ -468,7 +471,7 @@
 | לַטִיף | laTiif | נחמד | Maknuune لَطِيف: kind; Al-Latif (All-Kind); Oh my God! |
 | שַׁעֶר | $a3er | שיער | **לבדיקת דובר/ת** |
 | שַׁעְרוֹ | $a3ro | השיער שלו | Maknuune شَعْرَة: A single hair.  ; a noodle.  ; even a lin |
-| שַׁעְהַא | $a3ha | השיער שלה | **לבדיקת דובר/ת** |
+| שַׁעֶרְהַא | $a3erha | השיער שלה | **לבדיקת דובר/ת** |
 | נַדָּארָאת | naDDaaraat | משקפיים | **לבדיקת דובר/ת** |
 | לָאבְּסֶה | laabse | לובשת | Maknuune لَابِس: wearing; well-groomed  ; elegant |
 | לָאבֶּס | laabes | לובש | Maknuune لَابِس: wearing; well-groomed  ; elegant |
@@ -495,7 +498,7 @@
 | סַחְתֵין | Sa7teen | בתיאבון | **לבדיקת דובר/ת** |
 | טַבַּחְ'ת | Tabaxt | בישלתי | **לבדיקת דובר/ת** |
 | טַבַּחְ'תִי | Tabaxti | בישלת (לאישה) | Maknuune طَبَخ: cook |
-| אִלְקַמִיס | ilqamiiS | החולצה | **לבדיקת דובר/ת** |
+| אִלְאַמִיס | il2amiiS | החולצה | Maknuune قَمِيص: shirt; night dress.  ; lingerie |
 | מַאָאס | ma2aas | מידה | Maknuune مَقَاس: size |
 | מַאָאסִי | ma2aasi | המידה שלי | Maknuune مآسِي: tragedy |
 | לוֹן | loon | צבע | Maknuune لَون: colour  ; type |
@@ -609,9 +612,8 @@
 | רַאְיַךּ | ra2yak | דעתך | Tfaddalu opinion |
 | מְוָאפְאַא | mwaaf2a | מסכימה | Maknuune مْوَافِق: agreeing  ; approving |
 | מְוָאפֶא | mwaafe2 | מסכים | Maknuune مْوَافِق: agreeing  ; approving |
-| בְּאוּל | b2uul | אני אומר/ת | Maknuune يقُول: say; gossip; Unbelievable!; It is an expres |
+| בַּאוּל | ba2uul | אני אומר/ת | **לבדיקת דובר/ת** |
 | בִּתְאוּל | bit2uul | אתה אומר | **לבדיקת דובר/ת** |
-| יִמְכִּן | yimkin | אולי | Maknuune يُمْكِن: be possible |
 | סַח | Sa77 | נכון | Maknuune صَحّ: check mark.  ; correct |
 | עַ'לַט | GalaT | טעות, לא נכון | Maknuune غَلَط: that's wrong! |
 | חַסַבּ | 7asab | תלוי | Maknuune حَسَب: according  ; depending; lineage; lineage; h |
@@ -695,7 +697,7 @@
 | פִכְּרַא | fikra | רעיון, מושג | Maknuune فِكْرَة: idea  ; notion  ; thought; by the way! |
 | הֵיךּ | heek | ככה | Maknuune هَيك: like this.  ; like that.  ; thus  ; that way |
 | שׁוּ יַעְנִי | $uu ya3ni | אז מה? מה זאת אומרת | Maknuune شُو: what |
-| בְּתִתְסַלַּא | btitsalla | משתעשע, מעביר זמן | **לבדיקת דובר/ת** |
+| בְּתִתְסַלַּא | btitsalla | אתה משתעשע, מעביר זמן | **לבדיקת דובר/ת** |
 | בַּתְסַלַּא | batsalla | אני מעביר זמן | Maknuune يِتْسَلَّى: have fun.  ; be entertained.  ; not to |
 | סְמִעְת | smi3t | שמעתי | **לבדיקת דובר/ת** |
 | סְמִעְתִי | smi3ti | שמעת (לאישה) | **לבדיקת דובר/ת** |

@@ -1,12 +1,17 @@
-import {UNITS,WORDS,half,type Item,type Sent,type Unit} from './content.ts';
+import {FRESH,UNITS,WORDS,half,type Item,type Sent,type Unit} from './content.ts';
+import {LETTERS,alike,can,inArabic,metBy} from './letters.ts';
+import {toReturn,type State} from './state.ts';
 /** One form of a word, to be matched with its meaning. */
 export type Pair={w:Item;f:number};
 export type Ex=
- |{k:'intro';w:Item}
- |{k:'hear'|'pick';w:Item;opts:Item[];alt?:boolean}   // alt: said with a q, as in the villages
+ |{k:'intro';w:Item;s?:boolean}   // s: also, or only, in Arabic script
+ |{k:'letter';c:string;w?:Item}
+ |{k:'glyph';c:string;opts:string[]}
+ |{k:'read'|'spell';w:Item;opts:Item[];cs:string[]}   // from script to meaning, from sound to script
+ |{k:'hear'|'pick';w:Item;opts:Item[];alt?:boolean;s?:boolean}   // alt: said with a q, as in the villages
  |{k:'accent';w:Item}
  |{k:'match';ps:Pair[]}
- |{k:'means';s:Sent;opts:string[]}
+ |{k:'means';s:Sent;opts:string[];ar?:string}   // ar: the sentence is read, not heard
  |{k:'build';s:Sent;tiles:{he:string;id:number}[]}   // id is the tile's place in the shuffled list
  |{k:'catch';s:Sent;opts:{id:string;g:string}[];ans:string[]}
  |{k:'speak';he:string;g:string;a:string;ids:string[]};
@@ -19,7 +24,9 @@ function others(w:Item,pool:Item[],n:number){
 }
 export const q=(k:'hear'|'pick',w:Item,pool:Item[],alt=false):Ex=>({k,w,alt,opts:shuffle([w,...others(w,pool,3)])});
 const bare=(s:string)=>s.replace(/[.,?!]/g,'');
-const means=(s:Sent,pool:Sent[]):Ex=>({k:'means',s,opts:shuffle([s.g,...shuffle([...new Set(pool.map(x=>x.g))].filter(g=>g!==s.g)).slice(0,2)])});
+/** A translation as an answer. Its punctuation is gone: a question mark would give the right one away. */
+export const plain=(g:string)=>g.replace(/[.?!…]+$/,'').replace(/[.?!…]+(?=\s)/g,',');
+const means=(s:Sent,pool:Sent[]):Ex=>({k:'means',s,opts:shuffle([plain(s.g),...shuffle([...new Set(pool.map(x=>plain(x.g)))].filter(g=>g!==plain(s.g))).slice(0,2)])});
 function build(s:Sent,u:Unit):Ex{
   const own=s.t.map(t=>t.he),ex=shuffle(u.words.map(w=>w.forms[0].he).filter(h=>!own.includes(h))).slice(0,2);
   return {k:'build',s,tiles:shuffle([...own,...ex]).map((he,id)=>({he,id}))};
@@ -35,16 +42,58 @@ export function pairs(ws:Item[]):Pair[]{
   const o:Pair[]=[],r=shuffle(ws),add=(w:Item,fs:number[])=>{const n=fs.map(f=>w.forms[f]);if(o.length+fs.length<=5&&!o.some(p=>n.some(x=>x.g===p.w.forms[p.f].g||x.he===p.w.forms[p.f].he)))fs.forEach(f=>o.push({w,f}))};
   r.filter(w=>w.mf).slice(0,2).forEach(w=>add(w,w.mf!));
   r.filter(w=>!o.some(p=>p.w===w)).sort((a,b)=>+!!a.mf-+!!b.mf).forEach(w=>add(w,[0]));
+  if(o.length<5)r.forEach(w=>w.forms[1]&&!o.some(p=>p.w===w&&p.f===1)&&add(w,[1]));   // a short lesson: other forms fill in
   return shuffle(o);
 }
-export function lesson(u:Unit,stop:number):Ex[]{
+/** A few words from earlier passengers. This is how a word comes back until it stays. */
+const back=(s:State,u:Unit,n:number):Ex[]=>{
+  const ws=toReturn(s,new Set(u.words.map(w=>w.id)),n,k=>WORDS.has(k)).map(k=>WORDS.get(k)!),pool=Object.keys(s.words).flatMap(k=>WORDS.get(k)??[]);
+  return ws.map((w,i)=>q(i%2?'pick':'hear',w,pool));
+};
+/** Reading, for whoever chose it. One new letter in a lesson, as long as the last ones are not in a tangle, and only words already known by ear. */
+export function script(s:State,u:Unit,stop:number):Ex[]{
+  const have=LETTERS.filter(l=>s.letters[l.c]),weak=have.filter(l=>s.letters[l.c].b<1);
+  const next=LETTERS.filter(l=>!s.letters[l.c]).slice(0,weak.length>2?0:have.length?1:2),now=new Set([...have,...next].map(l=>l.c)),o:Ex[]=[];
+  const met=metBy(u,stop,id=>(s.words[id]?.b??0)>0),ok=shuffle(met.filter(w=>can(w.forms[0].ar,now)));
+  const glyph=(c:string):Ex=>{const near=alike(c).filter(x=>now.has(x));return {k:'glyph',c,opts:shuffle([c,...[...shuffle(near),...shuffle([...now].filter(x=>x!==c&&!near.includes(x)))].slice(0,3)])}};
+  for(const l of next)o.push({k:'letter',c:l.c,w:ok.find(w=>w.forms[0].ar.includes(l.c))??met.find(w=>w.forms[0].ar.includes(l.c))});
+  for(const l of next)o.push(glyph(l.c));
+  // the letters that need it most
+  [...have].sort((a,b)=>s.letters[a.c].b-s.letters[b.c].b||s.letters[a.c].due-s.letters[b.c].due).slice(0,next.length?1:2).forEach(l=>o.push(glyph(l.c)));
+  const first=next.map(l=>l.c),ws=[...ok].sort((a,b)=>+first.some(c=>b.forms[0].ar.includes(c))-+first.some(c=>a.forms[0].ar.includes(c))),uniq=(w:Item,p:Item[])=>{const g=new Set([w.forms[0].g]),a=new Set([w.forms[0].ar]);return p.filter(x=>{const f=x.forms[0];if(g.has(f.g)||a.has(f.ar))return false;g.add(f.g);a.add(f.ar);return true})};
+  const cs=(w:Item)=>[...w.forms[0].ar].filter(c=>first.includes(c));
+  ws.slice(0,next.length?1:2).forEach(w=>o.push({k:'read',w,cs:cs(w),opts:shuffle([w,...uniq(w,shuffle(met)).slice(0,3)])}));
+  const sp=ws[next.length?1:2]??ws[0],alt=sp?uniq(sp,ok):[];
+  if(alt.length>1)o.push({k:'spell',w:sp,cs:cs(sp),opts:shuffle([sp,...alt.slice(0,3)])});
+  return o;
+}
+/** With script on, whatever can already be read is also shown the way it is written. */
+function written(ex:Ex,have:Set<string>):Ex{
+  if(ex.k==='intro')return can(ex.w.forms[0].ar,have)?{...ex,s:true}:ex;
+  if(ex.k==='pick')return ex.opts.every(w=>can(w.forms[0].ar,have))&&new Set(ex.opts.map(w=>w.forms[0].ar)).size===ex.opts.length?{...ex,s:true}:ex;
+  return ex;
+}
+export function lesson(u:Unit,stop:number,s?:State):Ex[]{
+  const o=[...(s?back(s,u,stop<2?3:5):[]),...own(u,stop,!!s&&Object.keys(s.words).some(k=>!u.words.some(w=>w.id===k)))];
+  if(!s?.abc?.on)return o;
+  const have=new Set(Object.keys(s.letters).filter(c=>s.letters[c].b>0));
+  let read=0;
+  return [...o.map(ex=>{
+    // two sentences in each lesson of sentences are read instead of heard
+    if(stop===2&&ex.k==='means'&&read<2){const ar=inArabic(ex.s);if(ex.s.t.length>1&&!FRESH.has(ex.s.a)&&can(ar,have)){read++;return {...ex,ar}}}
+    return written(ex,have)}),...(stop<3?script(s,u,stop):[])];
+}
+function own(u:Unit,stop:number,short:boolean):Ex[]{
   const h=half(u);
   if(stop<2){
-    const ws=stop?u.words.slice(h):u.words.slice(0,h),pool=stop?u.words:ws,o:Ex[]=[];
+    const ws=stop?u.words.slice(h):u.words.slice(0,h),pool=stop?u.words:ws,o:Ex[]=[],n=ws.length,ask=(i:number)=>{if(ws[i])o.push(q(i%2?'pick':'hear',ws[i],pool))};
     let told=false;
-    ws.forEach((w,i)=>{o.push({k:'intro',w});if(w.q&&!told&&u.id==='where'){told=true;o.push({k:'accent',w})}o.push(q('hear',w,pool));if(i>1)o.push(q(i%2?'pick':'hear',ws[i-2],pool))});
+    // a word is asked about only after another one came in between, so the answer is remembered and not just repeated
+    ws.forEach((w,i)=>{o.push({k:'intro',w});if(w.q&&!told&&u.id==='where'){told=true;o.push({k:'accent',w})}if(i)o.push(q('hear',ws[i-1],pool));ask(i-3)});
+    ask(n-3);o.push(q('hear',ws[n-1],pool));
     o.push({k:'match',ps:pairs(ws)});
-    shuffle(ws).slice(0,3).forEach((w,i)=>o.push(q(i%2?'hear':'pick',w,pool)));
+    // the words from before take the place of the last round
+    if(!short)shuffle(ws).slice(0,3).forEach((w,i)=>o.push(q(i%2?'hear':'pick',w,pool)));
     ws.filter(w=>w.q).forEach(w=>o.push(q('hear',w,pool,true)));
     return o;
   }
