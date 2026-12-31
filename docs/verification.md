@@ -118,6 +118,7 @@
 | גָ'אי | jaay | בא, בדרך (זכר) | Maknuune جَاي: coming |
 | אִלְמַחַטַּא | ilma7aTTa | התחנה | Maknuune مَحَطَّة: station; It is an idiomatic expression t |
 | מַחַטַּא | ma7aTTa | תחנה | Maknuune مَحَطَّة: station; It is an idiomatic expression t |
+| בִּלְמַחַטַּא | bilma7aTTa | בתחנה | Maknuune مَحَطَّة: station; It is an idiomatic expression t |
 | וָאחַד | waa7ad | אחד | Maknuune وَاحَد: a male; the same; a female; It is an idiom |
 | תְנֵין | tneen | שניים, שתיים | Tfaddalu two |
 | תַלָאתֶה | talaate | שלוש | Maknuune ثَلَاثِة: three  ; 3 |
@@ -157,13 +158,46 @@
 | אִסְתַנִּי | 'istanni | חכי | Maknuune اِسْتَنَّى: wait |
 | בַּסְתַנַּא | bastanna | אני מחכה | Maknuune يِسْتَنَّى: wait |
 | בַּסְתַנָּאכִּי | bastannaaki | אני מחכה לך (לאישה) | Maknuune استنّى: wait + -ki |
+| אִלְאַחַד | il'a7ad | יום ראשון | Maknuune أَحَد: Sunday; one (of).  ; someone  ; anyone  ; n |
+| אִתְּנֵין | ittneen | יום שני | Tfaddalu two |
+| אִתַּלָאתַא | ittalaata | יום שלישי | Maknuune ثَلَاثِة: three  ; 3 |
+| אִלְאַרְבְּעַא | il'arb3a | יום רביעי | Maknuune أَرْبَع: four |
+| אִלְחַ'מִיס | ilxamiis | יום חמישי | Maknuune خَمِيس: Thursday |
+| אִלְגֻ'מְעַא | iljum3a | יום שישי | Maknuune جُمْعَة: Friday; Friday market.  ; flea market; Fr |
+| אִסַּבְּת | issabt | שבת | Maknuune سَبْت: Saturday; It is an idiomatic expression tha |
+| אֻסְבּוּע | 'usbuu3 | שבוע | Maknuune أُسْبُوع: week; It is a special occasion that is u |
+| אִלְאֻסְבּוּע | il'usbuu3 | השבוע | Maknuune أُسْبُوع: week; It is a special occasion that is u |
+| אִסֻּבֻּח | iSSubu7 | בבוקר | Maknuune صُبِح: morning |
+| אִדֻּהֻר | iDDuhur | בצהריים | Maknuune ظُهُر: Dhuhr  ; noon |
+| אִלְמַסַא | ilmasa | בערב | Maknuune اِلْمَس: frightened me; touch  ; frighten; touch   |
+| בִּלֵּיל | billeel | בלילה | Maknuune لَيل: night time; in the night |
+| לֵיל | leel | לילה | Maknuune لَيل: night time; in the night |
+| פָאדְיֶה | faaDye | פנויה | **לבדיקת דובר/ת** |
+| פָאדִי | faaDi | פנוי | Maknuune فَاضِي: free; to be at peace with the world; overr |
+| מַשְׁע'וּלֶה | ma$Guule | עסוקה | Maknuune مَشْغُول: busy  ; occupied |
+| מַשְׁע'וּל | ma$Guul | עסוק | Maknuune مَشْغُول: busy  ; occupied |
+| מְנִתְלָאאַא | mnitlaa2a | ניפגש | **לבדיקת דובר/ת** |
+| סַוַא | sawa | ביחד | Maknuune سَوَا: together; It is an idiomatic expression tha |
+| גָ'אהְזֶה | jaahze | מוכנה | Maknuune جَاهِز: ready; fast food |
+| גָ'אהֶז | jaahez | מוכן | Maknuune جَاهِز: ready; fast food |
+| אַבֶּל | 2abel | לפני | Maknuune قَبِل: before |
+| מַוְעֶד | maw3ed | פגישה, תור | Maknuune مَوْعِد: appointment; date |
+| אַכִּיד | 'akiid | בטח | Maknuune أَكِيد: Sure!; Sure! |
+| יִמְכֶּן | yimken | אולי | Maknuune يُمْكِن: be possible |
+| רָאיְחַא | raay7a | הולכת, נוסעת | Maknuune رَايِح: going; be extravagant; It is an idiomatic  |
+| רָאיֶח | raaye7 | הולך, נוסע | Maknuune رَايِح: going; be extravagant; It is an idiomatic  |
+| מַוְג'וּדֶה | mawjuude | נמצאת | Maknuune مَوْجُود: present  ; existing |
+| מַוְג'וּד | mawjuud | נמצא | Maknuune مَوْجُود: present  ; existing |
+| וִלַּא | willa | או | Tfaddalu or (in questions) |
 | אִמִּי | 'immi | אמא שלי | Maknuune إم: mother |
 | יַמַּא | yamma | אמא! (בפנייה) | Maknuune يَمَّا: it is an expression that is used when sb i |
 | אַבּוּי | 'abuuy | אבא שלי | Tfaddalu abooy: my father |
+| אַבּוּךּ | 'abuuk | אבא שלך | **לבדיקת דובר/ת** |
 | אַח'וּי | 'axuuy | אח שלי | Tfaddalu akhooy: my brother |
 | אַח'וּךּ | 'axuuk | אח שלך | Maknuune أخو + -k |
 | אֻחְ'תִי | 'uxti | אחות שלי | Tfaddalu sister |
 | אִבְּנִי | 'ibni | הבן שלי | Maknuune ابن: son |
+| אִבְּנַךּ | 'ibnak | הבן שלך | Tfaddalu son |
 | בִּנְתִי | binti | הבת שלי | Tfaddalu daughter; girl |
 | בִּנְת | bint | ילדה, בת | Tfaddalu daughter; girl |
 | ג'וֹזִי | joozi | בעלי | Tfaddalu jowz: husband |

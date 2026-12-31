@@ -1703,6 +1703,70 @@
 "f",
 "ma7aTTa"
 ],
+"3929e137b3": [
+"m",
+"bilma7aTTa"
+],
+"ac069d8498": [
+"f",
+"bilma7aTTa"
+],
+"4308bbf6c0": [
+"f",
+"'aloo! weenak?"
+],
+"67d77bf58a": [
+"m",
+"'ana biTTarii2!"
+],
+"9b1c08747f": [
+"f",
+"ween biTTarii2?"
+],
+"b698948977": [
+"m",
+"ya3ni... bilbaaS."
+],
+"d9c1daee50": [
+"f",
+"'inta bilbaaS?"
+],
+"6f13e13131": [
+"m",
+"la2... 'ana bilma7aTTa."
+],
+"846fd7a476": [
+"f",
+"bilma7aTTa? ween ilbaaS?"
+],
+"b83e505425": [
+"m",
+"ilbaaS jaay!"
+],
+"220bca9aab": [
+"f",
+"w 'inta jaay?"
+],
+"a5f2c6684e": [
+"m",
+"'aa, jaay, jaay!"
+],
+"0ab35a63ef": [
+"f",
+"weenak, 7abiibi?"
+],
+"56e523a529": [
+"m",
+"Tayyeb... 'ana bilbeet."
+],
+"ee4ba1aef0": [
+"f",
+"bilbeet?!"
+],
+"ddde5bdbac": [
+"m",
+"bas jaay! yalla, biTTarii2!"
+],
 "ea39561026": [
 "f",
 "weenak?"
@@ -1926,6 +1990,54 @@
 "0bed2f5b65": [
 "f",
 "miyye"
+],
+"25ca8c239b": [
+"f",
+"miin jaay? waa7ad, tneen, talaate..."
+],
+"5103a0b199": [
+"m",
+"la2, 'arba3a! 'axuuy jaay."
+],
+"c2f5544e0c": [
+"f",
+"'arba3a. w 'uxtak?"
+],
+"c72caf4992": [
+"m",
+"hiyye jaaye. xamse!"
+],
+"c1a5ac31d7": [
+"f",
+"xamse. xalaS?"
+],
+"28d3e4063d": [
+"m",
+"la2... Saa7bi jaay ma3i. sitte."
+],
+"48a92fbc55": [
+"f",
+"sitte! xalaS?"
+],
+"861aecf578": [
+"m",
+"la2, sab3a!"
+],
+"44c8f35b5d": [
+"f",
+"sab3a? miin?"
+],
+"73a45769e9": [
+"m",
+"'ana!"
+],
+"152ca3e601": [
+"f",
+"waa7ad, tneen, talaate, 'arba3a, xamse, sitte, sab3a."
+],
+"d0489f6b71": [
+"m",
+"xalaS. yalla, jaayiin!"
 ],
 "ab18294460": [
 "m",
@@ -2171,6 +2283,58 @@
 "f",
 "bastannaaki"
 ],
+"20ec6dc0db": [
+"m",
+"'aloo! 'istanni $wayy!"
+],
+"727bb980ff": [
+"f",
+"weenak? 'inta mit'axxer!"
+],
+"55661f7d21": [
+"m",
+"mit'axxer $wayy. da2ii2a!"
+],
+"c53288e057": [
+"f",
+"da2ii2a? maa$i, bastanna."
+],
+"d05b546114": [
+"m",
+"$ukran! halla2 jaay."
+],
+"e8af25f328": [
+"f",
+"halla2?"
+],
+"31ef171dc0": [
+"m",
+"halla2! ya3ni... ba3d $wayy."
+],
+"13a5d32f27": [
+"f",
+"ba3d $wayy? weenak?"
+],
+"011362a0b5": [
+"m",
+"biTTarii2! xamas da2aaye2."
+],
+"4b310b4c16": [
+"f",
+"ilbaaS jaay!"
+],
+"3b6832dc63": [
+"m",
+"la2, la2, 'istanni!"
+],
+"d1cb3ffa10": [
+"f",
+"yalla! ilbaaS halla2 hoon!"
+],
+"d6382aec65": [
+"m",
+"jaay, jaay! da2ii2a!"
+],
 "466edd3ee1": [
 "m",
 "ba3d $wayy."
@@ -2227,6 +2391,494 @@
 "f",
 "yalla, halla2 jaaye."
 ],
+"2f7fa480e5": [
+"m",
+"il'a7ad"
+],
+"5db4393697": [
+"f",
+"il'a7ad"
+],
+"d9e6b4056d": [
+"m",
+"ittneen"
+],
+"2355395abb": [
+"f",
+"ittneen"
+],
+"097037d4a2": [
+"m",
+"ittalaata"
+],
+"87f8052886": [
+"f",
+"ittalaata"
+],
+"e7dc267804": [
+"m",
+"il'arb3a"
+],
+"424b81c3e8": [
+"f",
+"il'arb3a"
+],
+"b5ebd1dad6": [
+"m",
+"ilxamiis"
+],
+"87c2047012": [
+"f",
+"ilxamiis"
+],
+"4e8e515695": [
+"m",
+"iljum3a"
+],
+"6a40aae4c8": [
+"f",
+"iljum3a"
+],
+"a51078fcf0": [
+"m",
+"issabt"
+],
+"91d0b52dc8": [
+"f",
+"issabt"
+],
+"315282f38a": [
+"m",
+"'usbuu3"
+],
+"9afdd6cb3c": [
+"f",
+"'usbuu3"
+],
+"24a6a62265": [
+"m",
+"il'usbuu3"
+],
+"228e74ca44": [
+"f",
+"il'usbuu3"
+],
+"984aaef541": [
+"m",
+"iSSubu7"
+],
+"d3e77300b9": [
+"f",
+"iSSubu7"
+],
+"7784e12704": [
+"m",
+"ba3d iDDuhur"
+],
+"55a602d1db": [
+"f",
+"ba3d iDDuhur"
+],
+"3df98ab476": [
+"m",
+"iDDuhur"
+],
+"1b8745d29d": [
+"f",
+"iDDuhur"
+],
+"c90473d3d5": [
+"m",
+"ilmasa"
+],
+"068c14379d": [
+"f",
+"ilmasa"
+],
+"20fc45a736": [
+"m",
+"billeel"
+],
+"50b7a2b95d": [
+"f",
+"billeel"
+],
+"50bf84c301": [
+"m",
+"leel"
+],
+"c2e5a51dd3": [
+"f",
+"leel"
+],
+"c41c789b69": [
+"m",
+"'aloo! ilxamiis tamaam?"
+],
+"ea8d569807": [
+"f",
+"la2, ilxamiis bi$$uGul."
+],
+"9294150607": [
+"m",
+"Tayyeb, iljum3a?"
+],
+"2d8da1906f": [
+"f",
+"iljum3a iSSubu7?"
+],
+"b940976001": [
+"m",
+"la2, iSSubu7 'ana bi$$uGul. billeel?"
+],
+"f158430bb3": [
+"f",
+"iljum3a billeel... la2, 'uxti jaaye."
+],
+"3fb8d3e05c": [
+"m",
+"maa$i. issabt?"
+],
+"95a276d624": [
+"f",
+"issabt iSSubu7 tamaam!"
+],
+"7962d92af9": [
+"m",
+"issabt iSSubu7... la2. il'a7ad billeel?"
+],
+"765273b438": [
+"f",
+"il'a7ad... tamaam!"
+],
+"be27c8e49d": [
+"m",
+"walla? yalla, il'a7ad!"
+],
+"4e7b00a4f3": [
+"f",
+"la2, 'aasfe! il'a7ad bi$$uGul!"
+],
+"4f44048eec": [
+"m",
+"Tayyeb. ilxamiis?"
+],
+"b61aadfe59": [
+"f",
+"$uu ilyoom? ilxamiis?"
+],
+"5cb6a9f25d": [
+"m",
+"bukra issabt."
+],
+"4fc32ffca5": [
+"f",
+"iljum3a 'i7na bilbeet."
+],
+"f75dcc7d1f": [
+"m",
+"huwwe jaay ba3d iDDuhur."
+],
+"577c4d7b9e": [
+"f",
+"jaaye iSSubu7."
+],
+"afa1a547e4": [
+"m",
+"il'a7ad 'ana bi$$uGul."
+],
+"44dd44e3b3": [
+"f",
+"ilbaaS mit'axxer billeel."
+],
+"d556ac2ce9": [
+"m",
+"'aloo! 'inti bilbeet ittalaata?"
+],
+"c0fe3bccbc": [
+"f",
+"la2, ittalaata 'ana bi$$uGul."
+],
+"c6b8dddd46": [
+"m",
+"w il'arb3a?"
+],
+"d4e2adb177": [
+"f",
+"il'arb3a kamaan bi$$uGul."
+],
+"d200aa7636": [
+"m",
+"Tayyeb, ilxamiis?"
+],
+"ebafe630f2": [
+"f",
+"ilxamiis tamaam, bas billeel."
+],
+"5b9be5dc78": [
+"m",
+"billeel? maa$i. yalla, ma3issalaame!"
+],
+"e0d2ead44e": [
+"m",
+"faaDi"
+],
+"88699aa606": [
+"f",
+"faaDi"
+],
+"5a7a624d65": [
+"m",
+"faaDye"
+],
+"62784507c1": [
+"f",
+"faaDye"
+],
+"a8a7607f8a": [
+"m",
+"ma$Guule"
+],
+"cdd66f782f": [
+"f",
+"ma$Guule"
+],
+"f5c165bbe1": [
+"m",
+"ma$Guul"
+],
+"84769d084c": [
+"f",
+"ma$Guul"
+],
+"db00de91d2": [
+"m",
+"mnitlaa2a"
+],
+"3e44053908": [
+"f",
+"mnitlaa2a"
+],
+"b2b3d6e424": [
+"m",
+"mnitlaaqa"
+],
+"66cee94a3f": [
+"f",
+"mnitlaaqa"
+],
+"267c0e894b": [
+"m",
+"sawa"
+],
+"b88cbb0d95": [
+"f",
+"sawa"
+],
+"32c1e26779": [
+"m",
+"jaahze"
+],
+"779050604b": [
+"f",
+"jaahze"
+],
+"85c943837f": [
+"m",
+"jaahez"
+],
+"bdc93a15af": [
+"f",
+"jaahez"
+],
+"8bbd649a2d": [
+"m",
+"2abel"
+],
+"cc7546e756": [
+"f",
+"2abel"
+],
+"d34ea96ae3": [
+"m",
+"qabel"
+],
+"ba506d1e24": [
+"f",
+"qabel"
+],
+"b5298c7ec1": [
+"m",
+"maw3ed"
+],
+"4a8ddf5579": [
+"f",
+"maw3ed"
+],
+"7d476a7c2b": [
+"m",
+"'akiid"
+],
+"b4347e5dfb": [
+"f",
+"'akiid"
+],
+"d66ab358ec": [
+"m",
+"yimken"
+],
+"e35c4cfede": [
+"f",
+"yimken"
+],
+"38866aee80": [
+"m",
+"raay7a"
+],
+"e7afeeb8fe": [
+"f",
+"raay7a"
+],
+"64a2e5ae6e": [
+"m",
+"raaye7"
+],
+"4593463430": [
+"f",
+"raaye7"
+],
+"98e2c8ed24": [
+"m",
+"mawjuude"
+],
+"542dadfd25": [
+"f",
+"mawjuude"
+],
+"7f0bb81668": [
+"m",
+"mawjuud"
+],
+"556c1a8760": [
+"f",
+"mawjuud"
+],
+"22f26c5570": [
+"m",
+"willa"
+],
+"77ba4864fd": [
+"f",
+"willa"
+],
+"35a55890e1": [
+"m",
+"'aloo! 'inti faaDye halla2?"
+],
+"4d49b683a2": [
+"f",
+"la2, ma$Guule."
+],
+"1bc0f33f69": [
+"m",
+"mnitlaa2a bukra?"
+],
+"0e1cf4a865": [
+"f",
+"yimken."
+],
+"1880acdaa3": [
+"m",
+"'akiid?"
+],
+"0ebd234103": [
+"f",
+"yimken, yimken. bukra ma$Guule $wayy."
+],
+"9ceb90648c": [
+"m",
+"w ba3d bukra?"
+],
+"c89bea9c2a": [
+"f",
+"ba3d bukra faaDye!"
+],
+"a4b1d8afb4": [
+"f",
+"'akiid! mnitlaa2a."
+],
+"9d5a45e12d": [
+"m",
+"tamaam! w halla2 jaahze?"
+],
+"bafa561a09": [
+"f",
+"halla2? la2, mi$ jaahze!"
+],
+"43e523c23f": [
+"m",
+"'ana hoon!"
+],
+"40d186109f": [
+"f",
+"hoon? Tayyeb, da2ii2a, jaaye!"
+],
+"74b2942ea8": [
+"m",
+"'inti faaDye bukra?"
+],
+"47a5371b87": [
+"m",
+"la2, bukra 'ana ma$Guul."
+],
+"cea1aa3d2e": [
+"f",
+"mnitlaa2a hoon."
+],
+"bcc51474ba": [
+"f",
+"yalla, 'ana jaahze!"
+],
+"52be018c7f": [
+"f",
+"ween raaye7?"
+],
+"860be78b8a": [
+"m",
+"yimken bukra, yimken la2."
+],
+"c0be7a08b2": [
+"f",
+"2abel iDDuhur willa ba3d iDDuhur?"
+],
+"ab0d1de11d": [
+"m",
+"'aloo! 'inti faaDye ilyoom?"
+],
+"00355cfdf1": [
+"f",
+"la2, ilyoom ma$Guule. bukra?"
+],
+"f9fda76d9a": [
+"m",
+"bukra 3indi maw3ed. ba3d bukra?"
+],
+"f8e04f3984": [
+"f",
+"tamaam! iSSubu7?"
+],
+"d09794db01": [
+"m",
+"iSSubu7 ma$Guul. billeel?"
+],
+"e03b37e595": [
+"f",
+"'akiid! ween mnitlaa2a?"
+],
+"3b48abaf25": [
+"m",
+"bilma7aTTa. yalla, ma3issalaame!"
+],
 "042841c012": [
 "m",
 "yamma!"
@@ -2259,6 +2911,14 @@
 "f",
 "'abuuy"
 ],
+"b3549649e0": [
+"m",
+"'abuuk"
+],
+"37d13ec440": [
+"f",
+"'abuuk"
+],
 "7c84c9c882": [
 "m",
 "'axuuy"
@@ -2290,6 +2950,14 @@
 "aa7c5e0881": [
 "f",
 "'ibni"
+],
+"8fe68f08f2": [
+"m",
+"'ibnak"
+],
+"9ecc914c19": [
+"f",
+"'ibnak"
 ],
 "3d13c528f0": [
 "m",
@@ -2338,6 +3006,54 @@
 "63cbb0d0d9": [
 "f",
 "wlaad"
+],
+"36dd4c1ba8": [
+"f",
+"'uxtak? walla!"
+],
+"b31999dddc": [
+"m",
+"w hadool liwlaad."
+],
+"f345082058": [
+"f",
+"liwlaad! miin haada?"
+],
+"dfc9825184": [
+"m",
+"haada 'ibni!"
+],
+"11a1561384": [
+"f",
+"w miin haadi?"
+],
+"5ff5179a47": [
+"m",
+"haadi 'immi. w haada 'abuuy."
+],
+"0770e5e4f0": [
+"f",
+"w haada? 'axuuk?"
+],
+"b9737cda66": [
+"m",
+"la2, haada 'ibni!"
+],
+"dfa667e42e": [
+"f",
+"'ibnak? walla, kbiir!"
+],
+"a5850eb742": [
+"m",
+"w haadi 'immi, w haadi 'uxti..."
+],
+"2ecd2aba2b": [
+"f",
+"w haada 'abuuk?"
+],
+"40d30d38d7": [
+"m",
+"'aa, 'abuuy. w haada... 'ana!"
 ],
 "83706451c0": [
 "m",
@@ -4082,5 +4798,69 @@
 "eee742be7a": [
 "m",
 "7abiibi, xalaS! yalla!"
+],
+"b8921b50b0": [
+"f2",
+"ween ilbaaS? mit'axxer!"
+],
+"f4ad17508d": [
+"m",
+"jaay, jaay! $wayy."
+],
+"e75e8b0421": [
+"f",
+"waa7ad, tneen, talaate... miin mi$ hoon?"
+],
+"4f1619291f": [
+"m2",
+"'ana hoon! w 'ibni hoon."
+],
+"a9b66f81bc": [
+"f",
+"'aasfe! ma$Guule $wayy, bas jaaye!"
+],
+"0cfe8d783f": [
+"f2",
+"halla2?"
+],
+"6bbcd6809d": [
+"f",
+"halla2! da2ii2a!"
+],
+"689fe13214": [
+"m",
+"ilyoom ilxamiis, 'aa?"
+],
+"106c3b6e60": [
+"f",
+"la2, ilyoom il'arb3a!"
+],
+"d8ed9fd14b": [
+"m",
+"walla? il'arb3a? 'ana mit'axxer!"
+],
+"b6bacc4b34": [
+"m",
+"yalla, ilbaaS hoon!"
+],
+"c17748dcf0": [
+"m2",
+"'istanna $wayy! ween 'ibni?"
+],
+"0e38dd9ee2": [
+"f",
+"hoon, ma3i!"
+],
+"d150a18691": [
+"m2",
+"$ukran! yalla!"
+],
+"021ff707ce": [
+"f",
+"'istanna! 'ana jaaye!"
+],
+"51b6d744f8": [
+"m",
+"yalla, ma3issalaame!"
 ]
 }

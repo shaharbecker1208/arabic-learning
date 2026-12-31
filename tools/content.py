@@ -51,7 +51,7 @@ unit('where','איפה אתה?','השיחה הכי נפוצה בתחבורה צ�
 ('home',[("bilbeet",'בבית'),("3albeet",'הביתה'),("beet",'בית')],'אותה מילה כמו "בית".',['בית','בלבית']),
 ('work',[("bi$$uGul",'בעבודה'),("$uGul",'עבודה')],'אם שומעים {$uGul}, מדברים על עבודה.',['שוגל','שורל','בשורל','שועל']),
 ('jaay',[("jaaye",'באה, בדרך (נקבה)'),("jaay",'בא, בדרך (זכר)')],"אישה: {'ana jaaye}. גבר: {'ana jaay}.",['גאי','גאיה','ג\'אי','ג\'איה']),
-('station',[("ilma7aTTa",'התחנה'),("ma7aTTa",'תחנה')],'"אִל־" בהתחלה זה ה\' הידיעה.',['מחטה','אלמחטה','מחתה']),
+('station',[("ilma7aTTa",'התחנה'),("ma7aTTa",'תחנה'),("bilma7aTTa",'בתחנה')],'"אִל־" בהתחלה זה ה\' הידיעה.',['מחטה','אלמחטה','מחתה']),
 ],[
 ("weenak?",'איפה אתה?','f'),("'ana bilbaaS.",'אני באוטובוס.','m'),("'ana jaaye.",'אני באה.','f'),("'inti bilbeet?",'את בבית?','m'),
 ("la2, 'ana bi$$uGul.",'לא, אני בעבודה.','f'),("'ana biTTarii2, jaay.",'אני בדרך, מגיע.','m'),
@@ -81,10 +81,10 @@ q='למה הם מדברים?',opts=['היא מאחרת והוא מחכה לה','
 unit('family','משפחה','רוב השיחות הן עם אמא',[
 ('immi',[("'immi",'אמא שלי')],'קרוב ל"אימי". לאמא עצמה פונים {yamma!}.',['אימי','אמי','אומי']),
 ('yamma',[("yamma",'אמא! (בפנייה)')],'כששומעים {yamma} בטלפון, מישהו מדבר עם אמא שלו. ויש אמהות שפונות ככה גם לילדים שלהן.',['ימא','יאמא','ימה']),
-('abuy',[("'abuuy",'אבא שלי')],'קרוב ל"אבי".',['אבוי','אבוייה']),
+('abuy',[("'abuuy",'אבא שלי'),("'abuuk","אבא שלך")],'קרוב ל"אבי".',['אבוי','אבוייה']),
 ('akhuy',[("'axuuy",'אח שלי'),("'axuuk",'אח שלך')],'קרוב ל"אחי". גם חברים קוראים זה לזה כך.',['אחוי','אחוכ','אכוי']),
 ('ukhti',[("'uxti",'אחות שלי')],'קרוב ל"אחותי".',['אוחתי','אחתי','אוכתי']),
-('ibni',[("'ibni",'הבן שלי')],'קרוב ל"בני".',['אבני','איבני']),
+('ibni',[("'ibni",'הבן שלי'),("'ibnak","הבן שלך")],'קרוב ל"בני".',['אבני','איבני']),
 ('binti',[("binti",'הבת שלי'),("bint",'ילדה, בת')],'קרוב ל"בתי".',['בנתי','בינתי','בנת']),
 ('jozi',[("joozi",'בעלי')],'קרוב ל"זוג".',['גוזי','ג\'וזי','זוגי']),
 ('marti',[("marti",'אשתי')],'מילולית "האישה שלי".',['מרתי']),
@@ -337,6 +337,48 @@ unit('about','קצת עליי','איפה גרים, מה עושים ומי השכ
 ("near","f","'aa, saakne hoon. $uu 'ismak?","כן, גרה כאן. איך קוראים לך?"),("far","m","'ismi daani. t$arrafna.","קוראים לי דני. נעים להכיר."),
 ("near","f","t$arrafna! $uu bti3mal?","נעים להכיר! מה אתה עושה?"),("far","m","'ana m3allem. w 'inti?","אני מורה. ואת?"),("near","f","'ana Taalbe. 'ahlan, jaari!","אני סטודנטית. אהלן, שכן!"),
 ],q='מי הם זה לזה?',opts=['שכנים','אחים','מורה ותלמידה']))
+unit('days','באיזה יום?','ימי השבוע, בוקר וערב',[
+("a7ad",[("il'a7ad","יום ראשון")],"הימים דומים למספרים: {waa7ad}, {tneen}, {talaate}.",["אלאחד","אחד","אל אחד"]),
+("tneenday",[("ittneen","יום שני")],"",["אתנין","תנין","אתניין"]),
+("talata",[("ittalaata","יום שלישי")],"",["אתלאתא","תלאתא"]),
+("arba3a",[("il'arb3a","יום רביעי")],"",["אלארבעא","ארבעא"]),
+("khamis",[("ilxamiis","יום חמישי")],"",["אלחמיס","חמיס","אלח'מיס"]),
+("jum3a",[("iljum3a","יום שישי")],"",["אלג'ומעה","ג'ומעה","גומעה"]),
+("sabt",[("issabt","שבת")],"",["אסבת","סבת"]),
+("usbuu3",[("'usbuu3","שבוע"),("il'usbuu3","השבוע")],"קרוב לעברית: שבוע.",["אוסבוע","אסבוע"]),
+("subuh",[("iSSubu7","בבוקר")],"",["אצובח","סובח","אסובח"]),
+("duhur",[("iDDuhur","בצהריים")],"{ba3d iDDuhur}: אחרי הצהריים.",["אדוהור","דוהור","אדהר"]),
+("evening",[("ilmasa","בערב")],"מאותה מילה של {masa lxeer}.",["אלמסא","מסא"]),
+("leel",[("billeel","בלילה"),("leel","לילה")],"",["בליל","ליל"]),
+],[
+("$uu ilyoom? ilxamiis?","מה היום? חמישי?","f"),("bukra issabt.","מחר שבת.","m"),("iljum3a 'i7na bilbeet.","ביום שישי אנחנו בבית.","f"),
+("huwwe jaay ba3d iDDuhur.","הוא בא אחרי הצהריים.","m"),("jaaye iSSubu7.","אני באה בבוקר.","f"),("il'a7ad 'ana bi$$uGul.","ביום ראשון אני בעבודה.","m"),("ilbaaS mit'axxer billeel.","האוטובוס מאחר בלילה.","f"),
+],dict(title='מתי נוח?',scene='הוא מנסה לקבוע יום בטלפון.',lines=[
+("near","m","'aloo! 'inti bilbeet ittalaata?","הלו! את בבית ביום שלישי?"),("far","f","la2, ittalaata 'ana bi$$uGul.","לא, ביום שלישי אני בעבודה."),
+("near","m","w il'arb3a?","ורביעי?"),("far","f","il'arb3a kamaan bi$$uGul.","גם ברביעי בעבודה."),("near","m","Tayyeb, ilxamiis?","טוב, חמישי?"),
+("far","f","ilxamiis tamaam, bas billeel.","חמישי מצוין, אבל בלילה."),("near","m","billeel? maa$i. yalla, ma3issalaame!","בלילה? בסדר. יאללה, להתראות!"),
+],q='על מתי סיכמו?',opts=['חמישי בלילה','שלישי בבוקר','שבת']))
+unit('plans','פנויה מחר?','לקבוע, ולקבוע שוב',[
+("faadi",[("faaDye","פנויה"),("faaDi","פנוי")],"גם \"ריק\": כיסא פנוי הוא {faaDi}.",["פאדיה","פאדי","פאצ'י"]),
+("mashghul",[("ma$Guule","עסוקה"),("ma$Guul","עסוק")],"אותו שורש כמו {$uGul}, עבודה.",["משע'ול","משרול","משגול","משע'ולה"]),
+("nitlaqa",[("mnitlaa2a","ניפגש")],"",["מנתלאקא","נתלאקא","מניתלאא"]),
+("sawa",[("sawa","ביחד")],"",["סווא","סוא"]),
+("jahez",[("jaahze","מוכנה"),("jaahez","מוכן")],"",["ג'אהז","גאהז","ג'אהזה"]),
+("qabl",[("2abel","לפני")],"ההפך: {ba3d}.",["קבל","אבל"]),
+("mawid",[("maw3ed","פגישה, תור")],"דומה לעברית: מועד.",["מועד","מווּעד"]),
+("akid",[("'akiid","בטח")],"",["אכיד"]),
+("yimkin",[("yimken","אולי")],"",["ימכן","יימכן"]),
+("rayeh",[("raay7a","הולכת, נוסעת"),("raaye7","הולך, נוסע")],"",["ראיח","ראיחה","רייח"]),
+("mawjud",[("mawjuude","נמצאת"),("mawjuud","נמצא")],"",["מוג'וד","מוגוד","מוג'ודה"]),
+("willa",[("willa","או")],"לא להתבלבל עם {walla}, באמת.",["וילא","ולא"]),
+],[
+("'inti faaDye bukra?","את פנויה מחר?","m"),("la2, bukra 'ana ma$Guul.","לא, מחר אני עסוק.","m"),("mnitlaa2a hoon.","ניפגש כאן.","f"),("yalla, 'ana jaahze!","יאללה, אני מוכנה!","f"),
+("ween raaye7?","לאן אתה הולך?","f"),("yimken bukra, yimken la2.","אולי מחר, אולי לא.","m"),("2abel iDDuhur willa ba3d iDDuhur?","לפני הצהריים או אחרי הצהריים?","f"),
+],dict(title='קובעים משהו',scene='שני חברים מנסים למצוא זמן.',lines=[
+("near","m","'aloo! 'inti faaDye ilyoom?","הלו! את פנויה היום?"),("far","f","la2, ilyoom ma$Guule. bukra?","לא, היום אני עסוקה. מחר?"),
+("near","m","bukra 3indi maw3ed. ba3d bukra?","מחר יש לי פגישה. מחרתיים?"),("far","f","tamaam! iSSubu7?","מצוין! בבוקר?"),
+("near","m","iSSubu7 ma$Guul. billeel?","בבוקר אני עסוק. בלילה?"),("far","f","'akiid! ween mnitlaa2a?","בטח! איפה ניפגש?"),("near","m","bilma7aTTa. yalla, ma3issalaame!","בתחנה. יאללה, להתראות!"),
+],q='מתי הם נפגשים?',opts=['מחרתיים בלילה','מחר בבוקר','היום']))
 # The sixth stop: one long call that never waits. Only words of the unit. pick: the words to catch, at most six.
 LISTEN={'basics':dict(scene='השיחה הזאת כבר נגמרה פעמיים.',pick='yalla khalas la2 tayyeb walla tamaam'.split(),gift='ticket',lines=[
 ("near","m","'aa, 7abiibti.","כן, יקירתי."),("far","f","ya3ni, maa$i?","אז כאילו, בסדר?"),("near","m","maa$i. tamaam.","בסדר. מצוין."),("far","f","walla?","באמת?"),
@@ -375,14 +417,48 @@ CENTRAL={'1':dict(scene='כל מי שהכרת בקו 1, באוטובוס אחד.
 ("who","m2","'aloo! miin jaay?","הלו! מי בא?"),("basics","m","'i7na! yalla!","אנחנו! יאללה!"),("about","f","'aasfe, 'aasfe!","סליחה, סליחה!"),("who","m2","ma3le$. 'ahlan! kiifik?","לא נורא. אהלן! מה שלומך?"),
 ("about","f","mnii7a, $ukran.","בסדר, תודה."),("who","m2","il7amdilla. w miin haadi?","תודה לאל. ומי זאת?"),("about","f","haadi jaarti.","זאת השכנה שלי."),("smalltalk","f2","'ahlan, 'ahlan! t$arrafna!","אהלן, אהלן! נעים להכיר!"),("hello","f","yalla, ma3issalaame!","יאללה, להתראות!"),("basics","m","7abiibi, xalaS! yalla!","חביבי, זהו! יאללה!")],
 q='מי עדיין בטלפון בסוף הנסיעה?',opts=['סאמי','נאדיה','אום ח\'אלד'])}
-ORDER='basics hello polite smalltalk about who where numbers time family grocery no verbs taxi street doctor loud'.split()
+LISTEN.update({
+'where':dict(scene='רמי כבר בדרך. בערך.',pick='ween bus road jaay station home'.split(),gift='key',lines=[
+("far","f","'aloo! weenak?","הלו! איפה אתה?"),("near","m","'ana biTTarii2!","אני בדרך!"),("far","f","ween biTTarii2?","איפה בדרך?"),("near","m","ya3ni... bilbaaS.","כאילו... באוטובוס."),
+("far","f","'inta bilbaaS?","אתה באוטובוס?"),("near","m","la2... 'ana bilma7aTTa.","לא... אני בתחנה."),("far","f","bilma7aTTa? ween ilbaaS?","בתחנה? איפה האוטובוס?"),("near","m","ilbaaS jaay!","האוטובוס בא!"),
+("far","f","w 'inta jaay?","ואתה בא?"),("near","m","'aa, jaay, jaay!","כן, בא, בא!"),("far","f","weenak, 7abiibi?","איפה אתה, חביבי?"),("near","m","Tayyeb... 'ana bilbeet.","טוב... אני בבית."),("far","f","bilbeet?!","בבית?!"),("near","m","bas jaay! yalla, biTTarii2!","אבל בא! יאללה, בדרך!")],
+q='איפה רמי באמת?',opts=['בבית','באוטובוס','בתחנה']),
+'numbers':dict(scene='נור סופרת מי בא, והמספר זז.',pick='two three four five six seven'.split(),gift='coin',lines=[
+("near","f","miin jaay? waa7ad, tneen, talaate...","מי בא? אחד, שניים, שלושה..."),("far","m","la2, 'arba3a! 'axuuy jaay.","לא, ארבעה! אח שלי בא."),("near","f","'arba3a. w 'uxtak?","ארבעה. ואחותך?"),("far","m","hiyye jaaye. xamse!","היא באה. חמישה!"),
+("near","f","xamse. xalaS?","חמישה. זהו?"),("far","m","la2... Saa7bi jaay ma3i. sitte.","לא... חבר שלי בא איתי. שישה."),("near","f","sitte! xalaS?","שישה! זהו?"),("far","m","la2, sab3a!","לא, שבעה!"),("near","f","sab3a? miin?","שבעה? מי?"),("far","m","'ana!","אני!"),
+("near","f","waa7ad, tneen, talaate, 'arba3a, xamse, sitte, sab3a.","אחד, שניים, שלושה, ארבעה, חמישה, שישה, שבעה."),("far","m","xalaS. yalla, jaayiin!","זהו. יאללה, באים!")],
+q='כמה באים בסוף?',opts=['שבעה','חמישה','עשרה']),
+'time':dict(scene='לינא בתחנה. מישהו מבטיח שהוא כבר מגיע.',pick='halla2 shway baad minute late wait'.split(),gift='watch',lines=[
+("far","m","'aloo! 'istanni $wayy!","הלו! חכי קצת!"),("near","f","weenak? 'inta mit'axxer!","איפה אתה? אתה מאחר!"),("far","m","mit'axxer $wayy. da2ii2a!","מאחר קצת. דקה!"),("near","f","da2ii2a? maa$i, bastanna.","דקה? בסדר, אני מחכה."),
+("far","m","$ukran! halla2 jaay.","תודה! עכשיו בא."),("near","f","halla2?","עכשיו?"),("far","m","halla2! ya3ni... ba3d $wayy.","עכשיו! כלומר... עוד מעט."),("near","f","ba3d $wayy? weenak?","עוד מעט? איפה אתה?"),
+("far","m","biTTarii2! xamas da2aaye2.","בדרך! חמש דקות."),("near","f","ilbaaS jaay!","האוטובוס בא!"),("far","m","la2, la2, 'istanni!","לא, לא, חכי!"),("near","f","yalla! ilbaaS halla2 hoon!","יאללה! האוטובוס כאן עכשיו!"),("far","m","jaay, jaay! da2ii2a!","בא, בא! דקה!")],
+q='מה לינא עושה כל השיחה?',opts=['מחכה לו','קונה כרטיס','מחפשת את הבית']),
+'days':dict(scene='טארק מחפש יום אחד פנוי.',pick='khamis jum3a sabt subuh leel a7ad'.split(),gift='page',lines=[
+("near","m","'aloo! ilxamiis tamaam?","הלו! חמישי טוב?"),("far","f","la2, ilxamiis bi$$uGul.","לא, בחמישי אני בעבודה."),("near","m","Tayyeb, iljum3a?","טוב, שישי?"),("far","f","iljum3a iSSubu7?","שישי בבוקר?"),
+("near","m","la2, iSSubu7 'ana bi$$uGul. billeel?","לא, בבוקר אני בעבודה. בלילה?"),("far","f","iljum3a billeel... la2, 'uxti jaaye.","שישי בלילה... לא, אחותי באה."),("near","m","maa$i. issabt?","בסדר. שבת?"),("far","f","issabt iSSubu7 tamaam!","שבת בבוקר מצוין!"),
+("near","m","issabt iSSubu7... la2. il'a7ad billeel?","שבת בבוקר... לא. ראשון בלילה?"),("far","f","il'a7ad... tamaam!","ראשון... מצוין!"),("near","m","walla? yalla, il'a7ad!","באמת? יאללה, ראשון!"),("far","f","la2, 'aasfe! il'a7ad bi$$uGul!","לא, סליחה! בראשון אני בעבודה!"),("near","m","Tayyeb. ilxamiis?","טוב. חמישי?")],
+q='על איזה יום סיכמו?',opts=['עוד לא סיכמו','שבת בבוקר','ראשון בלילה']),
+'plans':dict(scene='ראניה עסוקה, ואז פנויה, ואז צריכה דקה.',pick='faadi mashghul nitlaqa jahez akid yimkin'.split(),gift='note',lines=[
+("far","m","'aloo! 'inti faaDye halla2?","הלו! את פנויה עכשיו?"),("near","f","la2, ma$Guule.","לא, עסוקה."),("far","m","mnitlaa2a bukra?","ניפגש מחר?"),("near","f","yimken.","אולי."),("far","m","'akiid?","בטוח?"),("near","f","yimken, yimken. bukra ma$Guule $wayy.","אולי, אולי. מחר אני קצת עסוקה."),
+("far","m","w ba3d bukra?","ומחרתיים?"),("near","f","ba3d bukra faaDye!","מחרתיים אני פנויה!"),("far","m","'akiid?","בטוח?"),("near","f","'akiid! mnitlaa2a.","בטוח! ניפגש."),("far","m","tamaam! w halla2 jaahze?","מצוין! ועכשיו את מוכנה?"),("near","f","halla2? la2, mi$ jaahze!","עכשיו? לא, לא מוכנה!"),("far","m","'ana hoon!","אני כאן!"),("near","f","hoon? Tayyeb, da2ii2a, jaaye!","כאן? טוב, דקה, באה!")],
+q='מתי הם נפגשים בסוף?',opts=['עכשיו','מחר','מחרתיים']),
+'family':dict(scene='ח\'אלד מראה תמונות בטלפון.',pick='immi abuy akhuy ukhti ibni kids'.split(),gift='car',lines=[
+("near","m","haada 'axuuy, w haadi 'uxti.","זה אח שלי, וזאת אחותי."),("far","f","'uxtak? walla!","אחותך? באמת!"),("near","m","w hadool liwlaad.","ואלה הילדים."),("far","f","liwlaad! miin haada?","הילדים! מי זה?"),("near","m","haada 'ibni!","זה הבן שלי!"),("far","f","w miin haadi?","ומי זאת?"),
+("near","m","haadi 'immi. w haada 'abuuy.","זאת אמא שלי. וזה אבא שלי."),("far","f","w haada? 'axuuk?","וזה? אח שלך?"),("near","m","la2, haada 'ibni!","לא, זה הבן שלי!"),("far","f","'ibnak? walla, kbiir!","הבן שלך? באמת, גדול!"),("near","m","w haadi 'immi, w haadi 'uxti...","וזאת אמא שלי, וזאת אחותי..."),("far","f","w haada 'abuuk?","וזה אבא שלך?"),("near","m","'aa, 'abuuy. w haada... 'ana!","כן, אבא שלי. וזה... אני!")],
+q='מה ח\'אלד עושה?',opts=['מראה תמונות של המשפחה','מזמין אותה לארוחה','מחפש את אחותו'])})
+CENTRAL['2']=dict(scene='כולם באותו אוטובוס, וכולם ממהרים.',pick='ween hoon halla2 jaay shway late'.split(),gift='map',lines=[
+("time","f2","ween ilbaaS? mit'axxer!","איפה האוטובוס? מאחר!"),("where","m","jaay, jaay! $wayy.","בא, בא! רגע."),("numbers","f","waa7ad, tneen, talaate... miin mi$ hoon?","אחד, שניים, שלושה... מי לא כאן?"),("family","m2","'ana hoon! w 'ibni hoon.","אני כאן! והבן שלי כאן."),
+("plans","f","'aasfe! ma$Guule $wayy, bas jaaye!","סליחה! עסוקה קצת, אבל באה!"),("time","f2","halla2?","עכשיו?"),("plans","f","halla2! da2ii2a!","עכשיו! דקה!"),("days","m","ilyoom ilxamiis, 'aa?","היום חמישי, כן?"),("numbers","f","la2, ilyoom il'arb3a!","לא, היום רביעי!"),("days","m","walla? il'arb3a? 'ana mit'axxer!","באמת? רביעי? אני מאחר!"),
+("where","m","yalla, ilbaaS hoon!","יאללה, האוטובוס כאן!"),("family","m2","'istanna $wayy! ween 'ibni?","חכה קצת! איפה הבן שלי?"),("numbers","f","hoon, ma3i!","כאן, איתי!"),("family","m2","$ukran! yalla!","תודה! יאללה!"),("plans","f","'istanna! 'ana jaaye!","חכה! אני באה!"),("where","m","yalla, ma3issalaame!","יאללה, להתראות!")],
+q='את מי ח\'אלד מחפש?',opts=['את הבן שלו','את הנהג','את אחותו'])
+ORDER='basics hello polite smalltalk about who where numbers time days plans family grocery no verbs taxi street doctor loud'.split()
 U.sort(key=lambda u:ORDER.index(u['id']))
 
 # which two forms of a word are its man / woman pair; matching shows both, side by side
-MF={**dict.fromkeys('habibi kiif akhbar mnih yatik yafik tfaddal asef please fahme inta jaay hada sahbi late wait jib hungry taal waqqef qarib biid tired sick salamtak amut isma bahibbak majnun shumalak saakne taalbe m3allme jaarti mitjawwze jdiide kbiire zghiire'.split(),[0,1]),
+MF={**dict.fromkeys('habibi kiif akhbar mnih yatik yafik tfaddal asef please fahme inta jaay hada sahbi late wait jib hungry taal waqqef qarib biid tired sick salamtak amut isma bahibbak majnun shumalak saakne taalbe m3allme jaarti mitjawwze jdiide kbiire zghiire faadi mashghul jahez rayeh mawjud'.split(),[0,1]),
 **dict.fromkeys('ismi ween biddi indi bashuf umri'.split(),[1,2])}
 # words that show up in sentences but are not taught as items
-GLOSS={"b7eefa":"בחיפה","daani":"דני","saami":"סאמי","kam":'כמה (לספירה)',"jaayiin":'באים',"'uxtak":'אחותך',"bilma7aTTa":'בתחנה',"ma7aTTaat":'תחנות',"taksi":'מונית',"'aaji":'לבוא (אני)',"il2ahwe":'הקפה',"ilbeet":'הבית',"ilma7all":'החנות, המקום',"'arb3iin":'ארבעים',"$wayyet":'קצת (לפני שם עצם)',"huwwe":'הוא',"kull":'כל',"ba3dak":'אתה עדיין',"Dall":'נשאר',"haada":'זה',"ma3":'עם',"sallmi":'תמסרי ד"ש',"3aleehum":'להם, עליהם',
+GLOSS={"kamaan":'גם',"'abuuk":'אבא שלך',"'ibnak":'הבן שלך',"b7eefa":"בחיפה","daani":"דני","saami":"סאמי","kam":'כמה (לספירה)',"jaayiin":'באים',"'uxtak":'אחותך',"bilma7aTTa":'בתחנה',"ma7aTTaat":'תחנות',"taksi":'מונית',"'aaji":'לבוא (אני)',"il2ahwe":'הקפה',"ilbeet":'הבית',"ilma7all":'החנות, המקום',"'arb3iin":'ארבעים',"$wayyet":'קצת (לפני שם עצם)',"huwwe":'הוא',"kull":'כל',"ba3dak":'אתה עדיין',"Dall":'נשאר',"haada":'זה',"ma3":'עם',"sallmi":'תמסרי ד"ש',"3aleehum":'להם, עליהם',
 "'alla":'אלוהים',"ysallmak":'ישמור אותך',"w":'ו־',"ta3aal":'בוא',"yaa":'יא (פנייה)',"'ili":'יש לי; כבר (זמן)',"daana":'דנה',"7eefa":'חיפה',
 "tfaDDali":'בבקשה, היכנסי',"il":'ה־',"3alma7aTTa":'לתחנה',"3i$riin":'עשרים',"$eekel":'שקל',"'imbaare7":'אתמול',"xudi":'קחי',"fiik":'בך',"fiiki":'בך (לאישה)'}
 
@@ -396,5 +472,5 @@ CHECKED={"maa$i":"Maknuune ماشي interj. OK!","'aloo":"Maknuune ألو: opens
 "bti7ki":"Maknuune حكى: talk","bastannaaki":"Maknuune استنّى: wait + -ki","'alla":"Maknuune الله: God","maalak":"Maknuune example (مالك ماشي...)","maalik":"Maknuune example (مالك)","$wayy":"Maknuune شويّ: a little bit"}
 # Standard textbook forms that neither source lists directly. A native speaker should confirm these first.
 # words whose "2" is a qaf: villages and Druze say q, Bedouins g. Maknuune marks each of them (q).
-QAF=["arye","badar","waqt","uddam","foq","road","minute","ahwe","addesh","waqqef","qarib"]
+QAF=["qabl","nitlaqa","arye","badar","waqt","uddam","foq","road","minute","ahwe","addesh","waqqef","qarib"]
 REVIEW=["liwlaad","wlaad","3a$$maal","$maal","biyuuja3ni","salaamtik","salaamtak","marti"]

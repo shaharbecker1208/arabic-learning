@@ -9,6 +9,8 @@ export const PEOPLE:Record<string,Person>={
   hello:{name:'מונא',f:true,hair:'long',tint:'#4a2f20',skin:2,shirt:WHITE,tease:'הטלפון שלה מצלצל.',story:'התקשרו אליה רק כדי לשאול מה שלומה.'},
   where:{name:'רמי',f:false,hair:'cap',tint:'#2b1d18',skin:3,shirt:WHITE,tease:'שואלים אותו איפה הוא.',story:'באוטובוס, בדרך, כבר מגיע.'},
   time:{name:'לינא',f:true,hair:'bun',tint:'#221816',skin:4,shirt:SAGE,tease:'מסתכלת על השעון ועונה.',story:'עוד כמה דקות והיא שם.'},
+  days:{name:'טארק',f:false,hair:'mustache',tint:'#221816',skin:2,shirt:CREAM,tease:'מחפש יום פנוי.',story:'עבר על כל השבוע, ומצא לילה אחד.'},
+  plans:{name:'ראניה',f:true,hair:'long',tint:'#7a4a2a',skin:0,shirt:DARK,tease:'מנסה לקבוע בטלפון.',story:'היום לא, מחר לא, מחרתיים בלילה.'},
   family:{name:'ח\'אלד',f:false,hair:'beard',tint:'#3b2a22',skin:0,shirt:SAGE,tease:'עונה לטלפון ומחייך.',story:'שיחה עם אמא, לשמוע מה שלומה ומה שלום כולם.'},
   grocery:{name:'עומר',f:false,hair:'glasses',tint:'#c9c6c0',skin:2,shirt:DARK,tease:'מתקשר הביתה מהמכולת.',story:'לחם, חלב, מים וקפה, והביתה.'},
   polite:{name:'נאדיה',f:true,hair:'scarf',cloth:'#5f7f78',tint:'#2b1d18',skin:1,shirt:CREAM,tease:'אומרת בוקר טוב לנהג.',story:'איחרה קצת, התנצלה, והבוקר נשאר טוב.'},

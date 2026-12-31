@@ -5,10 +5,10 @@ export type Way={id:string;name:string;sign:string;goal:string;units:Unit[]};
 const way=(id:string,name:string,sign:string,goal:string,units='')=>({id,name,sign,goal,units:units.split(' ').filter(Boolean).map(x=>UNITS.find(u=>u.id===x)!)});
 export const LINES:Way[]=[
   way('1','קו 1','1','להבין מי מדבר ועל מה','basics hello polite smalltalk about who'),
-  way('2','קו 2','2','איפה, מתי, כמה, ומי במשפחה','where numbers time family'),
+  way('2','קו 2','2','איפה, מתי, כמה, ומי במשפחה','where numbers time days plans family'),
   way('3','קו 3','3','להסתדר במכולת, במונית ואצל הרופא','grocery no verbs taxi street doctor'),
-  way('4','קו 4','4','לדבר על רגשות, בית ועבודה','loud'),
-  way('5','רכבת קלה','tram','לספר מה היה אתמול'),
+  way('4','קו 4','4','רגשות, בית, ומה היה אתמול','loud'),
+  way('5','רכבת קלה','tram','לספר סיפור קצר, מההתחלה ועד הסוף'),
   way('6','רכבת בין עירונית','train','תוכניות, סיבות והשוואות'),
   way('7','רכבת אקספרס','fast','דיבור מהיר, סלנג והומור'),
   way('8','רכבת חוצת יבשות','globe','ניבים אחרים: ירדן, לבנון, סוריה ומצרים'),
