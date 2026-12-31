@@ -316,6 +316,13 @@ unit('street','ליד, מול, כמה זה','רחוב, חנות וכסף',[
 q='כמה היא משלמת בסוף?',opts=['ארבעים שקל','חמישים שקל','עשרים שקל']))
 
 # the order of the stops: greet, introduce yourself, who and where, numbers before time and prices, verbs before the taxi and the doctor
+# The sixth stop: one long call that never waits. Only words of the unit. pick: the words to catch, at most six.
+LISTEN={'basics':dict(scene='השיחה הזאת כבר נגמרה פעמיים.',pick='yalla khalas la2 tayyeb walla tamaam'.split(),gift='ticket',lines=[
+("near","m","'aa, 7abiibti.","כן, יקירתי."),("far","f","ya3ni, maa$i?","אז כאילו, בסדר?"),("near","m","maa$i. tamaam.","בסדר. מצוין."),("far","f","walla?","באמת?"),
+("near","m","walla. yalla, 7abiibti.","באמת. יאללה, יקירתי."),("far","f","la2, la2!","לא, לא!"),("near","m","Tayyeb, Tayyeb.","טוב, טוב."),("far","f","ya3ni, tamaam?","כאילו, הכול טוב?"),
+("near","m","'aa, tamaam. xalaS?","כן, הכול טוב. זהו?"),("far","f","la2!","לא!"),("near","m","maa$i. yalla, xalaS.","בסדר. יאללה, זהו."),("far","f","Tayyeb. yalla.","טוב. יאללה."),
+("near","m","yalla, 7abiibti.","יאללה, יקירתי."),("far","f","7abiibi?","יקירי?"),("near","m","'aa?","כן?"),("far","f","ya3ni, maa$i?","אז כאילו, בסדר?"),("near","m","walla, tamaam! yalla, xalaS!","באמת, מצוין! יאללה, זהו!")],
+q='מה סאמי מנסה לעשות כל השיחה?',opts=['לסיים אותה','לקבוע פגישה','לבקש סליחה'])}
 ORDER='basics hello polite smalltalk who where numbers time family grocery no verbs taxi street doctor loud'.split()
 U.sort(key=lambda u:ORDER.index(u['id']))
 

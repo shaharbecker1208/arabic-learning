@@ -1,7 +1,7 @@
 """content.py -> src/content.json + tools/audio.json + docs/verification.md.  Usage: build.py SRC_DIR"""
 import json,sys,os,hashlib,re
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
-from content import U,GLOSS,CHECKED,REVIEW,QAF,MF
+from content import U,GLOSS,CHECKED,REVIEW,QAF,MF,LISTEN
 from phon import hebrew,he_word
 import verify
 G={};aud={}
@@ -38,9 +38,13 @@ for u in U:
             cnt['ok' if src else 'rev']+=1
             md.append(f"| {hebrew(f)} | {f} | {g} | {(src or '**לבדיקת דובר/ת**').replace('|','/')} |")
     c=u['call']
+    L=LISTEN.get(u['id'])
+    if L:
+        assert set(L['pick'])<={w[0] for w in u['words']}
+        L={**L,'lines':[dict(s=s,v=v[0],t=toks(t),g=g,a=clip(t,v)) for s,v,t,g in L['lines']]}
     out.append(dict(id=u['id'],title=u['title'],sub=u['sub'],words=ws,
       sents=[dict(v=v[0],t=toks(t),g=g,a=clip(t,v)) for t,g,v in u['sents']],
-      call=dict(title=c['title'],scene=c['scene'],q=c['q'],opts=c['opts'],lines=[dict(s=s,v=v[0],t=toks(t),g=g,a=clip(t,v)) for s,v,t,g in c['lines']])))
+      call=dict(title=c['title'],scene=c['scene'],q=c['q'],opts=c['opts'],lines=[dict(s=s,v=v[0],t=toks(t),g=g,a=clip(t,v)) for s,v,t,g in c['lines']]),**({'listen':L} if L else {})))
 R=os.path.dirname(H);os.makedirs(R+'/src',exist_ok=True);os.makedirs(R+'/docs',exist_ok=True)
 json.dump(out,open(R+'/src/content.json','w'),ensure_ascii=False,separators=(',',':'))
 json.dump(aud,open(H+'/audio.json','w'),ensure_ascii=False,indent=0)

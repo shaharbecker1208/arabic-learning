@@ -7,6 +7,7 @@ import {outside,ride,summed} from './ride.ts';
 import {client,enabled,explain,push,type Session} from './sync.ts';
 import {Lesson,type Result,Note} from './Lesson.tsx';
 import {Call,share} from './Call.tsx';
+import {Catching,Gift} from './Catching.tsx';
 import {PEOPLE} from './people.ts';
 import {Face,usePlaying,Outside} from './Face.tsx';
 import {go,useHash} from './route.ts';
@@ -18,6 +19,7 @@ import {Icon} from './Icon.tsx';
 const cover=(from:string,to:string,then:()=>void)=>{
   const [,a,b,c]=to.split('/'),u=UNITS.find(u=>u.id===b);
   if(a==='l'&&u&&+c<5){slide({k:'stop',over:`התחנה הבאה: ${STOPS[+c]}`,title:u.title},then);return true}
+  if(a==='l'&&u?.listen){slide({k:'stop',over:'רגע לפני שיורדים',title:`להקשיב ל${PEOPLE[u.id].name}`},then);return true}
   if(a==='review-run'){slide({k:'stop',over:'התחנה הבאה',title:'חזרה'},then);return true}
   if(a==='done'&&/^\/(l|review-run)/.test(from)){slide({k:'bus',title:'הגענו!'},then);return true}
   return false;
@@ -60,6 +62,7 @@ function Main(){
   if(a==='l'){
     const u=UNITS.find(u=>u.id===b);
     if(u&&+c===4)return <Call key={h} u={u} s={s} onExit={()=>go('/')} onFinish={ok=>finish(`${b}-4`,u.call.title,ok?[...new Set(u.call.lines.flatMap(l=>l.t.flatMap(t=>t.w&&known(s,t.w)?[t.w]:[])))].map(id=>({id,ok:true})):[],ok?5:0,5)}/>;
+    if(u?.listen&&+c===5)return <Catching key={h} u={u} next={LABEL(s)} had={!!s.done[`${b}-5`]} onExit={()=>go('/')} onEnd={(got,ids)=>update(x=>{const words={...x.words},k=`${b}-5`,d=dayKey();ids.forEach(id=>{words[id]=grade(words[id],true)});return {...x,words,done:got?{...x.done,[k]:x.done[k]??Date.now()}:x.done,days:{...x.days,[d]:(x.days[d]||0)+ids.length+(got?LESSON_XP:0)}}})}/>;
     if(u&&plan.length)return <Lesson key={h} id={`${b}-${c}`} plan={plan} unit={u.id} title={u.title} onExit={()=>go('/')} onFinish={(r,x,t,_,w)=>finish(`${b}-${c}`,u.title,r,x,t,w)}/>;
   }
   if(a==='review-run'&&plan.length)return <Lesson key={h} plan={plan} title="חזרה" onExit={()=>go('/review')} onFinish={(r,x,t,_,w)=>finish(null,'חזרה',r,x,t,w)}/>;
@@ -100,12 +103,12 @@ function Home({s,now}:{s:State;now:string}){
        :<><div className="meet"><h1 className="long">כולם מוכרים</h1><p>אפשר לחזור לשיחות, הפעם רק עם צד אחד.</p></div><div className="who"><Face p={PEOPLE.smalltalk}/></div><div className="act"><a className="go ride" href="#/calls">לחזור על השיחות</a></div></>}</section>
     <main className="rest"><h2>{m===UNITS.length?'הכרת את כל האוטובוס':m?NUM[m]??`כבר הכרת ${m} נוסעים`:'מי עוד באוטובוס'}</h2>
       <div className="gauges"><div><span>{today>=GOAL?'היעד היומי הושלם. אפשר לרדת.':`${today} מתוך ${GOAL} XP היום`}</span><div className="bar"><i style={{width:Math.min(today/GOAL*100,100)+'%'}}/></div></div></div>
-      <ol className="route">{UNITS.map(u=>{const d=doneIn(s,u.id),p=PEOPLE[u.id],here=u===n?.u;return <li key={u.id} className={(d===5?'met':'')+(here?' here':'')}><a href={'#/p/'+u.id} aria-current={here?'step':undefined}><span className="pic" style={here?undefined:{viewTransitionName:'p-'+u.id}}><Face p={p}/></span><span><b>{u.title}</b><small>{p.name}{d>0&&d<5?`, ${d} מתוך 5`:''}</small></span>{d===5&&<Icon n="check"/>}</a></li>})}</ol><By/></main></div>;
+      <ol className="route">{UNITS.map(u=>{const d=doneIn(s,u.id),p=PEOPLE[u.id],here=u===n?.u;return <li key={u.id} className={(d===5?'met':'')+(here?' here':'')}><a href={'#/p/'+u.id} aria-current={here?'step':undefined}><span className="pic" style={here?undefined:{viewTransitionName:'p-'+u.id}}><Face p={p}/></span><span><b>{u.title}</b><small>{p.name}{d>0&&d<5?`, ${d} מתוך 5`:d===5&&u.listen&&!s.done[u.id+'-5']?', עוד בטלפון':''}</small></span>{d===5&&(s.done[u.id+'-5']&&u.listen?<Gift n={u.listen.gift}/>:<Icon n="check"/>)}</a></li>})}</ol><By/></main></div>;
 }
 function Rider({u,s}:{u:Unit;s:State}){
   const p=PEOPLE[u.id],d=doneIn(s,u.id),next=[0,1,2,3,4].find(i=>!s.done[`${u.id}-${i}`]);
   return <main className={'rider'+(d===5?' met':'')}><header><a className="x" href="#/" aria-label="חזרה לאוטובוס"><Icon n="x"/></a><h1>{p.name}</h1><p>{d===5?p.story:p.tease}</p></header><div className="who" style={{viewTransitionName:'p-'+u.id}}><Face p={p}/></div>
-    <section><h2>{u.title}</h2><div className="stops">{STOPS.map((t,i)=>{const ok=!!s.done[`${u.id}-${i}`];return <a key={i} href={`#/l/${u.id}/${i}`} className={ok?'ok':next===i?'next':''}>{t}{ok&&<Icon n="check"/>}</a>})}</div></section></main>;
+    <section><h2>{u.title}</h2><div className="stops">{STOPS.map((t,i)=>{const ok=!!s.done[`${u.id}-${i}`];return <a key={i} href={`#/l/${u.id}/${i}`} className={ok?'ok':next===i?'next':''}>{t}{ok&&<Icon n="check"/>}</a>})}{u.listen&&(d===5||!!s.done[u.id+'-5'])&&<a href={`#/l/${u.id}/5`} className={s.done[u.id+'-5']?'ok':'next'}>להקשיב ל{p.name}{s.done[u.id+'-5']&&<Gift n={u.listen.gift}/>}</a>}</div></section></main>;
 }
 const Calls=({s}:{s:State})=><main className="page"><h1>שיחות מהאוטובוס</h1><p className="lead">{Math.round(UNITS.reduce((a,u)=>a+share(u,s),0)/UNITS.length)}% מהמילים בשיחות כבר מוכרות.</p><ul className="calls">{UNITS.map(u=>{const p=share(u,s);return <li key={u.id}><a href={`#/l/${u.id}/4`}><span className="pic"><Face p={PEOPLE[u.id]}/></span><div><b>{u.call.title}</b><small>{u.call.scene}</small></div><strong aria-label={`${p}% מוכר`}>{p}%</strong></a></li>})}</ul></main>;
 function Lookup({s,up}:{s:State;up:(f:(x:State)=>State)=>void}){
@@ -125,14 +128,14 @@ function Review({s}:{s:State}){
 const CONF=['#ffffff','var(--t2)','var(--t4)'];
 const LABEL=(s:State)=>{const x=nextStop(s);return x&&{href:`#/l/${x.u.id}/${x.i}`,t:x.i?`לשיעור הבא: ${STOPS[x.i]}`:`לתחנה הבאה: ${x.u.title}`}};
 function Done({e,n,s}:{e:{xp:number;won:number;flawless:boolean;right:number;total:number;title:string;first:boolean;unit?:string;before:number};n:number;s:State}){
-  const d=e.unit?doneIn(s,e.unit):0,p=e.unit?PEOPLE[e.unit]:null,full=d===5&&e.before<5,[c,sc]=useState(e.before/5),on=LABEL(s);
+  const d=e.unit?doneIn(s,e.unit):0,p=e.unit?PEOPLE[e.unit]:null,full=d===5&&e.before<5,more=full&&!!UNITS.find(u=>u.id===e.unit)?.listen,[c,sc]=useState(e.before/5),on=LABEL(s);
   useEffect(()=>{const t=setTimeout(()=>sc(d/5),900);return()=>clearTimeout(t)},[d]);
   return <main className={'done'+(full?' full':'')}>{full&&<div className="confetti" aria-hidden="true">{Array.from({length:26},(_,i)=><i key={i} style={{insetInlineStart:`${i*37%100}%`,background:CONF[i%3],width:10+i%3*5,height:18+i%2*8,animationDelay:`${i%7*.09}s`,animationDuration:`${1.8+i%5*.4}s`}}/>)}</div>}
     <header>{full?<><p>נעים להכיר</p><h1 className="name">{p!.name}</h1></>:<h1>{p?`כבר קצת מכירים את ${p.name}`:'החזרה הושלמה'}</h1>}</header>
     {p&&<div className="who" style={{viewTransitionName:'p-'+e.unit}}><Face p={p}/></div>}
     <section>{p&&<div className="legs" role="img" aria-label={`${d} מתוך 5`}>{[0,1,2,3,4].map(i=><i key={i} className={i<c*5-.01?'f':''}/>)}</div>}{full?<><p className="story">{p!.story}</p><p className="xp"><bdi dir="ltr">+{e.xp} XP</bdi></p></>:<div className="big"><div><b dir="ltr">+{e.xp}</b><span>XP</span></div>{e.total>0&&<div><b>{Math.round(e.right/e.total*100)}%</b><span>בניסיון ראשון</span></div>}<div><b>{n}</b><span>{n===1?'יום ברצף':'ימים ברצף'}</span></div></div>}
       {e.total>0&&<p className="dry">{summed(e.right,e.total)}</p>}
-      {on&&<a className="go" href={on.href}>{on.t}</a>}<a className={on?'link':'go'} href="#/">חזרה לאוטובוס</a></section></main>;
+      {more&&<a className="go" href={`#/l/${e.unit}/5`}>{p!.name} עוד בטלפון. להקשיב?</a>}{on&&!more&&<a className="go" href={on.href}>{on.t}</a>}<a className={on||more?'link':'go'} href="#/">חזרה לאוטובוס</a></section></main>;
 }
 
 function Me({ses,sync,s,out,recover,onRecovered}:{ses:Session|null;sync:string;s:State;out:()=>void;recover:boolean;onRecovered:()=>void}){

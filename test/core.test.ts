@@ -59,3 +59,8 @@ test('matching shows a word both to a man and to a woman, and never two alike',(
     if(ws.some(w=>w.mf))assert.ok(ps.some(p=>p.w.mf&&ps.filter(q=>q.w===p.w).length===2),u.id);
   }
 });
+test('the call that never waits uses only the words of its unit, and says each word to catch at least twice',()=>{
+  for(const u of UNITS)if(u.listen){const ids=u.words.map(w=>w.id),said=u.listen.lines.flatMap(l=>l.t.map(t=>t.w));
+    assert.ok(said.every(w=>w&&ids.includes(w)));assert.equal(u.listen.pick.length,6);
+    for(const p of u.listen.pick)assert.ok(said.filter(w=>w===p).length>=2,p)}
+});
