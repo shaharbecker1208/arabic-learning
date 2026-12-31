@@ -104,3 +104,5 @@ nav{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:center;
 /* Varela Round has one weight. Large text uses it as drawn; only small labels are thickened by the browser. */
 h1,.hero h1,.rider h1,.name,.sign b,.count b,.count span,.s-who p,.coach>b,.first .ar,.big b,.gloss,.ar{font-weight:400!important}
 @media(prefers-reduced-motion:reduce){.run i{display:none}*,:before,:after{animation:none!important;transition:none!important}}
+
+.lesson header .prev{margin-inline-start:-14px}.lesson header .prev:disabled{opacity:.3}.lesson [hidden]{display:none!important}

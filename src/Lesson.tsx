@@ -29,12 +29,12 @@ const Opts=({o,pick,right,on,locked,two}:{two?:boolean;o:{k:string;t:string}[];p
 
 /** A word's note. The Arabic in it is a button: tap to hear. */
 export const Note=({w,f}:{w:Item;f?:boolean})=>w.note.length?<p className="note">{w.note.map((x,i)=>typeof x==='string'?x:<button type="button" key={i} onClick={()=>play(x.a[f?1:0])}><Icon n="sound"/>{x.he}</button>)}</p>:null;
-function Intro({ex,onDone}:P&{ex:Extract<Ex,{k:'intro'}>}){
+function Intro({ex,onDone,go='המשך'}:{go?:string}&P&{ex:Extract<Ex,{k:'intro'}>}){
   const {w}=ex,f=useContext(Female),x=w.forms[0],more=w.forms.slice(1,1+(w.mf?.[1]??1)),k=x.a[f?1:0];
   return <><Bubble k={k}><p className="ar">{x.he}</p><Sound k={k} auto/></Bubble><h2 className="kind">מילה חדשה</h2><p className="gloss">{x.g}</p>
     {more.map(y=><div className="also" key={y.he}><button type="button" className="mini" aria-label="להשמיע" onClick={()=>play(y.a[f?0:1])}><Icon n="sound"/></button><b className="ar sm">{y.he}</b><span>{y.g}</span></div>)}
     {w.q&&<div className="also"><button type="button" className="mini" aria-label="להשמיע במבטא של הכפר" onClick={()=>play(w.q!.a[f?1:0])}><Icon n="sound"/></button><b className="ar sm">{w.q.he}</b><span>כך בחלק מהכפרים</span></div>}
-    <Note w={w} f={f}/>{READ.has(w.id)&&<p className="note">{READ.get(w.id)}</p>}<div className="foot"><button className="go" onClick={()=>onDone(true,[])}>המשך</button></div></>;
+    <Note w={w} f={f}/>{READ.has(w.id)&&<p className="note">{READ.get(w.id)}</p>}<div className="foot"><button className="go" onClick={()=>onDone(true,[])}>{go}</button></div></>;
 }
 /** One word, three accents. The qaf is the first thing that changes from place to place. */
 function Accent({ex,onDone}:P&{ex:Extract<Ex,{k:'accent'}>}){
@@ -122,6 +122,8 @@ export function Lesson({id,plan:fresh,title,onExit,onFinish,once,unit}:{id?:stri
   const [mid]=useState(()=>half(id)),base=useRef(mid?.base??fresh.length),[queue,sq]=useState(mid?.queue??fresh),[i,si]=useState(mid?.i??0),[fb,sf]=useState<null|{ok:boolean;a?:string;back?:boolean}>(null);
   const log=useRef<Result[]>(mid?.log??[]),first=useRef<boolean[]>(mid?.first??[]),over=useRef(false),busy=useRef(false),won=useRef(mid?.won??0),[got,setGot]=useState({t:mid?.won??0,g:0}),beat=useRef({at:mid?.i??0,n:Math.floor(Math.random()*3)}),tries=useRef(new Map<string,number>(mid?.tries)),ex=queue[i];
   const [slot,setSlot]=useState<HTMLElement|null>(null),[run,setRun]=useState(mid?.run??0),[move,setMove]=useState(''),playing=usePlaying();
+  // looking back at the words already shown; the exercise waits underneath, exactly as it was left
+  const [ago,setAgo]=useState(0),[slot2,setSlot2]=useState<HTMLElement|null>(null),seen=queue.slice(0,i).flatMap(x=>x.k==='intro'?[x]:[]),old=ago?seen.at(-ago):undefined;
   // in a review or a level check, each word is said by the passenger it was learned from
   const uid=unit??UNIT_OF.get('w' in ex?ex.w.id:'ps' in ex?ex.ps[0].w.id:'')??'basics',who=PEOPLE[uid];
   const part=(i+(fb?.ok?1:0))/queue.length;
@@ -130,9 +132,9 @@ export function Lesson({id,plan:fresh,title,onExit,onFinish,once,unit}:{id?:stri
   useEffect(()=>{if(id&&i)try{localStorage.setItem(MID,JSON.stringify({v:V,base:base.current,id,at:Date.now(),queue,i,run,won:won.current,log:log.current,first:first.current,tries:[...tries.current]} satisfies Mid))}catch{/* private mode */}},[i]);
   // one word, answered right: nothing to read, so the lesson moves on by itself
   const auto=!!fb?.ok&&(ex.k==='hear'&&!ex.alt||ex.k==='pick'||ex.k==='match')&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
-  useEffect(()=>{if(!auto)return;const t=setTimeout(()=>next(),1500);return()=>clearTimeout(t)},[auto,i]);
+  useEffect(()=>{if(!auto||ago)return;const t=setTimeout(()=>next(),1500);return()=>clearTimeout(t)},[auto,i,ago]);
   // on a computer: 1, 2, 3 choose an answer
-  useEffect(()=>{const f=(e:KeyboardEvent)=>{if(e.key>='1'&&e.key<='9'&&!e.ctrlKey&&!e.metaKey&&!e.altKey)document.querySelectorAll<HTMLButtonElement>('.ex .opts button,.ex .tiles button')[+e.key-1]?.click()};addEventListener('keydown',f);return()=>removeEventListener('keydown',f)},[]);
+  useEffect(()=>{const f=(e:KeyboardEvent)=>{if(e.key>='1'&&e.key<='9'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!document.querySelector('.ex.old'))document.querySelectorAll<HTMLButtonElement>('.ex .opts button,.ex .tiles button')[+e.key-1]?.click()};addEventListener('keydown',f);return()=>removeEventListener('keydown',f)},[]);
   const next=(rq=queue)=>{if(over.current)return;if(i+1>=rq.length){over.current=true;drop();const f=first.current;onFinish(log.current,f.filter(Boolean).length,f.length,f,won.current)}else{
     if(busy.current)return;
     const step=()=>{busy.current=false;sf(null);si(i+1);window.scrollTo(0,0)},s=once?null:between(rq);
@@ -157,8 +159,9 @@ export function Lesson({id,plan:fresh,title,onExit,onFinish,once,unit}:{id?:stri
     if(!ok&&!once&&(tries.current.get(name(ex))??0)<2){tries.current.set(name(ex),(tries.current.get(name(ex))??0)+1);rq=[...queue,ex.k==='hear'||ex.k==='pick'?q(ex.k,ex.w,ex.opts,ex.alt):ex];sq(rq)}
     if(scored&&!once)sf({ok,a,back:rq!==queue});else if(once&&i%2&&first.current.slice(-2).includes(false))next(queue.slice(0,i+1));else next(rq);
   };
-  return <Slot value={slot}><Female value={who.f}><main className={'lesson '+move+' x-'+ex.k}><header><button className="x" aria-label="יציאה מהשיעור" onClick={onExit}><Icon n="x"/></button><div className="bar" role="progressbar" aria-label={title} aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={i}><i style={{width:`${part*100}%`}}/></div>{!once&&<b className="run"><span key={got.t}>{got.t}</span> XP{got.g>0&&<i key={'g'+got.t} dir="ltr" aria-hidden="true">+{got.g}</i>}</b>}</header>
-    <Stage p={who} id={uid} talk={!!playing&&VOICE.get(playing)===(who.f?'f':'m')}><div className="slot" ref={setSlot} key={i}/></Stage>
-    <section key={i} className="ex"><View ex={ex} onDone={done} locked={!!fb} check={once}/></section>
-    {fb&&<div className={'fb '+(fb.ok?'good':'bad')} role="status"><div><b>{fb.ok?right(run,i):'התשובה הנכונה:'}</b>{fb.a&&<p>{fb.a}</p>}</div><button className={'go'+(auto?' auto':'')} autoFocus onClick={()=>next()}>המשך</button></div>}</main></Female></Slot>;
+  return <Slot value={slot}><Female value={who.f}><main className={'lesson '+move+' x-'+(old?'intro':ex.k)}><header><button className="x" aria-label="יציאה מהשיעור" onClick={onExit}><Icon n="x"/></button>{seen.length>0&&<button className="x prev" aria-label="למילה הקודמת" disabled={ago>=seen.length} onClick={()=>{stop();setAgo(ago+1);window.scrollTo(0,0)}}><Icon n="back"/></button>}<div className="bar" role="progressbar" aria-label={title} aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={i}><i style={{width:`${part*100}%`}}/></div>{!once&&<b className="run"><span key={got.t}>{got.t}</span> XP{got.g>0&&<i key={'g'+got.t} dir="ltr" aria-hidden="true">+{got.g}</i>}</b>}</header>
+    <Stage p={who} id={uid} talk={!!playing&&VOICE.get(playing)===(who.f?'f':'m')}><div className="slot" ref={setSlot} key={i} hidden={!!old}/>{old&&<div className="slot" ref={setSlot2} key="old"/>}</Stage>
+    {old&&<Slot value={slot2}><section key={'old'+ago} className="ex old"><Intro ex={old} locked={false} go={ex.k==='intro'?'חזרה למילה החדשה':'חזרה לתרגיל'} onDone={()=>{stop();setAgo(0)}}/></section></Slot>}
+    <section key={i} className="ex" hidden={!!old}><View ex={ex} onDone={done} locked={!!fb} check={once}/></section>
+    {fb&&!old&&<div className={'fb '+(fb.ok?'good':'bad')} role="status"><div><b>{fb.ok?right(run,i):'התשובה הנכונה:'}</b>{fb.a&&<p>{fb.a}</p>}</div><button className={'go'+(auto?' auto':'')} autoFocus onClick={()=>next()}>המשך</button></div>}</main></Female></Slot>;
 }
