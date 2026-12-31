@@ -6,10 +6,23 @@ export const current=()=>now;
 export const watch=(f:()=>void)=>{subs.add(f);return()=>{subs.delete(f)}};
 const player=()=>el??=new Audio();
 export const url=(k:string)=>`/audio/${k}.mp3`;
-/** Plays a clip and resolves when it ends (or fails), so calls can chain lines. */
+/** Fetch what is about to be heard, so a tunnel in the middle of a call is not felt. */
+export const warm=async(ks:string[])=>{for(const k of new Set(ks))await fetch(url(k)).catch(()=>{})};
+let turn=0,cut=()=>{};
+/** Plays a clip. True when it ended, false when it was stopped. A clip that cannot be fetched is tried once more, and then
+ *  counts as heard after a moment for reading, so a weak connection never holds up a call. */
 export function play(k:string,rate=1,vol=1):Promise<boolean>{
-  const a=player();a.onended=a.onerror=null;a.pause();a.src=url(k);a.volume=vol;a.playbackRate=rate;a.preservesPitch=true;
+  cut();const a=player(),me=++turn;a.onended=a.onerror=a.onpause=null;a.pause();a.volume=vol;
   set(k);
-  return new Promise(res=>{const r=(ok:boolean)=>{if(now===k)set(null);res(ok)};a.onended=()=>r(true);a.onerror=()=>r(false);a.onpause=()=>{if(!a.ended)r(false)};a.play().catch(()=>r(false))});
+  return new Promise(res=>{
+    const r=(ok:boolean)=>{if(turn===me&&now===k)set(null);res(ok)};let tries=0;cut=()=>r(false);
+    const go=()=>{
+      if(turn!==me)return r(false);
+      let over=false;const failed=()=>{if(over)return;over=true;a.onpause=null;setTimeout(()=>tries++?r(turn===me):go(),tries?1800:600)};
+      a.src=url(k);a.playbackRate=rate;a.preservesPitch=true;
+      a.onended=()=>r(true);a.onerror=failed;a.onpause=()=>{if(!a.ended&&!a.error)r(false)};
+      a.play().catch(e=>{if(a.error||e.name==='NotSupportedError')failed();else r(false)});
+    };go();
+  });
 }
-export const stop=()=>{el?.pause();set(null)};
+export const stop=()=>{cut();turn++;el?.pause();set(null)};

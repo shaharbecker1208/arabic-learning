@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {play,stop} from './audio.ts';
+import {warm,play,stop} from './audio.ts';
 import {WORDS,type Listen} from './content.ts';
 import {shuffle} from './exercises.ts';
 import {Icon} from './Icon.tsx';
@@ -33,6 +33,7 @@ export function Catching({c,id,from,next,had,onExit,onEnd}:{c:Listen;id:string;f
   // at a terminal the one who speaks comes to the window
   const face=line?.who??(at<0?c.lines[0]:c.lines.at(-1)!).who??id,who=PEOPLE[face];
   const won=hits.length>=Math.ceil(said.length*ENOUGH);
+  useEffect(()=>{warm(c.lines.map(l=>l.a))},[c]);
   useEffect(()=>()=>{run.current++;stop();clearTimeout(timer.current)},[]);
   const start=async()=>{
     const r=++run.current,rest=(ms:number)=>new Promise(f=>setTimeout(f,ms));got.current=[];pos.current=-1;sh([]);sp(null);sno(null);sst('run');scrollTo(0,0);

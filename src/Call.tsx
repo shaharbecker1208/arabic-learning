@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {play,stop} from './audio.ts';
+import {play,stop,warm} from './audio.ts';
 import {text,type Unit} from './content.ts';
 import {known,type State} from './state.ts';
 import {shuffle} from './exercises.ts';
@@ -12,6 +12,7 @@ export function Call({u,s,onExit,onFinish}:{u:Unit;s:State;onExit:()=>void;onFin
   const c=u.call,[at,sa]=useState(-1),[on,so]=useState(false),[one,s1]=useState(false),[heard,sh]=useState(false),[p,sp]=useState<string|null>(null),[tip,st]=useState<string|null>(null);
   const run=useRef(0),[opts]=useState(()=>shuffle(c.opts)),[before]=useState(s),ask=useRef<HTMLHeadingElement>(null);
   const halt=()=>{run.current++;stop();so(false)};
+  useEffect(()=>{warm(c.lines.map(l=>l.a))},[c]);
   // the call starts by itself; if the browser refuses, the play button is there
   useEffect(()=>{const t=setTimeout(()=>go(),900);return()=>{clearTimeout(t);run.current++;stop()}},[]);
   useEffect(()=>{if(heard)ask.current?.scrollIntoView({block:'center',behavior:'smooth'})},[heard]);
