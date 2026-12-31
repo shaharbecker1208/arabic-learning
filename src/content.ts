@@ -3,8 +3,8 @@ export type Form={he:string;g:string;a:[string,string]};
 export type Item={id:string;/** Plain text, and Arabic that can be heard. */note:(string|{he:string;a:[string,string]})[];alias:string[];forms:Form[];/** The two forms that differ only by man or woman. */mf?:[number,number];/** The same word where qaf is still said as q. */q?:{he:string;a:[string,string]}};
 export type Tok={he:string;g:string;/** Only on small words that are not taught on their own. */a?:[string,string];w?:string;p?:string};
 export type Sent={v:string;t:Tok[];g:string;a:string};
-export type Line=Sent&{s:string};
-/** The sixth stop: a call that never waits. pick: the words to catch. */
+export type Line=Sent&{who?:string;s:string};
+/** The sixth stop, and the terminal of a line, where who says which passenger speaks: a call that never waits. pick: the words to catch. */
 export type Listen={scene:string;pick:string[];gift:string;q:string;opts:string[];lines:Line[]};
 export type Unit={id:string;title:string;sub:string;words:Item[];sents:Sent[];call:{title:string;scene:string;q:string;opts:string[];lines:Line[]};listen?:Listen};
 export const UNITS=raw as unknown as Unit[];

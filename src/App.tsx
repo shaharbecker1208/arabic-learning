@@ -2,11 +2,12 @@ import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {play} from './audio.ts';
 import {FIRST,STOPS,UNITS,WORDS,type Unit} from './content.ts';
 import {lesson,placement,review,type Ex} from './exercises.ts';
-import {dayKey,dueWords,empty,GOAL,LESSON_XP,PERFECT_XP,grade,known,load,merge,save,streak,xp,type State} from './state.ts';
+import {dayKey,dueWords,empty,GOAL,LESSON_XP,PERFECT_XP,grade,TOP,known,load,merge,save,streak,xp,type State} from './state.ts';
 import {outside,ride,summed} from './ride.ts';
 import {client,enabled,explain,push,type Session} from './sync.ts';
 import {Lesson,type Result,Note} from './Lesson.tsx';
 import {Call,share} from './Call.tsx';
+import {CENTRAL,LINES,lineOf,type Way} from './lines.ts';
 import {Catching,Gift} from './Catching.tsx';
 import {PEOPLE} from './people.ts';
 import {Face,usePlaying,Outside} from './Face.tsx';
@@ -20,12 +21,15 @@ const cover=(from:string,to:string,then:()=>void)=>{
   const [,a,b,c]=to.split('/'),u=UNITS.find(u=>u.id===b);
   if(a==='l'&&u&&+c<5){slide({k:'stop',over:`התחנה הבאה: ${STOPS[+c]}`,title:u.title},then);return true}
   if(a==='l'&&u?.listen){slide({k:'stop',over:'רגע לפני שיורדים',title:`להקשיב ל${PEOPLE[u.id].name}`},then);return true}
+  if(a==='c'&&CENTRAL[b]){slide({k:'stop',over:'סוף הקו',title:'תחנה מרכזית'},then);return true}
   if(a==='review-run'){slide({k:'stop',over:'התחנה הבאה',title:'חזרה'},then);return true}
   if(a==='done'&&/^\/(l|review-run)/.test(from)){slide({k:'bus',title:'הגענו!'},then);return true}
   return false;
 };
 const doneIn=(s:State,id:string)=>[0,1,2,3,4].filter(i=>s.done[`${id}-${i}`]).length;
-const met=(s:State)=>UNITS.filter(u=>doneIn(s,u.id)===5).length;
+/** The unit to start from. Before it was kept by id it was kept by place in this order. */
+const OLD='basics hello polite smalltalk who where numbers time family grocery no verbs taxi street doctor loud'.split(' ');
+const origin=(s:State)=>Math.max(0,UNITS.findIndex(u=>u.id===(s.from??OLD[s.start??0])));
 /** The logo: a speech bubble that is also a bus, with one passenger at the window. */
 const Mark=()=><span className="mark"><svg viewBox="68 116 376 318" aria-hidden="true"><path d="M136 120h240a64 64 0 0 1 64 64v112a64 64 0 0 1-64 64H222l-86 70v-70a64 64 0 0 1-64-64V184a64 64 0 0 1 64-64z" fill="var(--lg)"/><path d="M148 170h64a32 32 0 0 1 32 32v52a32 32 0 0 1-32 32h-64a32 32 0 0 1-32-32v-52a32 32 0 0 1 32-32zM300 170h64a32 32 0 0 1 32 32v52a32 32 0 0 1-32 32h-64a32 32 0 0 1-32-32v-52a32 32 0 0 1 32-32z" fill="var(--lgw)"/><path d="M332 196a28 28 0 1 1 0 56 28 28 0 0 1 0-56zM284 286c2-30 20-42 48-42s46 12 48 42z" fill="var(--t3)"/></svg>שו קאל?</span>;
 const By=()=><footer className="by"><Mark/><span>נוצר ע"י שחר בקר</span><a href="https://github.com/shaharbecker1208" target="_blank" rel="noreferrer" aria-label="שחר בקר ב־GitHub"><Brand n="github"/></a><a href="https://www.linkedin.com/in/shahar-becker/" target="_blank" rel="noreferrer" aria-label="שחר בקר ב־LinkedIn"><Brand n="linkedin"/></a></footer>;
@@ -58,32 +62,34 @@ function Main(){
       return {...x,words,done:id?{...x.done,[id]:x.done[id]??Date.now()}:x.done,days:{...x.days,[d]:(x.days[d]||0)+gain}}});
     se({xp:gain,won,flawless,right,total,title,first:!was,unit,before});go('/done');
   };
+  const caught=(k:string)=>(got:boolean,ids:string[])=>update(x=>{const words={...x.words},d=dayKey();ids.forEach(id=>{words[id]=grade(words[id],true)});return {...x,words,done:got?{...x.done,[k]:x.done[k]??Date.now()}:x.done,days:{...x.days,[d]:(x.days[d]||0)+ids.length+(got?LESSON_XP:0)}}});
   const [,a,b,c]=h.split('/');
   const plan=useMemo<Ex[]>(()=>{if(a==='l'){const u=UNITS.find(u=>u.id===b);return u&&+c<4?lesson(u,+c):[]}if(a==='review-run')return review([...new Set([...dueWords(ref.current),...Object.keys(ref.current.words).sort((x,y)=>ref.current.words[x].b-ref.current.words[y].b)])]);return[]},[h]);
-  if(s.start===null)return <Start onDone={(n,ok)=>{update(x=>{const words={...x.words};UNITS.slice(0,n).forEach(u=>u.words.forEach(w=>{words[w.id]??={b:2,due:Date.now()+2*864e5,s:Date.now()}}));ok.forEach(id=>{words[id]=grade(words[id],true)});return {...x,start:n,words}});go(`/l/${UNITS[n].id}/0`)}} login={()=>{update(x=>({...x,start:0}));go('/me')}}/>;
+  if(s.start===null)return <Start onDone={(n,ok)=>{update(x=>{const words={...x.words};UNITS.slice(0,n).forEach(u=>u.words.forEach(w=>{words[w.id]??={b:2,due:Date.now()+2*864e5,s:Date.now()}}));ok.forEach(id=>{words[id]=grade(words[id],true)});return {...x,start:n,from:UNITS[n].id,words}});go(`/l/${UNITS[n].id}/0`)}} login={()=>{update(x=>({...x,start:0}));go('/me')}}/>;
   if(a==='l'){
     const u=UNITS.find(u=>u.id===b);
     if(u&&+c===4)return <Call key={h} u={u} s={s} onExit={()=>go('/')} onFinish={ok=>finish(`${b}-4`,u.call.title,ok?[...new Set(u.call.lines.flatMap(l=>l.t.flatMap(t=>t.w&&known(s,t.w)?[t.w]:[])))].map(id=>({id,ok:true})):[],ok?5:0,5)}/>;
-    if(u?.listen&&+c===5)return <Catching key={h} u={u} next={LABEL(s)} had={!!s.done[`${b}-5`]} onExit={()=>go('/')} onEnd={(got,ids)=>update(x=>{const words={...x.words},k=`${b}-5`,d=dayKey();ids.forEach(id=>{words[id]=grade(words[id],true)});return {...x,words,done:got?{...x.done,[k]:x.done[k]??Date.now()}:x.done,days:{...x.days,[d]:(x.days[d]||0)+ids.length+(got?LESSON_XP:0)}}})}/>;
+    if(u?.listen&&+c===5)return <Catching key={h} c={u.listen} id={u.id} next={after(s,u)} had={!!s.done[`${b}-5`]} onExit={()=>go('/')} onEnd={caught(`${b}-5`)}/>;
     if(u&&plan.length)return <Lesson key={h} id={`${b}-${c}`} plan={plan} unit={u.id} title={u.title} onExit={()=>go('/')} onFinish={(r,x,t,_,w)=>finish(`${b}-${c}`,u.title,r,x,t,w)}/>;
   }
+  if(a==='c'&&CENTRAL[b])return <Catching key={h} c={CENTRAL[b]} id="smalltalk" from={`מפת קו ${b}. אפשר לעלות לקו הבא`} next={LABEL(s)} had={!!s.done['line-'+b]} onExit={()=>go('/')} onEnd={caught('line-'+b)}/>;
   if(a==='review-run'&&plan.length)return <Lesson key={h} plan={plan} title="חזרה" onExit={()=>go('/review')} onFinish={(r,x,t,_,w)=>finish(null,'חזרה',r,x,t,w)}/>;
   if(a==='done'&&end)return <Done e={end} n={streak(s.days)} s={s}/>;
   const rider=a==='p'&&UNITS.find(u=>u.id===b);
   if(rider)return <Rider u={rider} s={s}/>;
   const tab=a||'';
   return <div className="shell">{tab==='calls'?<Calls s={s}/>:tab==='heard'?<Lookup s={s} up={update}/>:tab==='review'?<Review s={s}/>:tab==='me'?<Me ses={ses} sync={sync} s={s} recover={recover} onRecovered={()=>srec(false)} out={()=>set(empty())}/>:<Home s={s} now={outside(out)}/>}
-    <nav aria-label="ניווט ראשי">{([['','bus','האוטובוס'],['calls','phone','שיחות'],['heard','ear','מה שמעתי?'],['review','again','חזרה']] as const).map(([k,i,t])=><a key={k} href={'#/'+k} aria-current={tab===k?'page':undefined}><Icon n={i}/>{t}{k==='review'&&dueWords(s).length>0&&<em>{dueWords(s).length}</em>}</a>)}</nav></div>;
+    <nav aria-label="ניווט ראשי">{([['','bus','האוטובוס'],['calls','phone','שיחות'],['heard','ear','מה שמעתי?'],['review','again','חזרה']] as const).map(([k,i,t])=><a key={k} href={'#/'+k} aria-current={tab===k?'page':undefined}><Icon n={i}/>{t}{k==='review'&&dueWords(s).length>0&&<em aria-label="יש מילים לחזרה"/>}</a>)}</nav></div>;
 }
 
-const LEVELS=[['מתחילים מאפס','יאללה, אהלן, ואולי וואלה.',0],['יש כמה מילים','ברכות, "איפה", "רוצה".',5],['אפשר לעקוב אחרי שיחה פשוטה','חסר ביטחון ואוצר מילים.',10]] as const;
+const LEVELS=[['מתחילים מאפס','יאללה, אהלן, ואולי וואלה.',0],['יש כמה מילים','ברכות, "איפה", "רוצה".',LINES[0].units.length],['אפשר לעקוב אחרי שיחה פשוטה','חסר ביטחון ואוצר מילים.',LINES[0].units.length+LINES[1].units.length]] as const;
 function Start({onDone,login}:{onDone:(n:number,ok:string[])=>void;login:()=>void}){
   const [max,sm]=useState<number|null>(null),t=useMemo(()=>placement(max??0),[max]);
   const [r,sr]=useState<null|{n:number;ok:string[]}>(null);
   const [hi,shi]=useState(true),[woke,sw]=useState(false),talk=!!usePlaying(),um=PEOPLE.smalltalk;
   if(hi)return <main className="start hi"><h1>הנה המילה הראשונה שלך</h1><button className={'first'+(woke?' on':'')} onClick={()=>{sw(true);play(FIRST.qa)}}><span className="ar">{FIRST.q}</span><span>{woke?`משמעותה: ${FIRST.g}`:'נגיעה, ושומעים'}</span>{woke&&<small>בעיר הק' נעלמת: {FIRST.he}</small>}</button>
     <div className={'peek'+(woke?' on':'')}><Face p={um} talk={talk}/></div><div className="up"><button className={'go'+(woke?' on':'')} onClick={()=>slide({k:'stop',over:'עלינו',title:'הדלתות נסגרות',open:{over:'יאללה',title:'הדלתות נפתחות'}},()=>shi(false))}>{woke?'לעלות לאוטובוס':'לדלג'}</button></div></main>;
-  if(r)return <main className="start"><Crowd/><section><h1>{r.n?`מתחילים מתחנה ${r.n+1}: ${UNITS[r.n].title}`:'מתחילים מהתחנה הראשונה'}</h1><p>{PEOPLE[UNITS[r.n].id].name} כבר באוטובוס. {r.n?'הנוסעים מהתחנות הקודמות מחכים גם הם, ומילים שלהם יחזרו בחזרות.':'כל שיעור לוקח כמה דקות.'}</p><button className="go" onClick={()=>onDone(r.n,r.ok)}>לדרך</button></section></main>;
+  if(r)return <main className="start"><Crowd/><section><h1>{r.n?`מתחילים ב${lineOf(UNITS[r.n].id)!.name}: ${UNITS[r.n].title}`:'מתחילים מהתחנה הראשונה'}</h1><p>{PEOPLE[UNITS[r.n].id].name} כבר באוטובוס. {r.n?'הנוסעים מהתחנות הקודמות מחכים גם הם, ומילים שלהם יחזרו בחזרות.':'כל שיעור לוקח כמה דקות.'}</p><button className="go" onClick={()=>onDone(r.n,r.ok)}>לדרך</button></section></main>;
   if(max)return <Lesson once plan={t.map(x=>x.ex)} title="בדיקת רמה" onExit={()=>sm(null)} onFinish={(_,__,___,first)=>{let n=0;while(n<max&&t.every((x,i)=>x.unit!==n||first[i]))n++;sr({n:Math.min(n,UNITS.length-1),ok:t.flatMap((x,i)=>first[i]&&x.ex.k==='hear'?[x.ex.w.id]:[])})}}/>;
   return <main className="start"><Crowd/><section><Mark/><h1>להבין את השיחה שליד המושב</h1><p>ערבית מדוברת, בתעתיק עברי. כמה כבר יש?</p>
     <div className="opts">{LEVELS.map(([t,d,n])=><button key={n} onClick={()=>n?sm(n):onDone(0,[])}><b>{t}</b><small>{d}{n?' מתחילים בבדיקת שמיעה קצרה.':''}</small></button>)}</div>
@@ -91,43 +97,56 @@ function Start({onDone,login}:{onDone:(n:number,ok:string[])=>void;login:()=>voi
 }
 const Crowd=()=><div className="crowd" aria-hidden="true">{['hello','loud','where','time'].map((k,i)=><Face key={k} p={PEOPLE[k]}/>)}</div>;
 function nextStop(s:State){
-  const order=[...UNITS.slice(s.start??0),...UNITS.slice(0,s.start??0)];
+  const order=[...UNITS.slice(origin(s)),...UNITS.slice(0,origin(s))];
   for(const u of order)for(let i=0;i<5;i++)if(!s.done[`${u.id}-${i}`])return {u,i};
   return null;
 }
-const NUM=['','כבר הכרת נוסע אחד','כבר הכרת שני נוסעים'];
+/** What is written on the front of the bus. */
+const Sign=({w}:{w:Way})=><span className="sig" aria-hidden="true">{+w.sign?w.sign:<Icon n={w.sign}/>}</span>;
+/** A group that opens. What is inside is drawn only then, so long lists cost nothing until someone asks. */
+function Fold({title,meta,children}:{title:string;meta?:string;children:()=>React.ReactNode}){const [o,so]=useState(false);return <details className="fold" onToggle={e=>{if(e.target===e.currentTarget)so(e.currentTarget.open)}}><summary><b>{title}</b>{meta&&<small>{meta}</small>}</summary>{o&&children()}</details>}
 function Home({s,now}:{s:State;now:string}){
-  const n=nextStop(s),today=s.days[dayKey()]||0,sk=streak(s.days),m=met(s),w=n&&PEOPLE[n.u.id];
+  const n=nextStop(s),today=s.days[dayKey()]||0,sk=streak(s.days),w=n&&PEOPLE[n.u.id],[pick,setL]=useState<string|null>(null),l=LINES.find(x=>x.id===pick)??lineOf(n?.u.id)??LINES[0],list=useRef<HTMLElement>(null);
   const legs=n?doneIn(s,n.u.id):0;
-  return <div className="home"><section className="hero"><Outside/><div className="top"><Mark/><span className={'stat'+(today?'':' off')} role="img" aria-label={`${sk} ${sk===1?'יום':'ימים'} ברצף`}><Badge n="flame"/><b>{sk}</b></span><span className="stat" role="img" aria-label={`${xp(s)} נקודות`}><Badge n="bolt"/><b>{xp(s)}</b></span><a className="me" href="#/me" aria-label="החשבון שלי"><Icon n="user"/></a></div>
+  return <div className="home"><section className={'hero'+(n?'':' alone')}><Outside/><div className="top"><Mark/><span className={'stat'+(today?'':' off')} role="img" aria-label={`${sk} ${sk===1?'יום':'ימים'} ברצף`}><Badge n="flame"/><b>{sk}</b></span><span className="stat" role="img" aria-label={`${xp(s)} נקודות`}><Badge n="bolt"/><b>{xp(s)}</b></span><a className="me" href="#/me" aria-label="החשבון שלי"><Icon n="user"/></a></div>
       {n?<><a className="meet" href={'#/p/'+n.u.id}><h1 className={w!.name.length>6?'long':''}>{w!.name}</h1><p className="now">{now}</p></a><div className="who" style={{viewTransitionName:'p-'+n.u.id}}><Face p={w!}/></div>
         <div className="act"><b>{n.u.title}</b><small>שיעור {n.i+1} מתוך 5: {STOPS[n.i]}</small><div className="legs" role="img" aria-label={`${legs} מתוך 5 הושלמו`}>{[0,1,2,3,4].map(i=><i key={i} className={i<legs?'f':''}/>)}</div><a className="go ride" href={`#/l/${n.u.id}/${n.i}`}>{legs?'להמשיך':'להתחיל'}</a></div></>
        :<><div className="meet"><h1 className="long">כולם מוכרים</h1><p>אפשר לחזור לשיחות, הפעם רק עם צד אחד.</p></div><div className="who"><Face p={PEOPLE.smalltalk}/></div><div className="act"><a className="go ride" href="#/calls">לחזור על השיחות</a></div></>}</section>
-    <main className="rest"><h2>{m===UNITS.length?'הכרת את כל האוטובוס':m?NUM[m]??`כבר הכרת ${m} נוסעים`:'מי עוד באוטובוס'}</h2>
+    <main className="rest" ref={list}><div className="line"><Sign w={l}/><div><h2>{l.name}</h2><p>{l.goal}</p></div></div>
       <div className="gauges"><div><span>{today>=GOAL?'היעד היומי הושלם. אפשר לרדת.':`${today} מתוך ${GOAL} נקודות היום`}</span><div className="bar"><i style={{width:Math.min(today/GOAL*100,100)+'%'}}/></div></div></div>
-      <ol className="route">{UNITS.map(u=>{const d=doneIn(s,u.id),p=PEOPLE[u.id],here=u===n?.u;return <li key={u.id} className={(d===5?'met':'')+(here?' here':'')}><a href={'#/p/'+u.id} aria-current={here?'step':undefined}><span className="pic" style={here?undefined:{viewTransitionName:'p-'+u.id}}><Face p={p}/></span><span><b>{u.title}</b><small>{p.name}{d>0&&d<5?`, ${d} מתוך 5`:d===5&&u.listen&&!s.done[u.id+'-5']?', עוד בטלפון':''}</small></span>{d===5&&(s.done[u.id+'-5']&&u.listen?<Gift n={u.listen.gift}/>:<Icon n="check"/>)}</a></li>})}</ol><By/></main></div>;
+      <ol className="route">{l.units.map(u=>{const d=doneIn(s,u.id),p=PEOPLE[u.id],here=u===n?.u;return <li key={u.id} className={(d===5?'met':'')+(here?' here':'')}><a href={'#/p/'+u.id} aria-current={here?'step':undefined}><span className="pic" style={here?undefined:{viewTransitionName:'p-'+u.id}}><Face p={p}/></span><span><b>{u.title}</b><small>{p.name}{d>0&&d<5?`, ${d} מתוך 5`:d===5&&u.listen&&!s.done[u.id+'-5']?', עוד בטלפון':''}</small></span>{d===5&&(s.done[u.id+'-5']&&u.listen?<Gift n={u.listen.gift}/>:<Icon n="check"/>)}</a></li>})}
+        {CENTRAL[l.id]&&<li><a href={'#/c/'+l.id}><span className="pic end"><Icon n="bus"/></span><span><b>תחנה מרכזית</b><small>כולם ביחד, בלי לעצור</small></span>{s.done['line-'+l.id]&&<Gift n={CENTRAL[l.id].gift}/>}</a></li>}</ol>
+      <h2 className="more">הקווים</h2><ul className="lines">{LINES.filter(x=>x!==l).map(x=>{const m=x.units.filter(u=>doneIn(s,u.id)===5).length,body=<><Sign w={x}/><span><b>{x.name}</b><small>{x.goal}</small></span>{x.units.length?<em>{m?`${m}/${x.units.length}`:<Icon n="next"/>}</em>:<em>בקרוב</em>}</>;return <li key={x.id}>{x.units.length?<button onClick={()=>{setL(x.id);list.current?.scrollIntoView({block:'start',behavior:'smooth'})}}>{body}</button>:<div>{body}</div>}</li>})}</ul><By/></main></div>;
 }
 function Rider({u,s}:{u:Unit;s:State}){
   const p=PEOPLE[u.id],d=doneIn(s,u.id),next=[0,1,2,3,4].find(i=>!s.done[`${u.id}-${i}`]);
   return <main className={'rider'+(d===5?' met':'')}><header><a className="x" href="#/" aria-label="חזרה לאוטובוס"><Icon n="x"/></a><h1>{p.name}</h1><p>{d===5?p.story:p.tease}</p></header><div className="who" style={{viewTransitionName:'p-'+u.id}}><Face p={p}/></div>
     <section><h2>{u.title}</h2><div className="stops">{STOPS.map((t,i)=>{const ok=!!s.done[`${u.id}-${i}`];return <a key={i} href={`#/l/${u.id}/${i}`} className={ok?'ok':next===i?'next':''}>{t}{ok&&<Icon n="check"/>}</a>})}{u.listen&&(d===5||!!s.done[u.id+'-5'])&&<a href={`#/l/${u.id}/5`} className={s.done[u.id+'-5']?'ok':'next'}>להקשיב ל{p.name}{s.done[u.id+'-5']&&<Gift n={u.listen.gift}/>}</a>}</div></section></main>;
 }
-const Calls=({s}:{s:State})=><Tab who="hello" title="שיחות מהאוטובוס" lead={`${Math.round(UNITS.reduce((a,u)=>a+share(u,s),0)/UNITS.length)}% מהמילים בשיחות כבר מוכרות.`}><ul className="calls">{UNITS.map(u=>{const p=share(u,s);return <li key={u.id}><a href={`#/l/${u.id}/4`}><span className="pic"><Face p={PEOPLE[u.id]}/></span><div><b>{u.call.title}</b><small>{u.call.scene}</small></div><strong aria-label={`${p}% מוכר`}>{p}%</strong></a></li>})}</ul></Tab>;
+const CallList=({us,s}:{us:Unit[];s:State})=><ul className="calls">{us.map(u=>{const p=share(u,s);return <li key={u.id}><a href={`#/l/${u.id}/4`}><span className="pic"><Face p={PEOPLE[u.id]}/></span><div><b>{u.call.title}</b><small>{u.call.scene}</small></div><strong aria-label={`${p}% מוכר`}>{p}%</strong></a></li>})}</ul>;
+const Calls=({s}:{s:State})=>{const now=lineOf(nextStop(s)?.u.id)??LINES[0];return <Tab who="hello" title="שיחות מהאוטובוס" lead={`${Math.round(UNITS.reduce((a,u)=>a+share(u,s),0)/UNITS.length)}% מהמילים בשיחות כבר מוכרות.`}>{CallList({us:now.units,s})}<div className="folds">{LINES.filter(l=>l!==now&&l.units.length).map(l=><Fold key={l.id} title={l.name} meta={l.goal}>{()=>CallList({us:l.units,s})}</Fold>)}</div></Tab>};
 function Lookup({s,up}:{s:State;up:(f:(x:State)=>State)=>void}){
   const [t,st]=useState(''),r=useMemo(()=>search(t),[t]),n=Object.keys(s.heard).length;
   return <Tab who="loud" title="מה שמעתי?" lead="כותבים בעברית, איך שזה נשמע.">
     <input id="heard" type="search" autoComplete="off" placeholder="למשל: וינכ" value={t} onChange={e=>st(e.target.value)} aria-label="המילה ששמעתי"/>
-    {t.trim().length<2?<><div className="try">{['וינכ','חלס','אינשאללה','בידי'].map(x=><button key={x} onClick={()=>st(x)}>{x}</button>)}</div>{n>0&&<section><h2>נשמעו בחוץ</h2><p className="tags">{Object.keys(s.heard).sort((a,b)=>s.heard[b]-s.heard[a]).map(k=>WORDS.get(k)&&<span key={k}><b className="ar">{WORDS.get(k)!.forms[0].he}</b> {WORDS.get(k)!.forms[0].g}</span>)}</p></section>}</>
+    {t.trim().length<2?<><div className="try">{['וינכ','חלס','אינשאללה','בידי'].map(x=><button key={x} onClick={()=>st(x)}>{x}</button>)}</div>{n>0&&<section><h2>{n>12?`נשמעו בחוץ: ${n}, והאחרונות`:'נשמעו בחוץ'}</h2><p className="tags">{Object.keys(s.heard).sort((a,b)=>s.heard[b]-s.heard[a]).slice(0,12).map(k=>WORDS.get(k)&&<span key={k}><b className="ar">{WORDS.get(k)!.forms[0].he}</b> {WORDS.get(k)!.forms[0].g}</span>)}</p></section>}</>
      :r.length?<ul className="hits">{r.map(({w,f})=><li key={w.id}><button className="mini" aria-label="להשמיע" onClick={()=>play(w.forms[f].a[0])}><Icon n="sound"/></button><div><p className="ar">{w.forms[f].he}</p><p className="mean">{w.forms[f].g}</p><Note w={w}/></div>
        <button className={'tick'+(s.heard[w.id]?' on':'')} aria-pressed={!!s.heard[w.id]} onClick={()=>up(x=>({...x,heard:{...x.heard,[w.id]:Date.now()}}))}>{s.heard[w.id]?'שמעתי בחוץ':'זה מה ששמעתי'}</button></li>)}</ul>
      :<p className="none">לא מצאתי מילה דומה. יש כאן {WORDS.size} מילים בינתיים, אז ייתכן שזו מילה שעוד לא נכנסה.</p>}</Tab>;
 }
+const ROUND=12;
+const WordList=({ks,s}:{ks:string[];s:State})=><ul className="words">{ks.map(k=>{const w=WORDS.get(k)!;return <li key={k}><button className="mini" aria-label="להשמיע" onClick={()=>play(w.forms[0].a[0])}><Icon n="sound"/></button><span className="ar sm">{w.forms[0].he}</span><span>{w.forms[0].g}</span><i className="str" role="img" aria-label={`חוזק ${s.words[k].b} מתוך ${TOP}`}><u style={{width:Math.min(s.words[k].b/6,1)*100+'%'}}/></i></li>})}</ul>;
+/** Stays short with any number of words: one round, the few that need it most, and the rest filed by line and passenger. */
 function Review({s}:{s:State}){
-  const d=dueWords(s).length,ks=Object.keys(s.words).filter(k=>WORDS.has(k)).sort((a,b)=>s.words[a].b-s.words[b].b);
-  return <Tab who="time" title={d===1?'מילה אחת מחכה לחזרה':d?`${d} מילים מחכות לחזרה`:'אין מילים שמחכות'} lead={ks.length?undefined:'אחרי השיעור הראשון המילים יופיעו כאן.'}>
-    {ks.length>0?<><a className="go" href="#/review-run">{d?'להתחיל חזרה':'לתרגל בכל זאת'}</a><ul className="words">{ks.map(k=>{const w=WORDS.get(k)!;return <li key={k}><button className="mini" aria-label="להשמיע" onClick={()=>play(w.forms[0].a[0])}><Icon n="sound"/></button><span className="ar sm">{w.forms[0].he}</span><span>{w.forms[0].g}</span><i className="str" role="img" aria-label={`חוזק ${s.words[k].b} מתוך 6`}><u style={{width:s.words[k].b/6*100+'%'}}/></i></li>})}</ul></>:<a className="go" href="#/">לשיעור הראשון</a>}</Tab>;
+  const d=dueWords(s).filter(k=>WORDS.has(k)).length,ks=Object.keys(s.words).filter(k=>WORDS.has(k)),weak=ks.filter(k=>s.words[k].b<3).sort((a,b)=>s.words[a].b-s.words[b].b||s.words[b].s-s.words[a].s).slice(0,5);
+  return <Tab who="time" title={d===1?'מילה אחת לחזרה':d?`${Math.min(d,ROUND)} מילים לחזרה`:'אין מילים שמחכות'} lead={!ks.length?'אחרי השיעור הראשון המילים יופיעו כאן.':d>ROUND?'סיבוב קצר. השאר לא בורחות.':d?'סיבוב קצר, וזהו.':undefined}>
+    {ks.length>0?<><a className="go" href="#/review-run">{d?'להתחיל חזרה':'לתרגל בכל זאת'}</a>
+      {weak.length>0&&<section className="weak"><h2>שווה חיזוק</h2><WordList ks={weak} s={s}/></section>}
+      <section className="folds"><h2>{ks.length===1?'מילה אחת עד עכשיו':`${ks.length} מילים עד עכשיו`}</h2>{LINES.map(l=>{const us=l.units.map(u=>({u,ks:u.words.map(w=>w.id).filter(k=>s.words[k])})).filter(x=>x.ks.length);return us.length>0&&<Fold key={l.id} title={l.name} meta={`${us.reduce((a,x)=>a+x.ks.length,0)} מילים`}>{()=>us.map(x=><Fold key={x.u.id} title={PEOPLE[x.u.id].name} meta={x.u.title}>{()=><WordList ks={x.ks} s={s}/>}</Fold>)}</Fold>})}</section></>:<a className="go" href="#/">לשיעור הראשון</a>}</Tab>;
 }
 const CONF=['#ffffff','var(--t2)','var(--t4)'];
+/** After the special stop: the terminal, when the whole line has been met. */
+const after=(s:State,u:Unit)=>{const l=lineOf(u.id);return l&&CENTRAL[l.id]&&!s.done['line-'+l.id]&&l.units.every(x=>doneIn(s,x.id)===5)?{href:'#/c/'+l.id,t:'לתחנה המרכזית'}:LABEL(s)};
 const LABEL=(s:State)=>{const x=nextStop(s);return x&&{href:`#/l/${x.u.id}/${x.i}`,t:x.i?`לשיעור הבא: ${STOPS[x.i]}`:`לתחנה הבאה: ${x.u.title}`}};
 function Done({e,n,s}:{e:{xp:number;won:number;flawless:boolean;right:number;total:number;title:string;first:boolean;unit?:string;before:number};n:number;s:State}){
   const d=e.unit?doneIn(s,e.unit):0,p=e.unit?PEOPLE[e.unit]:null,full=d===5&&e.before<5,more=full&&!!UNITS.find(u=>u.id===e.unit)?.listen,[c,sc]=useState(e.before/5),on=LABEL(s);

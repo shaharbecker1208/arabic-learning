@@ -1,10 +1,11 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {registerHooks} from 'node:module';
-registerHooks({load(u,c,n){return u.endsWith('content.json')?{format:'module',shortCircuit:true,source:'export default '+readFileSync(new URL(u),'utf8')}:n(u,c)}});
+registerHooks({load(u,c,n){return /(content|central)\.json$/.test(u)?{format:'module',shortCircuit:true,source:'export default '+readFileSync(new URL(u),'utf8')}:n(u,c)}});
 const {empty,grade,streak,merge,dayKey}=await import('../src/state.ts');
 const {UNITS,WORDS,half}=await import('../src/content.ts');
 const {lesson,placement,review,pairs}=await import('../src/exercises.ts');
+const {LINES,CENTRAL,lineOf}=await import('../src/lines.ts');
 const {search}=await import('../src/search.ts');
 test('streak survives until the end of the next day',()=>{
   const now=new Date(2026,11,30,9),d=(n:number)=>dayKey(new Date(2026,11,30-n));
@@ -24,7 +25,7 @@ test('every lesson is solvable and every clip exists',()=>{
     if(e.k==='means'){assert.equal(e.opts.length,3);assert.ok(e.opts.includes(e.s.g))}
     if(e.k==='build')for(const t of e.s.t)assert.ok(e.tiles.some(x=>x.he===t.he));
   }
-  const clips=UNITS.flatMap(u=>[...u.words.flatMap(w=>[...w.forms.flatMap(f=>f.a),...(w.q?.a??[])]),...u.sents.map(s=>s.a),...u.call.lines.map(l=>l.a)]);
+  const clips=UNITS.flatMap(u=>[...u.words.flatMap(w=>[...w.forms.flatMap(f=>f.a),...(w.q?.a??[])]),...u.sents.map(s=>s.a),...u.call.lines.map(l=>l.a),...(u.listen?.lines.map(l=>l.a)??[])]).concat(Object.values(CENTRAL).flatMap(c=>c.lines.map(l=>l.a)));
   for(const c of clips)assert.ok(existsSync(`public/audio/${c}.mp3`),c);
   assert.equal(placement(3).length,6);assert.equal(review([...WORDS.keys()]).length,12);
 });
@@ -59,8 +60,23 @@ test('matching shows a word both to a man and to a woman, and never two alike',(
     if(ws.some(w=>w.mf))assert.ok(ps.some(p=>p.w.mf&&ps.filter(q=>q.w===p.w).length===2),u.id);
   }
 });
-test('the call that never waits uses only the words of its unit, and says each word to catch at least twice',()=>{
-  for(const u of UNITS)if(u.listen){const ids=u.words.map(w=>w.id),said=u.listen.lines.flatMap(l=>l.t.map(t=>t.w));
-    assert.ok(said.every(w=>w&&ids.includes(w)));assert.equal(u.listen.pick.length,6);
-    for(const p of u.listen.pick)assert.ok(said.filter(w=>w===p).length>=2,p)}
+test('the call that never waits brings nothing new, and says each word to catch at least twice',()=>{
+  const taught=new Set<string>(),met=new Set<string>();
+  const check=(c:{pick:string[];lines:{t:{he:string;w?:string}[]}[]})=>{
+    const said=c.lines.flatMap(l=>l.t);
+    for(const t of said)assert.ok((t.w&&taught.has(t.w))||met.has(t.w??t.he)||t.w===undefined&&NAMES.includes(t.he.replace(/[\u0591-\u05c7]/g,'')),t.he);
+    assert.equal(c.pick.length,6);for(const p of c.pick)assert.ok(taught.has(p)&&said.filter(t=>t.w===p).length>=2,p)};
+  const NAMES=['דאנא','סאמי','ו'];   // two names, and "and", which is the same in Hebrew
+  for(const u of UNITS){u.words.forEach(w=>taught.add(w.id));for(const x of [...u.sents,...u.call.lines])for(const t of x.t)met.add(t.w??t.he);
+    if(u.listen)check(u.listen);const l=LINES.find(l=>l.units.at(-1)===u);if(l&&CENTRAL[l.id])check(CENTRAL[l.id])}
 });
+test('every passenger rides exactly one line, in the order of the course',()=>{
+  assert.deepEqual(LINES.flatMap(l=>l.units).map(u=>u.id),UNITS.map(u=>u.id));
+  for(const [k,c] of Object.entries(CENTRAL)){const l=LINES.find(l=>l.id===k)!,ids=l.units.map(u=>u.id);for(const x of c.lines)assert.ok(ids.includes(x.who!),x.who);
+    const known=new Set(l.units.flatMap(u=>u.words.map(w=>w.id)));for(const p of c.pick)assert.ok(known.has(p),p)}
+  assert.equal(lineOf('nope'),undefined);
+});
+test('the level check result survives new passengers and a second device',()=>{
+  const a={...empty(),start:5,from:'where'};assert.equal(merge(a,empty()).from,'where');assert.equal(merge(empty(),a).from,'where');
+});
+test('a word known for long comes back rarely',()=>{let w=grade(undefined,true,0);for(let i=0;i<12;i++)w=grade(w,true,w.due);assert.ok(w.due-864e5*200>0);assert.ok(grade(w,true,w.due).due-w.due>=864e5*200)});

@@ -60,6 +60,28 @@
 | לַו סַמַחְת | law sama7t | בבקשה, סליחה (לגבר) | Tfaddalu law-sama7t: please |
 | לַו סַמַחְתִי | law sama7ti | בבקשה, סליחה (לאישה) | Tfaddalu law-sama7t: please |
 | בַּס | bas | אבל, רק | Tfaddalu bass: only; but |
+| סָאכְּנֶה | saakne | גרה | Tfaddalu lives (f); living (in a place) |
+| סָאכֶּן | saaken | גר | Maknuune سَاكِن: stationary  ; static |
+| אַרְיֶה | 2arye | כפר | Maknuune قَرْيِة: village |
+| מַדִינֶה | madiine | עיר | Maknuune مَدِينِة: city |
+| טָאלְבֶּה | Taalbe | סטודנטית, תלמידה | Maknuune طَالِب: student |
+| טָאלֶבּ | Taaleb | סטודנט, תלמיד | Maknuune طَالِب: student |
+| מְעַלְּמֶה | m3allme | מורה (אישה) | Tfaddalu teacher (f) |
+| מְעַלֶּם | m3allem | מורה (גבר) | Maknuune مْعَلِّم: teacher |
+| גָ'ארְתִי | jaarti | השכנה שלי | Maknuune جَار: neighbour |
+| גָ'ארִי | jaari | השכן שלי | Maknuune جَارَى: keep pace with.  ; conform to |
+| מִתְגַ'וְּזֶה | mitjawwze | נשואה | Maknuune مِتْجَوِّز: married |
+| מִתְגַ'וֶּז | mitjawwez | נשוי | Maknuune مِتْجَوِّز: married |
+| עֻמְרִי | 3umri | הגיל שלי | Maknuune عُمْرَة: The ʿUmrah is an Islamic pilgrimage to Me |
+| עֻמְרַךּ | 3umrak | הגיל שלך (לגבר) | Maknuune عُمْرَة: The ʿUmrah is an Islamic pilgrimage to Me |
+| עֻמְרִךּ | 3umrik | הגיל שלך (לאישה) | Maknuune عُمْرَة: The ʿUmrah is an Islamic pilgrimage to Me |
+| גְ'דִידֶה | jdiide | חדשה | Maknuune جْدِيد: new |
+| גְ'דִיד | jdiid | חדש | Maknuune جْدِيد: new |
+| כְּבִּירֶה | kbiire | גדולה | Maknuune كْبِير: big; be socially unacceptable and insultin |
+| כְּבִּיר | kbiir | גדול | Maknuune كْبِير: big; be socially unacceptable and insultin |
+| זְעִ'ירֶה | zGiire | קטנה | **לבדיקת דובר/ת** |
+| זְעִ'יר | zGiir | קטן | **לבדיקת דובר/ת** |
+| בַּתְעַלַּם | bat3allam | אני לומד, לומדת | Maknuune يِتْعَلَّم: learn |
 | הֻוֶּה | huwwe | הוא | Maknuune هُوَّا: he |
 | הִיֶּה | hiyye | היא | Maknuune هِيَّ: she |
 | אִחְנַא | 'i7na | אנחנו | Maknuune إِحْنَا: we  ; us |

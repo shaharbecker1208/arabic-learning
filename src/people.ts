@@ -12,6 +12,7 @@ export const PEOPLE:Record<string,Person>={
   family:{name:'ח\'אלד',f:false,hair:'beard',tint:'#3b2a22',skin:0,shirt:SAGE,tease:'עונה לטלפון ומחייך.',story:'שיחה עם אמא, לשמוע מה שלומה ומה שלום כולם.'},
   grocery:{name:'עומר',f:false,hair:'glasses',tint:'#c9c6c0',skin:2,shirt:DARK,tease:'מתקשר הביתה מהמכולת.',story:'לחם, חלב, מים וקפה, והביתה.'},
   polite:{name:'נאדיה',f:true,hair:'scarf',cloth:'#5f7f78',tint:'#2b1d18',skin:1,shirt:CREAM,tease:'אומרת בוקר טוב לנהג.',story:'איחרה קצת, התנצלה, והבוקר נשאר טוב.'},
+  about:{name:'סוהא',f:true,hair:'curly',tint:'#2b1d18',skin:2,shirt:WHITE,tease:'פגשה שכן חדש.',story:'סטודנטית, מכפר קטן. עכשיו גם השכנים יודעים.'},
   who:{name:'כמאל',f:false,hair:'short',tint:'#a9a49c',skin:2,shirt:SAGE,tease:'מברר בטלפון מי בא.',story:'הם בעבודה, אבל היא באה איתו.'},
   numbers:{name:'נור',f:true,hair:'long',tint:'#221816',skin:3,shirt:SAGE,tease:'שואלת מה השעה, ומתחילה לספור.',story:'ארבעה ועוד שניים. קבעו.'},
   no:{name:'סלים',f:false,hair:'beard',tint:'#221816',skin:3,shirt:WHITE,tease:'מחכה לאוטובוס שלא בא.',story:'אין אוטובוס, אין זמן, יש מונית.'},

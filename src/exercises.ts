@@ -24,8 +24,9 @@ function build(s:Sent,u:Unit):Ex{
   const own=s.t.map(t=>t.he),ex=shuffle(u.words.map(w=>w.forms[0].he).filter(h=>!own.includes(h))).slice(0,2);
   return {k:'build',s,tiles:shuffle([...own,...ex]).map((he,id)=>({he,id}))};
 }
+const later=(id:string,u:Unit)=>UNITS.findIndex(x=>x.words.some(w=>w.id===id))>UNITS.indexOf(u);
 function caught(s:Sent,u:Unit):Ex|null{
-  const ans=[...new Set(s.t.map(t=>t.w).filter((x):x is string=>!!x))];if(!ans.length)return null;
+  const ans=[...new Set(s.t.map(t=>t.w).filter((x):x is string=>!!x&&!later(x,u)))];if(!ans.length)return null;
   const no=shuffle(u.words.filter(w=>!ans.includes(w.id))).slice(0,3);
   return {k:'catch',s,ans,opts:shuffle([...ans,...no.map(w=>w.id)].map(id=>({id,g:s.t.find(t=>t.w===id)?.g??WORDS.get(id)!.forms[0].g})))};
 }
