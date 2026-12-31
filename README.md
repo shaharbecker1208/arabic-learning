@@ -23,11 +23,12 @@ React, TypeScript ו־Vite. Supabase לשמירת התקדמות בין מכשי
 - מסד הנתונים: `supabase/migrations/`.
 
 ## תוכן והקלטות
-`tools/content.py` הוא המקור היחיד לתוכן. כל מילה נכתבת פעם אחת בכתיב פונטי (`tools/phon.py`), וממנו נוצרים התעתיק העברי וההקלטה.
+התוכן נמצא ב־`tools/content.py` (קווים 1 ו־2, ובסיס לקו 3) וב־`tools/course/*.txt` (מקו 3 והלאה). כל מילה נכתבת פעם אחת בכתיב פונטי (`tools/phon.py`), וממנו נוצרים התעתיק העברי וההקלטה.
 
 0. `python tools/maknuune.py SRC` ממיר את מאגר Maknuune ל־`mk.json`.
 1. `python tools/build.py SRC` יוצר את `src/content.json` ואת `docs/verification.md`. `SRC` מכיל את Maknuune (`mk.json`) ואת רשימת השכיחויות של Tfaddalu.
-2. `python tools/tts.py ar_JO-SA_dii-high.onnx ar_JO-SA_miro_V2-high.onnx 0/1` יוצר הקלטות חסרות (דורש `piper-tts`, `ffmpeg`).
+   נוסע חדש עולה לאתר רק אחרי שכל ההקלטות שלו קיימות. `python tools/lint.py` בודק את הטקסט לפני שמקליטים.
+2. `python tools/tts.py ar_JO-SA_dii-high.onnx ar_JO-SA_miro_V2-high.onnx 0/1` יוצר הקלטות חסרות (דורש `piper-tts`, `ffmpeg`). הקלטות חדשות, בקולות אחרים, נאספות ב־`recordings/`.
 
 ## מקורות
 - Maknuune: A Large Open Palestinian Arabic Lexicon (WANLP 2022). לאימות בלבד.

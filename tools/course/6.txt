@@ -1,0 +1,324 @@
+= 6
+# future | מה התוכנית? | רח, אולי, ומה אחרי זה | סנא | f | curly | dark | 3 | sage | מתכננת את כל השבוע על חלון הרכבת. | תכננה הכול. רק שכחה לשאול את האחרים. | plan
+- raha: ra7=עתיד: "אעשה", "יהיה" | שמים {ra7} לפני הפועל, וזה הופך לעתיד: {ra7 'aruu7}, אלך.
+- asafer: 'asaafer=לנסוע רחוק (אני) | 
+- ^qitar: 2iTaar=רכבת; il2iTaar=הרכבת | 
+- nshuuf: n$uuf=נראה (אנחנו) | {ra7 n$uuf} היא גם דרך מנומסת לא להבטיח כלום.
+- khutta: xuTTa=תוכנית; ilxuTTa=התוכנית | 
+- jay2: ijjaay=הבא (בשבוע הבא) | {il'usbuu3 ijjaay}: השבוע הבא.
+- shahar: $aher=חודש; i$$aher=החודש | 
+- sane: sane=שנה; issane=השנה | 
+- qarrart: qarrart=החלטתי; qarrarti=החלטת (לאישה) | 
+- safar: safar=נסיעה, חו"ל; issafar=הנסיעה | 
+- tayyara: Tayyaara=מטוס; iTTayyaara=המטוס | 
+- shanta: $anTa=תיק, מזוודה; $anTti=התיק שלי; $anTtik=התיק שלך (לאישה) | 
+~ il'usbuu3=השבוע
+s f ra7 'aruu7 bukra. = אלך מחר.
+s m $uu ilxuTTa? = מה התוכנית?
+s f i$$aher ijjaay ra7 'asaafer. = בחודש הבא אסע.
+s m ra7 n$uuf. = נראה.
+s f qarrart! = החלטתי!
+s m il'usbuu3 ijjaay mumken 'aaji. = בשבוע הבא אולי אבוא.
+s f ween $anTti? = איפה התיק שלי?
+c יש תוכנית | היא מספרת לו מה הם עושים בשבוע הבא.
+n f 3indi xuTTa! = יש לי תוכנית!
+r m $uu ilxuTTa? = מה התוכנית?
+n f il'usbuu3 ijjaay ra7 'asaafer. = בשבוע הבא אני נוסעת.
+r m bi TTayyaara? = במטוס?
+~ bi=ב־; TTayyaara=המטוס
+n f 'aa! biddak tiiji? = כן! אתה רוצה לבוא?
+~ tiiji=לבוא (אתה)
+r m ra7 n$uuf. = נראה.
+n f ya3ni la2. = כלומר לא.
+? מה היא הבינה מ"נראה"? | שהוא לא בא | שהוא בא | שהוא קונה כרטיס
+g סנא מחליטה, מתחרטת, ומחליטה שוב. | raha khutta qarrart safar shanta jay2
+n f qarrart! 3indi xuTTa! = החלטתי! יש לי תוכנית!
+r m $uu ilxuTTa? = מה התוכנית?
+n f il'usbuu3 ijjaay, safar! = שבוע הבא, חוץ לארץ!
+r m safar? w i$$uGul? = חוץ לארץ? והעבודה?
+n f i$$uGul... ra7 'aruu7 i$$aher ijjaay. = העבודה... אלך בחודש הבא.
+r m ya3ni mi$ il'usbuu3 ijjaay? = כלומר לא בשבוע הבא?
+n f la2. qarrart: i$$aher ijjaay. = לא. החלטתי: בחודש הבא.
+r m w $anTtik? = והתיק?
+n f $anTti jaahze! = התיק שלי מוכן!
+r m $anTa jaahze, bas xuTTa la2. = תיק מוכן, אבל תוכנית לא.
+n f ra7 n$uuf! = נראה!
+? מה כבר מוכן? | התיק | הכרטיס | התוכנית
+# reasons | כי, בגלל, למרות | להסביר בלי להסתבך | חסאן | m | beard | grey | 2 | dark | יש לו הסבר לכל דבר. | איחר בגלל הרכבת, בגלל הגשם, ובגלל עצמו. | clock
+- bsabab: bisabab=בגלל | 
+- maa_inno: ma3 'inno=למרות ש־ | 
+- iza: 'iza=אם | 
+- law: law=אילו, לוּ | על משהו שלא קרה.
+- kirmal: 3a$aan heek=לכן, בגלל זה | 
+- walla2: walaa=ולא, אף | 
+- mumtaz: ma3 haada=ובכל זאת | 
+- *mutakkid: mit'akkde=בטוחה; mit'akked=בטוח | 
+- muhimm: muhimm=חשוב; muhimme=חשובה | אותה מילה כמו "מהמם"? ממש לא.
+- sabab: sabab=סיבה; issabab=הסיבה | 
+- mishkle2: ilmu$kile=הבעיה | 
+- hal: 7all=פתרון; il7all=הפתרון | 
+~ btuuja3ni=כואבת לי; 3a$aan=בגלל
+s m mit'axxer bisabab i$$uGul. = מאחר בגלל העבודה.
+s f 'iza fii wa2t, baaji. = אם יש זמן, אני באה.
+s m ma3 'inno ta3baan, jaay. = למרות שהוא עייף, הוא בא.
+s f ilmu$kile mi$ hoon. = הבעיה לא כאן.
+s m 'inti mit'akkde? = את בטוחה?
+s f fii 7all! = יש פתרון!
+s m $uu issabab? = מה הסיבה?
+c למה איחרת? | היא מחכה, והוא מסביר.
+r f lee$ mit'axxer? = למה אתה מאחר?
+n m bisabab ilbaaS. = בגלל האוטובוס.
+r f ilbaaS hoon! = האוטובוס כאן!
+n m Tayyeb, bisabab i$$uGul. = טוב, בגלל העבודה.
+r f 'inta mit'akked? ilyoom 3uTle! = אתה בטוח? היום חופש!
+n m Tayyeb... nimt. = טוב... נרדמתי.
+r f haada sabab! = זו סיבה!
+? למה הוא באמת איחר? | נרדם | בגלל האוטובוס | בגלל העבודה
+g חסאן מחפש סיבה. אחותו מחפשת פתרון. | bsabab mutakkid mishkle2 hal iza muhimm
+r f $uu ilmu$kile? = מה הבעיה?
+n m ilmu$kile muhimme ktiir! = הבעיה חשובה מאוד!
+r f muhimme? $uu Saar? = חשובה? מה קרה?
+n m ma fii$ $aa7en, bisabab i$$uGul. = אין מטען, בגלל העבודה.
+r f bisabab i$$uGul? mit'akked? = בגלל העבודה? בטוח?
+n m mi$ mit'akked. = לא בטוח.
+r f 'iza mi$ bi$$uGul, 'iza mi$ bilbeet, ween? = אם הוא לא בעבודה, ואם הוא לא בבית, איפה?
+n m ma ba3raf$. fii 7all? = לא יודע. יש פתרון?
+r f il7all: talafooni! = הפתרון: הטלפון שלי!
+n m walla, haada 7all! = וואלה, זה פתרון!
+? מה חסר לחסאן? | מטען | טלפון | מפתח
+# compare | יותר טוב, הכי טוב | להשוות, לבחור, להתלבט | יארא | f | long | black | 2 | clay | מתלבטת בין שני דברים, בקול. | ההכי טוב היה גם ההכי יקר. | scale
+- ahsan: 'a7san=יותר טוב | {'a7san 'i$i}: הדבר הכי טוב.
+- aswa: 'aswa=יותר גרוע | 
+- aktar: 'aktar=יותר; 'aktar 'i$i=הכי הרבה | 
+- aqall: 'a2all=פחות | 
+- asra: 'asra3=יותר מהיר | 
+- abta: 'abTa2=יותר איטי | 
+- ashal: 'ashal=יותר קל | 
+- as3ab: 'aS3ab=יותר קשה | 
+- min2: min haada=מזה | 
+- nafs: nafs i$$i=אותו דבר | 
+- zay: zayy=כמו | 
+- ikhtar: 'ixtart=בחרתי; 'ixtarti=בחרת (לאישה) | 
+s f haada 'a7san. = זה יותר טוב.
+s m ilbaaS 'abTa2 min haada. = האוטובוס יותר איטי מזה.
+s f nafs i$$i. = אותו דבר.
+s m $uu 'ashal? = מה יותר קל?
+s f 'ixtart haada. = בחרתי את זה.
+s m zayy 'abuuy. = כמו אבא שלי.
+s f biddi 'aktar. = אני רוצה יותר.
+c מונית או אוטובוס? | הם צריכים להגיע הביתה.
+r m taksi willa baaS? = מונית או אוטובוס?
+n f ittaksi 'asra3. = המונית יותר מהירה.
+~ ittaksi=המונית
+r m bas ilbaaS 'arxaS. = אבל האוטובוס יותר זול.
+n f 'arxaS, bas 'abTa2. = יותר זול, אבל יותר איטי.
+r m $uu 'a7san? = מה יותר טוב?
+n f nafs i$$i. = אותו דבר.
+r m ya3ni baaS. = אז אוטובוס.
+? במה נסעו? | באוטובוס | במונית | ברכבת
+g יארא בודקת כל אפשרות. | ahsan aktar ashal asra nafs zay
+r m $uu 'a7san, haada willa haada? = מה יותר טוב, זה או זה?
+n f haada 'a7san. bas haada 'asra3. = זה יותר טוב. אבל זה יותר מהיר.
+r m w 'ashal? = ויותר קל?
+n f 'ashal... haada. = יותר קל... זה.
+r m zayy haada? = כמו זה?
+n f la2, zayy haada! = לא, כמו זה!
+r m walla, nafs i$$i. = באמת, אותו דבר.
+n f mi$ nafs i$$i! haada 'asra3 'aktar! = לא אותו דבר! זה הרבה יותר מהיר!
+r m Tayyeb, w illoon? = טוב, והצבע?
+n f illoon 3ajabni 'aktar. = הצבע מצא חן בעיניי יותר.
+r m ya3ni haada. = אז זה.
+n f 'aa... walla haada. = כן... או זה.
+? מה היא החליטה? | עוד לא החליטה | את המהיר | את הזול
+# opinion | מה דעתך? | לדעתי, מסכים, תלוי | ד"ר סלמא | f | glasses | grey | 1 | sage | שומעת את כולם ורק אז עונה. | הסכימה עם שני הצדדים, ואז ביקשה תה. | book
+- raye: ra2yi=לדעתי; ra2yak=דעתך | שימי לב: {$uu ra2yak?} מה דעתך?
+- mwafeq: mwaaf2a=מסכימה; mwaafe2=מסכים | 
+- *baqul: b2uul=אני אומר/ת; bit2uul=אתה אומר | 
+- mumkin2: yimkin=אולי | 
+- sah: Sa77=נכון | 
+- ghalat: GalaT=טעות, לא נכון | אותה מילה כמו "גלט"? לא. פשוט "טעות".
+- hasab: 7asab=תלוי | 
+- faker: bafakker=אני חושב/ת | 
+- mawdu: mawDuu3=נושא; ilmawDuu3=הנושא | 
+- maaqul: ma32uul=הגיוני, ייתכן; mi$ ma32uul=לא ייאמן | 
+- aked: bizZabT=בדיוק | 
+- hurr: 7urr=חופשי; 7urra=חופשייה | 
+s f $uu ra2yak? = מה דעתך?
+s m mwaafe2. = מסכים.
+s f 7asab. = תלוי.
+s m bafakker 'inno Sa77. = אני חושב שזה נכון.
+s f mi$ ma32uul! = לא ייאמן!
+s m bizZabT! = בדיוק!
+s f haada GalaT. = זו טעות.
+c מי צודק? | שני חברים ברכבת מחכים להכרעה שלה.
+r m $uu ra2yik, Sa77 willa GalaT? = מה דעתך, נכון או לא?
+~ ra2yik=דעתך (לאישה)
+n f 7asab. = תלוי.
+r m 7asab $uu? = תלוי במה?
+n f bafakker 'inno 'inta mi$ GalaT. = אני חושבת שאתה לא טועה.
+r m ya3ni Sa77! = אז אני צודק!
+n f yimkin. = אולי.
+r m bizZabT! = בדיוק!
+? מה סלמא אמרה בסוף? | אולי | נכון | טעות
+g שני צדדים מתווכחים, וסלמא שותה תה. | sah ghalat hasab raye faker mumkin2
+r m ra2yi 'inno haada Sa77. = לדעתי זה נכון.
+r m2 GalaT! ra2yi 'inno GalaT! = טעות! לדעתי זו טעות!
+n f 7asab. = תלוי.
+r m Sa77 willa la2? = נכון או לא?
+n f bafakker... yimkin. = אני חושבת... אולי.
+r m2 yimkin Sa77, yimkin GalaT? = אולי נכון, אולי טעות?
+n f 7asab... = תלוי...
+r m bafakker 'inno haada mi$ Sa77! = אני חושב שזה לא נכון!
+n f bafakker 'inno fii $aay hoon. = אני חושבת שיש פה תה.
+r m2 $aay? Sa77! = תה? נכון!
+? על מה כולם הסכימו? | על התה | על מי צודק | על שום דבר
+# weather | איזה יום היום | גשם, שמש, ומה לובשים | רידא | m | cap | grey | 0 | cream | יודע מה יהיה מזג האוויר לפי הברך. | הבטיח שמש. לקח מטרייה. | sun
+- shita: $ita=גשם; i$$ita=הגשם, החורף | 
+- shams: $ams=שמש; i$$ams=השמש | 
+- hawa: hawa=רוח, אוויר | 
+- jaww: jaww=מזג אוויר; ijjaww=מזג האוויר | 
+- talj: talj=שלג; ittalj=השלג | 
+- shams2: Seef=קיץ; iSSeef=הקיץ | 
+- bala: bala=בלי | 
+- jakete: jaakeet=מעיל, ז'קט; jaakeeti=הז'קט שלי | 
+- shamsiyye: $amsiyye=מטרייה, שמשייה; $amsiyyti=המטרייה שלי | 
+- bitshatti: bit$atti=יורד גשם | 
+- daafi: daafi=חמים | 
+- mballal: mballale=רטובה; mballal=רטוב | 
+s m ijjaww 7ilu ilyoom. = מזג האוויר יפה היום.
+s f bit$atti ktiir. = יורד גשם חזק.
+s m ween $amsiyyti? = איפה המטרייה שלי?
+s f i$$ams Taal3a. = השמש יוצאת.
+~ Taal3a=יוצאת
+s m fii hawa ktiir. = יש הרבה רוח.
+s f bardaane, bala jaakeet. = קר לי, בלי מעיל.
+s m iSSeef daafi. = הקיץ חמים.
+c יהיה גשם? | היא שואלת אותו לפני שהיא יוצאת.
+r f ijjaww 7ilu? = מזג האוויר יפה?
+n m 7ilu. $ams. = יפה. שמש.
+r f bala $amsiyye? = בלי מטרייה?
+n m bala. = בלי.
+r f w lee$ 3indak jaakeet? = ולמה יש לך מעיל?
+n m 3a$aan ilhawa. = בגלל הרוח.
+~ ilhawa=הרוח
+r f w i$$amsiyye? = והמטרייה?
+~ i$$amsiyye=המטרייה
+n m haadi... 3a$aan i$$ams. = זאת... בגלל השמש.
+? מה רידא באמת חושב? | שיהיה גשם | שיהיה חם | שיהיה שלג
+g רידא חוזה מזג אוויר. החלון מתערב. | shita shams jaww shamsiyye bitshatti hawa
+r f $uu ijjaww bukra? = מה מזג האוויר מחר?
+n m $ams! ma fii$ $ita. = שמש! אין גשם.
+r f mit'akked? bala $amsiyye? = בטוח? בלי מטרייה?
+n m bala $amsiyye. $ams w hawa. = בלי מטרייה. שמש ורוח.
+r f bas halla2 bit$atti! = אבל עכשיו יורד גשם!
+n m bit$atti? la2, haada hawa. = יורד גשם? לא, זו רוח.
+r f haada $ita! = זה גשם!
+n m $wayyet $ita, w ba3deen $ams. = קצת גשם, ואחר כך שמש.
+r f bit$atti ktiir! = יורד גשם חזק!
+n m Tayyeb, ijjaww mi$ mit'akked. = טוב, מזג האוויר לא בטוח.
+? מה קורה עכשיו בחוץ? | יורד גשם | שמש | שלג
+# invite | שמחות | חתונה, מתנה, אלף מברוכ | נסרין | f | scarf:#b5451b | dark | 2 | cream | עם שמלה בשקית ונעליים בתיק. | חתונה אחת, ארבע מאות איש, שתי דקות להתחלה. | present
+- mabruk: mabruuk=מזל טוב | עונים: {'alla ybaarek fiik}.
+- urs: 3urs=חתונה; il3urs=החתונה | 
+- hafle: 7afle=מסיבה; il7afle=המסיבה | 
+- hadiyye: hadiyye=מתנה; ilhadiyye=המתנה | 
+- aris: 3ariis=חתן; il3ariis=החתן | 
+- arus: 3aruus=כלה; il3aruus=הכלה | אותו שורש כמו {3ariis}.
+- id: 3iid=חג; il3iid=החג | 
+- kull_sane: kull sane=שנה טובה | המשפט המלא: {kull sane w 'inta saalem} לגבר, {kull sane w 'inti saalme} לאישה. אומרים בחגים, בימי הולדת, ובראש השנה.
+- milad: 3iid miilaad=יום הולדת | 
+- aazmin: 3aazmiin=מזמינים | 
+- raqs: nur2uS=נרקוד | 
+- uqbal: 3u2baalak=גם אצלך (לגבר); 3u2baalik=גם אצלך (לאישה) | ברכה בשמחות: שיהיה גם אצלך.
+~ ybaarek=יברך; saalme=בריאה ושלמה
+s f mabruuk! = מזל טוב!
+s m 'alla ybaarek fiik. = תודה רבה.
+s f il3urs bukra. = החתונה מחר.
+s m ween ilhadiyye? = איפה המתנה?
+s f 3u2baalik! = גם אצלך!
+s m kull sane w 'inti saalme! = שנה טובה!
+s f il3aruus 7ilwe ktiir! = הכלה יפה מאוד!
+c כמעט בחתונה | היא בדרך, והמתנה לא בטוח.
+r f2 'aloo, ween 'inti? il3urs halla2! = הלו, איפה את? החתונה עכשיו!
+n f bi TTariiq! = בדרך!
+~ TTariiq=הדרך
+r f2 w ilhadiyye? = והמתנה?
+n f ma3i. w il3aruus? = איתי. והכלה?
+r f2 7ilwe ktiir! = יפה מאוד!
+n f w il3ariis? = והחתן?
+r f2 mit'axxer zayyik! = מאחר, כמוך!
+~ zayyik=כמוך (לאישה)
+? מי עוד לא הגיע לחתונה? | נסרין והחתן | הכלה | כולם הגיעו
+g נסרין הגיעה לחתונה. אולי לחתונה הנכונה. | mabruk urs aris arus hadiyye hafle
+n f mabruuk! mabruuk! = מזל טוב! מזל טוב!
+r m $ukran! = תודה!
+n f il3urs 7ilu ktiir! = החתונה יפה מאוד!
+r m ma3 miin 'inti? il3ariis willa il3aruus? = עם מי את? עם החתן או הכלה?
+n f ma3 il3aruus! hiyye Saa7ibti. = עם הכלה! היא חברה שלי.
+r m il3aruus daana? = הכלה דנה?
+n f daana? la2! w miin il3ariis? = דנה? לא! ומי החתן?
+r m il3ariis saami. = החתן סאמי.
+n f $uu haada il3urs?! = איזו חתונה זאת?!
+r m w ilhadiyye? = והמתנה?
+n f ilhadiyye... mabruuk! ma3issalaame! = המתנה... מזל טוב! להתראות!
+r m il7afle hoon! 'u23udi! = המסיבה כאן! שבי!
+n f 7afle? Tayyeb. = מסיבה? טוב.
+? מה קרה לנסרין? | היא בחתונה הלא נכונה | איבדה את המתנה | איחרה לחתונה
+# health | לשמור על עצמך | ספורט, שינה, והרגל אחד | אשרף | m | short | brown | 2 | clay | מתחיל ספורט ביום ראשון. | התחיל ספורט ביום ראשון. סיים ביום ראשון. | sneaker
+- riyada: riyaaDa=ספורט | 
+- mashi: ma$i=הליכה | 
+- ajri: 'arkuD=לרוץ (אני) | 
+- jism: jisem=גוף; jismi=הגוף שלי | 
+- noom: noom=שינה; innoom=השינה | 
+- sihha: Si77a=בריאות; iSSi77a=הבריאות | 
+- ijir: 'ijri=הרגל שלי; 'ijer=רגל | 
+- iid2: 'iidi=היד שלי; 'iid=יד | 
+- mafasel: rukbe=ברך; rukubti=הברך שלי | 
+- balasht: balla$t=התחלתי; balla$ti=התחלת (לאישה) | 
+- waqqaft: wa22aft=הפסקתי; wa22afti=הפסקת (לאישה) | 
+- kull_yom: kull yoom=כל יום | 
+s m balla$t riyaaDa! = התחלתי ספורט!
+s f kull yoom? = כל יום?
+s m 'ijri btuuja3ni. = כואבת לי הרגל.
+s f innoom muhimm. = השינה חשובה.
+s m wa22aft sukkar. = הפסקתי סוכר.
+s f iSSi77a 'awwal $i. = הבריאות קודם כול.
+s m biddi 'arkuD. = אני רוצה לרוץ.
+c יום ראשון של ספורט | היא שואלת איך הלך.
+r f balla$t riyaaDa? = התחלת ספורט?
+n m balla$t! = התחלתי!
+r f w kiif? = ואיך?
+n m 'ijri btuuja3ni, w 'iidi, w rukubti. = כואבת לי הרגל, והיד, והברך.
+r f $uu 3milt? = מה עשית?
+n m ma$i. = הליכה.
+r f ma$i?! = הליכה?!
+n m ma$i ktiir! = הרבה הליכה!
+? איזה ספורט אשרף עשה? | הליכה | ריצה | כדורגל
+g אשרף מדווח על שבוע של ספורט. | riyada mashi balasht waqqaft ijir kull_yom
+r f riyaaDa kull yoom? = ספורט כל יום?
+n m kull yoom... w balla$t ilyoom. = כל יום... והתחלתי היום.
+r f balla$t ilyoom? = התחלת היום?
+n m 'imbaare7 balla$t. ilyoom wa22aft. = אתמול התחלתי. היום הפסקתי.
+r f wa22aft?! lee$? = הפסקת?! למה?
+n m 'ijri btuuja3ni. = כואבת לי הרגל.
+r f mi$ mu$kile. riyaaDa? = לא נורא. ספורט?
+n m la2, ma$i. = לא, הליכה.
+r f ma$i 3albeet? = הליכה הביתה?
+n m 'aa, ma$i, w 'ijri btuuja3ni. = כן, הליכה, וכואבת לי הרגל.
+r f riyaaDa! = ספורט!
+? כמה ימים אשרף עשה ספורט? | יום אחד | שבוע | כל יום
+## הרכבת הבין עירונית מתעכבת, ולכולם יש דעה. | raye bsabab bitshatti ahsan raha mabruk
+reasons m il2iTaar mit'axxer bisabab i$$ita. = הרכבת מאחרת בגלל הגשם.
+weather m2 bit$atti, bizZabT! = יורד גשם, בדיוק!
+opinion f ra2yi 'inno 7asab. = לדעתי תלוי.
+future f 3indi xuTTa: ra7 'aruu7 bi taksi! = יש לי תוכנית: אסע במונית!
+compare f ittaksi 'asra3, bas il2iTaar 'a7san. = המונית מהירה יותר, אבל הרכבת טובה יותר.
+health m ma$i? 'ijri btuuja3ni. = הליכה? כואבת לי הרגל.
+invite f il3urs halla2! = החתונה עכשיו!
+weather m2 bit$atti ktiir. = יורד גשם חזק.
+reasons m mi$ bisabab ilbaaS, bisabab i$$ita! = לא בגלל האוטובוס, בגלל הגשם!
+opinion f ra2yi: $aay. = לדעתי: תה.
+invite f mabruuk, il2iTaar bilma7aTTa! = מזל טוב, הרכבת בתחנה!
+future f mabruuk! ra7 'asaafer! = מזל טוב! אני נוסעת!
+compare f haada 'a7san! = זה יותר טוב!
+? למה הרכבת איחרה? | בגלל הגשם | בגלל החתונה | בגלל רידא

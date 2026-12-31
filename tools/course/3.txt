@@ -1,0 +1,113 @@
+= 3
+# +grocery | bag
+g המכולת, והרשימה מתארכת. | biddi khubez halib mayy ahwe jib
+n m 'aloo! $uu biddik? = הלו! מה את רוצה?
+r f jiib xubez. = תביא לחם.
+n m xubez. xalaS? = לחם. זהו?
+r f la2, w 7aliib. jiib 7aliib! = לא, וחלב. תביא חלב!
+n m xubez w 7aliib. maa$i. = לחם וחלב. בסדר.
+r f w mayy! biddi mayy. = ומים! אני רוצה מים.
+n m mayy, Tayyeb. w 2ahwe? = מים, טוב. וקפה?
+r f 'aa, 2ahwe! biddi 2ahwe. = כן, קפה! אני רוצה קפה.
+n m xubez, 7aliib, mayy, w 2ahwe. xalaS? = לחם, חלב, מים וקפה. זהו?
+r f xalaS... la2! jiib kamaan xubez! = זהו... לא! תביא עוד לחם!
+n m kamaan xubez? Tayyeb. = עוד לחם? טוב.
+? מה קורה לרשימה? | היא מתארכת | היא מתקצרת | היא נשכחה בבית
+# +no | umbrella
+~ taksi=מונית
+g סלים בתחנה, ושום דבר לא בא. | leesh mafish indi baaraf waqt mahada
+n m 'aloo! ma fii$ baaS! = הלו! אין אוטובוס!
+r f lee$ ma fii$? = למה אין?
+n m ma ba3raf$! ma fii$ 7ada hoon. = אני לא יודע! אין פה אף אחד.
+r f ma fii$ 7ada? lee$? = אין אף אחד? למה?
+n m ma ba3raf$ lee$! w ma 3indii$ wa2t! = אני לא יודע למה! ואין לי זמן!
+r f Tayyeb, fii taksi? = טוב, יש מונית?
+n m ma fii$ taksi! ma fii$ 'i$i! = אין מונית! אין כלום!
+r f 3indak mayy? = יש לך מים?
+n m 3indi mayy, bas ma 3indii$ wa2t! = יש לי מים, אבל אין לי זמן!
+r f 'istanna. fii baaS ba3d $wayy. = חכה. יש אוטובוס עוד מעט.
+n m 'aa? ma ba3raf$... = כן? אני לא יודע...
+r f kull $i tamaam, 7abiibi. = הכול בסדר, חביבי.
+? מה אין לסלים? | אוטובוס וזמן | מים | טלפון
+# +verbs | shoe
+g רים לא בטוחה איפה לרדת. שוב. | lazem banzil baji badar bashuf bamal
+n f 'aloo, laazem 'anzel hoon? = הלו, אני צריכה לרדת כאן?
+r m la2, mi$ hoon! = לא, לא כאן!
+n f Tayyeb. ween laazem 'anzel? = טוב. איפה אני צריכה לרדת?
+r m ba3d ma7aTTa. = בעוד תחנה.
+n f $uu bti3mal halla2? = מה אתה עושה עכשיו?
+r m ba3mal 2ahwe. = עושה קפה.
+n f tamaam! baaji ba3d $wayy. = מצוין! אני באה עוד מעט.
+r m ba2dar 'aaji halla2. = אני יכול לבוא עכשיו.
+n f bti2dar? ba$uufak hoon! = אתה יכול? נתראה כאן!
+r m ba$uufik! baaji halla2. = נתראה! אני בא עכשיו.
+n f yalla, banzel! = יאללה, אני יורדת!
+r m la2, la2! ba3d ma7aTTa! = לא, לא! בעוד תחנה!
+n f 'aasfe... laazem 'anzel hoon! = סליחה... אני צריכה לרדת כאן!
+? איפה רים יורדת בסוף? | תחנה אחת מוקדם מדי | בתחנה הנכונה | ליד הבית
+# +taxi | wheel
+g יוסף נוהג, והנוסעת מנסה להיזכר בדרך. | yamin shmal dughri waqqef qarib shareaa
+n m duGri? = ישר?
+r f2 'aa, duGri. = כן, ישר.
+n m w halla2? 3alyamiin? = ועכשיו? ימינה?
+r f2 la2, 3a$$maal! = לא, שמאלה!
+n m 3a$$maal, Tayyeb. = שמאלה, טוב.
+r f2 duGri, duGri. i$$aare3 2ariib. = ישר, ישר. הרחוב קרוב.
+n m haada i$$aare3? = זה הרחוב?
+r f2 la2, mi$ haada. 3alyamiin! = לא, לא זה. ימינה!
+n m 3alyamiin? maa$i. 2ariib? = ימינה? בסדר. קרוב?
+r f2 2ariib! wa22ef hoon! = קרוב! עצור כאן!
+n m hoon? = כאן?
+r f2 'aasfe, la2! 3a$$maal! = סליחה, לא! שמאלה!
+n m w halla2? = ועכשיו?
+r f2 halla2 wa22ef! haada i$$aare3! = עכשיו עצור! זה הרחוב!
+? מה הבעיה של הנוסעת? | היא לא זוכרת בדיוק איפה זה | אין לה כסף | היא מפחדת לאחר
+# +street | purse
+g ג'ורג' מנסה למכור. לשניהם חסר משהו קטן. | ghali rkhis frata maftuh tani masari
+r f2 mar7aba! ilma7all maftuu7? = שלום! החנות פתוחה?
+n m maftuu7, tfaDDali! = פתוחה, בבקשה!
+r f2 2addee$ haada? = כמה זה?
+n m xamsiin. = חמישים.
+r f2 Gaali! fii 'i$i rxiiS? = יקר! יש משהו זול?
+n m haada rxiiS. 3i$riin. = זה זול. עשרים.
+r f2 w ittaani? = והשני?
+n m ittaani Gaali $wayy. = השני קצת יקר.
+r f2 Tayyeb, haada. bas ma 3indii$ fraaTa. = טוב, זה. אבל אין לי כסף קטן.
+n m w 'ana ma 3indii$ fraaTa! = וגם לי אין כסף קטן!
+r f2 maftuu7 bukra? = פתוח מחר?
+n m maftuu7! bas jiibi maSaari! = פתוח! רק תביאי כסף!
+r f2 'akiid! ma3i maSaari! = בטח! עם כסף!
+? למה היא לא קונה היום? | לשניהם אין כסף קטן | הכול יקר לה | החנות נסגרת
+# +doctor | cross
+~ 3a$$uGul=לעבודה
+g לחולה כואב הכול, עד שמגיע הפתרון. | hurts raasi batni dahri halqi salamtak
+n m salaamtak! $uu maalak? = תרגיש טוב! מה קרה?
+r m2 raasi biyuuja3ni. = כואב לי הראש.
+n m min 'eemta? = ממתי?
+r m2 min 'imbaare7. w baTni biyuuja3ni. = מאתמול. וכואבת לי הבטן.
+n m kamaan 'i$i? = עוד משהו?
+r m2 Dahri! w 7al2i biyuuja3ni. = הגב! וכואב לי הגרון.
+n m fii 7araara? = יש חום?
+r m2 la2, ma fii$. = לא, אין.
+n m biddak iddawa? = אתה רוצה תרופה?
+r m2 raasi, baTni, Dahri, 7al2i... = הראש, הבטן, הגב, הגרון...
+n m salaamtak! ilyoom bilbeet, mi$ bi$$uGul! = תרגיש טוב! היום בבית, לא בעבודה!
+r m2 bilbeet? $ukran, doktoor! halla2 mnii7! = בבית? תודה, דוקטור! עכשיו אני בסדר!
+? מה ריפא אותו? | יום בבית | התרופה | כוס מים
+## שעת ערב בקו 3. לכולם חסר משהו. | biddi lazem mafish leesh waqqef indi
+grocery m 'aloo! biddik xubez? = הלו! את רוצה לחם?
+no m2 ma fii$ wa2t! lee$ mi$ duGri? = אין זמן! למה לא ישר?
+verbs f laazem 'anzel hoon! wa22ef! = אני צריכה לרדת כאן! עצור!
+street m hoon? ilma7all jamb ilma7aTTa! = כאן? החנות ליד התחנה!
+doctor m2 'ana doktoor. miin ta3baan? = אני רופא. מי עייף?
+no m2 'ana! biddi taksi! = אני! אני רוצה מונית!
+taxi m taksi? 'ana 3indi taksi! = מונית? לי יש מונית!
+no m2 3indak? ween? = יש לך? איפה?
+taxi m bilbeet. = בבית.
+no m2 lee$ bilbeet?! = למה בבית?!
+taxi m ma fii$ $uGul ilyoom. = אין עבודה היום.
+doctor m2 biddak mayy? = אתה רוצה מים?
+no m2 $ukran, doktoor. = תודה, דוקטור.
+verbs f wa22ef, law sama7t! laazem 'anzel! = עצור, בבקשה! אני צריכה לרדת!
+grocery m 'aloo? lee$ ma fii$ 7ada bilbeet? = הלו? למה אין אף אחד בבית?
+? למה המונית של יוסף לא עוזרת לסלים? | היא בבית | היא יקרה | אין בה מקום

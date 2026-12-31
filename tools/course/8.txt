@@ -1,0 +1,158 @@
+= 8
+# jordan | קו לעמאן | קצת אחרת, והרבה אותו דבר | לית' | m | mustache | dark | 2 | sage | מגיע מעמאן, ויש לו מילה משלו ל"עכשיו". | אמר "הסא" שש פעמים, והתכוון ל"עוד מעט". | stamp
+- hassa: hassa=עכשיו (ירדן) | גם בחלק מהכפרים אצלנו. בעיר: {halla2}.
+- gal: gaal=אמר (ירדן); gaalat=אמרה (ירדן) | ה־ק של הערים היא עצירה: {2aal}. בירדן שומעים הרבה ג.
+- shlonak: $loonak=מה שלומך (לגבר); $loonik=מה שלומך (לאישה) | מילולית: "מה הצבע שלך?" נפוץ בירדן ובסוריה.
+- wein: weenkum=איפה אתם | 
+- gahwe: gahwe=קפה (ירדן) | אצלנו בעיר: {2ahwe}.
+- zain: zeena=טובה, בסדר; zeen=טוב, בסדר | בדואי וירדני. אצלנו: {mnii7}.
+- agul: baguul=אני אומר (ירדן) | 
+- galb: galbi=ליבי, יקירי (ירדן) | 
+- abshir: 'ab$er=בשמחה, יהיה בסדר (לגבר); 'ab$ri=בשמחה, יהיה בסדר (לאישה) | תשובה לבקשה. אותו שורש כמו "בשורה".
+- hala: hala=היי, ברוך הבא | 
+s m $loonak? = מה שלומך?
+s f zeena, il7amdilla. = טוב, תודה לאל.
+s m gahwe hassa? = קפה עכשיו?
+s f gaal 'inno jaay. = הוא אמר שהוא בא.
+s m 'ab$ri! = בשמחה!
+c הסא | שיחה עם עמאן. מתי הוא מגיע?
+r f hala! ween 'inta hassa? = היי! איפה אתה עכשיו?
+n m hassa jaay. = עכשיו אני בא.
+r f biddak gahwe? = אתה רוצה קפה?
+n m gahwe? 'ab$ri! = קפה? בשמחה!
+r f 'eemta hassa? = מתי זה עכשיו?
+n m bukra. = מחר.
+? מתי הוא מגיע? | מחר | עכשיו | בעוד שעה
+g לית' אומר "עכשיו". תלוי איזה. | hassa gahwe gal shlonak abshir zain
+r f $loonak? = מה שלומך?
+n m zeen! $loonik 'inti? = טוב! ומה שלומך?
+r f zeena. ween saami hassa? = טוב. איפה סאמי עכשיו?
+n m gaal 'inno jaay hassa. = הוא אמר שהוא בא עכשיו.
+r f gaal hassa? = הוא אמר עכשיו?
+n m 'aa. biddik gahwe? = כן. את רוצה קפה?
+r f 'ab$er! = בשמחה!
+n m gahwe hassa? 'ab$ri! = קפה עכשיו? בשמחה!
+? מה הם יעשו עד שסאמי יבוא? | ישתו קפה | ייסעו הביתה | יתקשרו אליו
+# lebanon | קו לביירות | קצת צרפתית, הרבה סטייל | ריטא | f | long | light | 1 | clay | אומרת בונז'ור ומתכוונת לזה. | בונז'ור, מרסי, ביי. ובאמצע הכול בערבית. | sunglasses
+- hayda: haydi=זאת (לבנון); hayda=זה (לבנון) | אצלנו: {haada}.
+- merci: mersi=תודה (לבנון) | כן, מצרפתית. גם {$ukran} עובד.
+- bonjour: bonjuur=בוקר טוב (לבנון) | 
+- shu_fi: $uu fii=מה קורה | 
+- ktir2: ktiir 7ilu=מאוד יפה | 
+- ma_bidde: ma baddi=אני לא רוצה (לבנון); baddi=אני רוצה (לבנון) | אצלנו: {biddi}.
+- lek: leeki=תראי; leek=תראה | 
+- tuqburni: tu2burni=את כל חיי | מילולית: "שתקבור אותי". אהבה גדולה, לבנון וסוריה.
+- khallina2: xalaS ba2a=נו, די כבר | 
+- mbala: mbala=דווקא כן | התשובה למי שאמר "לא".
+- niyyalak: niyyaalak=אשריך (לגבר); niyyaalik=אשרייך (לאישה) | 
+s f bonjuur! kiifak? = בוקר טוב! מה שלומך?
+s m $uu hayda? = מה זה?
+s f baddi 2ahwe, mersi. = אני רוצה קפה, תודה.
+s m leeki, $uu 7ilu! = תראי, איזה יפה!
+s f mbala, jaaye! = דווקא כן, אני באה!
+c בונז'ור | חברה מביירות על הקו.
+r f2 bonjuur! $uu fii? = בוקר טוב! מה קורה?
+n f baddi 2ahwe! = אני רוצה קפה!
+r f2 haydi 2ahwe? = זה קפה?
+n f hayda? la2, hayda $aay. = זה? לא, זה תה.
+r f2 mersi, ma baddi $aay. = תודה, אני לא רוצה תה.
+n f mbala! ktiir 7ilu! = דווקא כן! מאוד יפה!
+? מה היה בכוס? | תה | קפה | מים
+g ריטא בחנות, ושום דבר לא מספיק יפה. | hayda merci lek ma_bidde mbala bonjour
+r m bonjuur! = בוקר טוב!
+n f bonjuur! baddi hayda. = בוקר טוב! אני רוצה את זה.
+r m hayda? leeki, hayda 'arxaS. = זה? תראי, זה יותר זול.
+n f ma baddi 'arxaS! mersi. = אני לא רוצה יותר זול! תודה.
+r m leeki, fii 'azra2. = תראי, יש כחול.
+n f ma ba3raf$... = לא יודעת...
+r m ya3ni la2? = כלומר, לא?
+n f mbala, mbala! mersi! = דווקא כן, דווקא כן! תודה!
+? מה היא רצתה? | את היקר יותר | את הזול יותר | רק להסתכל
+# syria | קו לדמשק | רך, מנומס, ומתנגן | אבו עומר | m | beard | grey | 0 | cream | מדבר בנחת, גם כשהרכבת ממהרת. | אמר "על עיני" כל כך יפה, שאי אפשר היה לסרב. | jasmine
+- ala_ayni: 3ala 3eeni=בשמחה, על עיני | גם: {3ala raasi}. כך עונים לבקשה.
+- ee: 'ee=כן (סוריה, לבנון) | אצלנו: {'aa}.
+- lak: lak=תשמע, אהה (סוריה) | מילת קריאה, בין חברים.
+- shaku: $uu 2iSSa=מה הסיפור | 
+- hada2: haad=זה (סוריה) | 
+- heek2: heek $i=משהו כזה | 
+- mu: muu=לא (סוריה) | אצלנו: {mi$}. {muu heek?} לא ככה?
+- aiwa: 'eewa=כן, בדיוק | 
+- tikram: tikrami=בכבוד (לאישה); tikram=בכבוד (לגבר) | תשובה ל"תודה" או לבקשה.
+- ahlein: 'ahleen=אהלן אהלן | "פעמיים אהלן". תשובה ל{'ahlan}.
+- btaaref: bta3ref=אתה יודע; bta3rfi=את יודעת | 
+s m 'ahleen! tfaDDali. = אהלן אהלן! בבקשה.
+s f 'ee, haad. = כן, זה.
+s m tikrami! = בכבוד!
+s f $uu 2iSSa? = מה הסיפור?
+s m muu heek? = לא ככה?
+s f 3ala 3eeni! = בשמחה!
+c על עיני | לקוחה מבקשת ממנו משהו קטן.
+r f 'ahlan! = אהלן!
+n m 'ahleen! tfaDDali. = אהלן אהלן! בבקשה.
+r f biddi haad, law sama7t. = אני רוצה את זה, בבקשה.
+n m 3ala 3eeni! = בשמחה!
+r f $ukran! = תודה!
+n m tikrami! muu biddik kamaan? = בכבוד! לא רוצה עוד?
+r f 'ee, haad kamaan. = כן, גם את זה.
+? כמה דברים היא לקחה? | שניים | אחד | כלום
+g אבו עומר מנומס מדי בשביל להגיד "לא". | ee mu hada2 ala_ayni tikram shaku
+r f $uu 2iSSa? = מה הסיפור?
+n m haad muu tamaam. = זה לא בסדר.
+r f muu tamaam? = לא בסדר?
+n m 'ee, haad xarbaan. = כן, זה מקולקל.
+r f 'ee? fii 7all? = כן? יש פתרון?
+n m 3ala 3eeni! = בשמחה!
+r f $ukran! = תודה!
+n m tikrami! = בכבוד!
+r f w haad? $uu 2iSSa? = וזה? מה הסיפור?
+n m 3ala 3eeni, tikrami! = בשמחה, בכבוד!
+? מה היא ביקשה? | לתקן משהו מקולקל | לקנות משהו | להחליף מידה
+# egypt | קו לקהיר | מהסרטים, ישר לאוזן | מדיחה | f | scarf:#d8b46a | dark | 3 | dark | מדברת כמו בסרט, ובעצם פשוט ככה. | שאלה "איזאייכ" וחיכתה באמת לתשובה. | film
+- izzayyak: 'izzayyak=מה שלומך (לגבר, מצרים); 'izzayyik=מה שלומך (לאישה, מצרים) | 
+- eh: 'eeh=מה (מצרים) | בא בסוף: {$uu haada} אצלנו, {'eeh da} במצרים.
+- da: di=זאת (מצרים); da=זה (מצרים) | 
+- ayez: 3ayza=רוצה (אישה, מצרים); 3ayez=רוצה (גבר, מצרים) | 
+- dilwaqti: dilwa2ti=עכשיו (מצרים) | 
+- kwayyes: kwayyesa=טובה, בסדר (מצרים); kwayyes=טוב, בסדר (מצרים) | 
+- awi: 'awi=מאוד (מצרים) | 
+- fin: feen=איפה (מצרים) | 
+- mish2: mi$ 3aaref=לא יודע (מצרים); mi$ 3arfa=לא יודעת (מצרים) | 
+- gamil: gamiila=יפה (מצרים, אישה); gamiil=יפה (מצרים, גבר) | הג' של כולם היא ג במצרים.
+- bass2: bass kida=זהו, זה הכול | 
+- ezay: 'izzaay=איך (מצרים) | 
+s f 'izzayyak? = מה שלומך?
+s m kwayyes 'awi! = טוב מאוד!
+s f 'eeh da? = מה זה?
+s m 3ayez 2ahwe. = אני רוצה קפה.
+s f feen ilma7aTTa? = איפה התחנה?
+s m bass kida. = זה הכול.
+c איזאייכ | שיחה עם קרובה בקהיר.
+r f2 'izzayyik? = מה שלומך?
+n f kwayyesa 'awi! w 'inti? = טוב מאוד! ואת?
+r f2 kwayyesa. feen 'inti? = טוב. איפה את?
+n f bil2aTr! 'eeh da?! = ברכבת! מה זה?!
+~ bil2aTr=ברכבת
+r f2 'eeh? = מה?
+n f gamiila 'awi, ilma7aTTa! = יפה מאוד, התחנה!
+? מה כל כך יפה? | התחנה | הרכבת | קהיר
+g מדיחה מגיעה לתחנה האחרונה. | izzayyak eh da ayez dilwaqti kwayyes
+r m 'izzayyik? = מה שלומך?
+n f kwayyesa! 'izzayyak? = טוב! ומה שלומך?
+r m kwayyes. 'eeh da? = טוב. מה זה?
+n f da? 'eeh... mi$ 3arfa. = זה? מה... לא יודעת.
+r m 3ayza 2ahwe dilwa2ti? = את רוצה קפה עכשיו?
+n f 3ayza! dilwa2ti! = רוצה! עכשיו!
+r m w da? = וזה?
+n f da? la2, bass kida. = זה? לא, זה הכול.
+? מה היא רוצה עכשיו? | קפה | לדעת מה זה | ללכת
+## התחנה האחרונה. ארבעה ניבים בשולחן אחד, וקפה. | hassa hayda ee dilwaqti gahwe ayez
+jordan m hala! gahwe hassa? = היי! קפה עכשיו?
+lebanon f haydi 2ahwe? mersi! = זה קפה? תודה!
+egypt f 3ayza 2ahwe dilwa2ti! = אני רוצה קפה עכשיו!
+syria m2 'ee, 3ala 3eeni! = כן, בשמחה!
+jordan m gahwe bala sukkar! = קפה בלי סוכר!
+lebanon f haydi bala sukkar? = זה בלי סוכר?
+syria m2 'ee, tfaDDali. = כן, בבקשה.
+egypt f dilwa2ti 3ayza sukkar! = עכשיו אני רוצה סוכר!
+jordan m hassa? tfaDDali! = עכשיו? בבקשה!
+? מה חסר לקפה של מדיחה? | סוכר | חלב | כוס

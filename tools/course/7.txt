@@ -1,0 +1,263 @@
+= 7
+# slang | איזה קטע | המילים של החברים | טוני | m | curly | brown | 0 | dark | מספר סיפור, ובינתיים לא קרה כלום. | לא קרה כלום. וזה היה מטורף. | phone
+- khayyi: xayyi=אחי | בין חברים. עם זרים עדיף בלי.
+- bijannen: bijannen=משגע, מהמם; bitjannen=משגעת, מהממת | על אוכל, מקום, שיר. אותו שורש כמו {majnuun}.
+- anjad: 3anjadd=ברצינות, באמת | 
+- fhimt: fhimit=הבנתי; fhimti=הבנת (לאישה) | 
+- nruh: nruu7=נלך | 
+- ala_rasi: 3ala raasi=בשמחה, על הראש שלי | תשובה חמה לבקשה.
+- mashallah: maa$aalla=איזה יופי, בלי עין הרע | אומרים כשמפרגנים.
+- wala_ishi: wala 'i$i=שום דבר | 
+- fikra: fikra=רעיון, מושג | {ma 3indii$ fikra}: אין לי מושג.
+- hek: heek=ככה | 
+- shu_yani: $uu ya3ni=אז מה? מה זאת אומרת | 
+- tsalla: btitsalla=משתעשע, מעביר זמן; batsalla=אני מעביר זמן | 
+s m xayyi, haada bijannen! = אחי, זה מהמם!
+s f 3anjadd? = ברצינות?
+s m fhimit, xalaS. = הבנתי, מספיק.
+s f ma 3indii$ fikra. = אין לי מושג.
+s m yalla nruu7. = יאללה נלך.
+s f maa$aalla, $uu 7ilu! = בלי עין הרע, איזה יופי!
+s m 3ala raasi! = בשמחה!
+c לא תאמיני | הוא מתקשר כדי לספר מה קרה.
+n m 'isma3i, $uu Saar! = תשמעי מה קרה!
+r f $uu Saar? = מה קרה?
+n m wala 'i$i! = שום דבר!
+r f 3anjadd? = ברצינות?
+n m bas ilbaaS bijannen! = אבל האוטובוס מהמם!
+r f $uu ya3ni, bijannen? = מה זאת אומרת, מהמם?
+n m heek! fii $ubbaak! = ככה! יש חלון!
+? מה קרה לטוני? | שום דבר | פגש חבר | האוטובוס התקלקל
+g טוני מסביר רעיון. החבר שלו מנסה להבין. | khayyi fikra anjad fhimt hek wala_ishi
+n m xayyi! 3indi fikra! = אחי! יש לי רעיון!
+r m2 3anjadd? $uu ilmawDuu3? = ברצינות? מה הנושא?
+n m fikra bitjannen! fhimit? = רעיון מהמם! הבנת?
+r m2 la2! $uu fhimit? wala 'i$i! = לא! מה הבנתי? שום דבר!
+n m heek, w ba3deen heek! = ככה, ואחר כך ככה!
+r m2 heek? 3anjadd? = ככה? ברצינות?
+n m 'aa, xayyi! fhimit? = כן, אחי! הבנת?
+r m2 fhimit... wala 'i$i. = הבנתי... שום דבר.
+n m Tayyeb. fii 2ahwe? = טוב. יש קפה?
+r m2 haada fhimit! = את זה הבנתי!
+? מה החבר הבין מהרעיון? | שום דבר, רק את הקפה | הכול | שצריך לחזור מחר
+# gossip | אל תספרי לאף אחד | סודות, שמועות, ומי אמר למי | רולא | f | long | dark | 1 | clay | לוחשת, וכל הקרון שומע. | הסוד היה שלה. עכשיו הוא של כולנו. | lock
+- simti: smi3t=שמעתי; smi3ti=שמעת (לאישה) | 
+- sirr: sirr=סוד; issirr=הסוד | 
+- la_thki: la ti7ki=אל תספרי | 
+~ la=ל־
+- biqul: bi2uul=הוא אומר; bi2uulu=אומרים | 
+- *habb: 7abbat=התאהבה, אהבה; 7abb=אהב | 
+- tarak: tarak=עזב | 
+- *tzawwaj: tjawwazat=התחתנה; tjawwaz=התחתן | 
+- naas: naas=אנשים; innaas=האנשים | 
+- kizib: kizib=שקר | כמו "כזב" בעברית.
+- saddeq: baSadde2=מאמין/ה; ma baSadde2$=לא מאמין/ה | 
+- min_qal: miin 2aal=מי אמר | 
+- *ghariba: Gariibe=מוזרה; Gariib=מוזר | 
+s f smi3t 'i$i. = שמעתי משהו.
+s f la ti7ki la 7ada! = אל תספרי לאף אחד!
+s m miin 2aal? = מי אמר?
+s f innaas 7akat. = אנשים דיברו.
+s m ma baSadde2$! = לא מאמין!
+s f 3anjadd, tjawwazat! = ברצינות, היא התחתנה!
+s m haada kizib. = זה שקר.
+c בינינו | היא יודעת משהו, וממש קשה לה.
+n f smi3ti? = שמעת?
+r f2 la2, $uu? = לא, מה?
+n f la ti7ki la 7ada. = אל תספרי לאף אחד.
+r f2 'akiid. $uu issirr? = בטח. מה הסוד?
+n f daana tjawwazat! = דנה התחתנה!
+r f2 3anjadd? miin 2aal? = ברצינות? מי אמר?
+n f daana. = דנה.
+? מי סיפר לרולא? | דנה עצמה | השכנים | אף אחד
+g רולא מספרת סוד לשנייה. השנייה כבר יודעת. | sirr simti min_qal tzawwaj saddeq naas
+n f smi3ti issirr? = שמעת את הסוד?
+r f2 smi3t. innaas 7akat. = שמעתי. אנשים דיברו.
+n f innaas? haada sirr! = אנשים? זה סוד!
+r f2 miin 2aal? = מי אמר?
+n f 'ana. bas haada sirr! = אני. אבל זה סוד!
+r f2 saami tjawwaz, Sa77? = סאמי התחתן, נכון?
+n f tjawwaz?! ma baSadde2$! = התחתן?! לא מאמינה!
+r f2 mi$ haada issirr? = לא זה הסוד?
+n f la2! miin 2aal? = לא! מי אמר?
+r f2 smi3t... baSadde2 innaas. = שמעתי... אני מאמינה לאנשים.
+? מי גילה כאן סוד חדש? | רולא | החברה שלה | סאמי
+# deal | תוריד לי קצת | להתמקח בכבוד | אבו נביל | m | beard | white | 3 | white | המחיר סופי. בערך. | התחיל בחמישים, סיים בארבעים, וכולם מרוצים. | tag
+- si3r: si3er=מחיר; issi3er=המחיר | 
+- akher: 'aaxer si3er=מחיר אחרון | 
+- nazzel: nazzil=תוריד; nazzli=תורידי | 
+- khasm: xaSem=הנחה | 
+- khsara: xSaara=חבל, הפסד | 
+- badfa: badfa3=אני משלם/ת | 
+- btistahel: btistaahel=שווה את זה | גם על אדם: מגיע לך.
+- nuss2: nuSS=חצי | 
+- *khafif: xafiife=קלה; xafiif=קל | 
+- *thqil: t2iile=כבדה; t2iil=כבד | 
+- ittafaqna: ttafa2na=סגרנו, הסכמנו | 
+- quality: naww3iyye=איכות | 
+s f 2addee$ 'aaxer si3er? = מה המחיר האחרון?
+s m haada 'aaxer si3er. = זה המחיר האחרון.
+s f nazzil $wayy! = תוריד קצת!
+s m btistaahel. = זה שווה את זה.
+s f fii xaSem? = יש הנחה?
+s m ttafa2na! = סגרנו!
+s f sittiin? Gaali! = שישים? יקר!
+~ sittiin=שישים
+s f xSaara. = חבל.
+c מחיר אחרון | היא בדוכן שלו, ואף אחד לא ממהר.
+r f 2addee$ haada? = כמה זה?
+n m xamsiin. 'aaxer si3er. = חמישים. מחיר אחרון.
+r f nazzil $wayy. = תוריד קצת.
+n m la2. haada 'aaxer si3er. = לא. זה מחיר אחרון.
+r f Tayyeb, xSaara. ma3issalaame. = טוב, חבל. להתראות.
+n m 'istanni! 'arb3iin! = חכי! ארבעים!
+r f ttafa2na! = סגרנו!
+? כמה שילמה בסוף? | ארבעים | חמישים | עשרים
+g אבו נביל מתמקח. בעיקר עם עצמו. | si3r nazzel khasm btistahel khsara badfa
+r f $uu issi3er? = מה המחיר?
+n m sittiin. btistaahel! = שישים. שווה את זה!
+r f nazzil $wayy! = תוריד קצת!
+n m xSaara! = חבל!
+r f badfa3 sittiin? la2! fii xaSem? = לשלם שישים? לא! יש הנחה?
+n m xaSem? ... 'arb3iin w xamse. = הנחה? ארבעים וחמש.
+r f kamaan. nazzil kamaan. = עוד. תוריד עוד.
+n m btistaahel, walla! 'aaxer si3er! = שווה את זה, באמת! מחיר אחרון!
+r f xSaara, 3indi bas 'arb3iin. = חבל, יש לי רק ארבעים.
+n m 'arb3iin... issi3er bijannen! = ארבעים... מחיר מהמם!
+r f badfa3 'arb3iin! = אני משלמת ארבעים!
+? מאיזה מחיר התחילו? | שישים | חמישים | ארבעים
+# drama | טעות במספר | מריבה, סליחה, ושלום | ג'מילה | f | bun | grey | 2 | dark | רבה עם מישהו בטלפון. | צעקה, סלחה, והתברר שזה מספר לא נכון. | tissue
+- la_tizal: la tiz3al=אל תיעלב; la tiz3ali=אל תיעלבי | 
+- *ghaltan: GalTaane=טועה (אישה); GalTaan=טועה (גבר) | מ{GalaT}, טעות.
+- bikaffi: bikaffi=מספיק | 
+- la_tsarrekh: la tSarrex=אל תצעק; la tSarrxi=אל תצעקי | 
+- haqqak: ma3ak 7a22=אתה צודק; ma3ik 7a22=את צודקת | 
+- samehni: saam7iini=תסלחי לי; saami7ni=תסלח לי | כמו "סליחה" חזקה יותר מ{'aasfe}.
+- qasdi: 2aSdi=הכוונה שלי; 2aSdik=הכוונה שלך (לאישה) | {mi$ 2aSdi}: לא התכוונתי.
+- mustahil: musta7iil=אי אפשר, לא ייתכן | 
+- daiman: daayman=תמיד | דומה ל"דיימא" בארמית.
+- wala_marra: wala marra=אף פעם | 
+- salhna: tSaala7na=השלמנו | 
+- ghalat2: ra2em GalaT=מספר לא נכון | 
+s f bikaffi! = מספיק!
+s m ma3ik 7a22, saam7iini. = את צודקת, תסלחי לי.
+s f 'inta daayman mit'axxer! = אתה תמיד מאחר!
+s m mi$ 2aSdi. = לא התכוונתי.
+s f la tSarrex! = אל תצעק!
+s m wala marra! = אף פעם!
+s f tSaala7na. = השלמנו.
+c מי מדבר? | היא כועסת כבר דקה שלמה.
+n f 'inta daayman mit'axxer! bikaffi! = אתה תמיד מאחר! מספיק!
+r m saam7iini, bas... = תסלחי לי, אבל...
+n f la tSarrex! = אל תצעק!
+r m mi$ 2aSdi. = לא התכוונתי.
+n f ma3ak 7a22. Tayyeb, tSaala7na. = אתה צודק. טוב, השלמנו.
+r m miin 'inti? = מי את?
+n f 'aa... ra2em GalaT! = אה... מספר לא נכון!
+? עם מי ג'מילה רבה? | עם מישהו שלא מכירה | עם אח שלה | עם הבוס
+g ג'מילה מתקשרת להתנצל. גם זה לא הולך. | bikaffi samehni daiman haqqak qasdi wala_marra
+n f 'aloo, saami7ni. ma3ak 7a22. = הלו, תסלח לי. אתה צודק.
+r m 'aa? miin 'inti? = כן? מי את?
+n f mi$ 2aSdi, walla! = לא התכוונתי, באמת!
+r m mi$ 2aSdik? miin 'inti? = לא התכוונת? מי את?
+n f 'inta daayman ma3ak 7a22! bikaffi! = אתה תמיד צודק! מספיק!
+r m wala marra 7ada 2aal heek! = אף פעם לא אמרו לי ככה!
+n f saami7ni, xalaS? = תסלח לי, זהו?
+r m Tayyeb. bikaffi. = טוב. מספיק.
+n f daayman laTiif. = תמיד נחמד.
+r m ma7ada 2aal heek, wala marra! = אף אחד לא אמר ככה, אף פעם!
+? מה הוא שמע בפעם הראשונה? | שהוא תמיד צודק | שהוא מאחר | שהוא צועק
+# work2 | מחפש עבודה | ראיון, ניסיון, ומתי מתחילים | יזן | m | glasses | black | 0 | white | חולצה מגוהצת. מכנס פחות. | הגיע לראיון ביום הנכון. בבניין הלא נכון. | badge
+- muqabale: mu2aabale=ראיון; ilmu2aabale=הראיון | 
+- khibra: xibra=ניסיון | 
+- shirke: $irke=חברה (עסק); i$$irke=החברה | 
+- balash: baballe$=אני מתחיל/ה; bitballe$=אתה מתחיל | 
+- taallamt: t3allamt=למדתי; t3allamti=למדת (לאישה) | 
+- lugha: luGa=שפה | 
+- ibri: 3ibraani=עברית | 
+- jaamaa: jaam3a=אוניברסיטה; bijjaam3a=באוניברסיטה | 
+- *shater: $aaTra=חרוצה, מוכשרת; $aaTer=חרוץ, מוכשר | גם לילדים: כל הכבוד.
+- suaal: su2aal=שאלה | שורש שאל, כמו בעברית.
+- jawab: jawaab=תשובה | 
+- binaye: binaaye=בניין; ilbinaaye=הבניין | 
+s m 3indi mu2aabale bukra. = יש לי ראיון מחר.
+s f 3indak xibra? = יש לך ניסיון?
+s m t3allamt bijjaam3a. = למדתי באוניברסיטה.
+s f 'eemta bitballe$? = מתי אתה מתחיל?
+s m 3indi su2aal. = יש לי שאלה.
+s f 'inta $aaTer! = אתה מוכשר!
+s m ma ba3raf$ iljawaab. = אני לא יודע את התשובה.
+~ iljawaab=התשובה
+c בהצלחה | היא מתקשרת אחרי הראיון.
+r f kiif ilmu2aabale? = איך היה הראיון?
+n m mnii7a. bas fii mu$kile. = טוב. אבל יש בעיה.
+r f $uu? ma 3indak xibra? = מה? אין לך ניסיון?
+~ ma 3indak=אין לך
+n m la2. ilbinaaye GalaT. = לא. הבניין לא נכון.
+r f w $uu 2aalu? = ומה הם אמרו?
+~ 2aalu=הם אמרו
+n m 2aalu: bitballe$ bukra! = אמרו: אתה מתחיל מחר!
+? מה הבעיה של יזן? | התקבל לעבודה בבניין הלא נכון | אין לו ניסיון | איחר לראיון
+g ראיון קצר ברכבת. | khibra suaal lugha shater taallamt balash
+r f 3indi su2aal. 3indak xibra? = יש לי שאלה. יש לך ניסיון?
+n m xibra... t3allamt bijjaam3a. = ניסיון... למדתי באוניברסיטה.
+r f $uu t3allamt? = מה למדת?
+n m luGa. = שפה.
+r f $uu, 3arabi? = מה, ערבית?
+n m luGa! 3ibraani. w su2aal: 'eemta baballe$? = שפה! עברית. ושאלה: מתי אני מתחיל?
+r f $aaTer! bas ma fii$ xibra. = מוכשר! אבל אין ניסיון.
+n m baballe$ bukra! = אני מתחיל מחר!
+r f 'inta $aaTer, ya3ni... Tayyeb. = אתה מוכשר, כלומר... טוב.
+? מה היא שאלה קודם? | אם יש לו ניסיון | מתי הוא מתחיל | בן כמה הוא
+# party | מהר, מהר | חמישה אנשים בטלפון אחד | הנא | f | curly | light | 3 | sage | מתאמת מסיבה עם כולם, באותה שיחה. | כולם באים. אף אחד לא מביא כיסאות. | balloon
+- kullna: kullna=כולנו; kullkum=כולכם | 
+- bijibu: bijiibu=הם מביאים; bijiib=הוא מביא | 
+- yalla2: yalla nim$i=יאללה, זזנו | 
+- min_shan: min$aan=בשביל | 
+- *mustajel: mista3jle=ממהרת; mista3jel=ממהר | 
+- sur3a: bisur3a=מהר | 
+- ijmaa: nitjamma3=ניפגש, נתאסף | 
+- sawt: Soot=קול; iSSoot=הקול | 
+- mzbut: mazbuuT=נכון, בדיוק ככה | כשמזמינים קפה: בינוני סוכר.
+- *mistanni: mistanniyye=מחכה (אישה); mistanni=מחכה (גבר) | 
+- naqes: naa2eS=חסר | 
+- door: door=תור; doori=התור שלי | כמו "תור", עם ד.
+s f kullna hoon! = כולנו כאן!
+s m bisur3a, mista3jel! = מהר, אני ממהר!
+s f miin bijiib mayy? = מי מביא מים?
+s m min$aan 'uxti. = בשביל אחותי.
+s f doori halla2. = התור שלי עכשיו.
+s m $uu naa2eS? = מה חסר?
+s f mistanniyye barra. = אני מחכה בחוץ.
+c מי מביא מה? | היא מנסה לסגור הכול לפני התחנה הבאה.
+n f kullkum jaayiin? = כולכם באים?
+r m kullna! = כולנו!
+n f w miin bijiib il'akel? = ומי מביא את האוכל?
+r m saami bijiib. = סאמי מביא.
+n f mazbuuT. w $uu naa2eS? = נכון. ומה חסר?
+r m wala 'i$i. = שום דבר.
+n f kursi! naa2eS kursi! = כיסא! חסר כיסא!
+? מה חסר? | כיסא | אוכל | מים
+g הנא מארגנת מסיבה, ומישהו כל הזמן ממהר. | kullna bijibu sur3a mustajel naqes min_shan
+n f kullkum jaayiin? bisur3a! miin bijiib mayy? = כולכם באים? מהר! מי מביא מים?
+r m saami bijiib. 'ana mista3jel! = סאמי מביא. אני ממהר!
+n f w 'ana mista3jle! $uu naa2eS? = גם אני ממהרת! מה חסר?
+r m naa2eS salaTa. = חסר סלט.
+n f min$aan miin? = בשביל מי?
+r m min$aan kullna! = בשביל כולנו!
+n f Tayyeb. w 2ahwe, min$aan miin? = טוב. וקפה, בשביל מי?
+r m bisur3a, daana, 'ana mista3jel! = מהר, דנה, אני ממהר!
+n f 'ana mi$ daana! = אני לא דנה!
+? למה הוא טעה? | קרא לה דנה | שכח את הסלט | איחר למסיבה
+## כל הרכבת מדברת בבת אחת. ואת מבינה. | anjad khayyi hek bikaffi kullna si3r
+slang m xayyi! 3anjadd? = אחי! ברצינות?
+gossip f 3anjadd! smi3t issirr! = ברצינות! שמעתי את הסוד!
+deal m2 issi3er 'arb3iin! = המחיר ארבעים!
+drama f bikaffi! kullna hoon! = מספיק! כולנו כאן!
+party f kullna hoon! = כולנו כאן!
+work2 m 'ana mi$ hoon. ilbinaaye GalaT. = אני לא כאן. הבניין לא נכון.
+slang m heek, xayyi! = ככה, אחי!
+gossip f heek 2aalat daana. = ככה דנה אמרה.
+deal m2 issi3er? halla2 3i$riin! = המחיר? עכשיו עשרים!
+drama f bikaffi, ttafa2na! = מספיק, סגרנו!
+? על מה כולם הסכימו בסוף? | על המחיר | על הסוד | על הבניין

@@ -1,0 +1,285 @@
+= 5
+# story | ואז קרה משהו | פתאום, בסוף, ומה היה קודם | ויסאם | m | curly | black | 2 | sage | מתחיל סיפור ולא ברור איך ייגמר. | פתאום, ואז, ובסוף: הארנק היה בכיס. | wallet
+- marra: marra=פעם; hal marra=הפעם | 
+- fajaa: faj'a=פתאום | 
+- bilaxer: bil'aaxer=בסוף | דומה ל"אחר" בעברית.
+- awwal: 'awwal $i=קודם כול | 
+- lamma: lamma=כש־, כאשר | 
+- abel: 2abel ma=לפני ש־ | 
+- fakkart: fakkart=חשבתי; fakkarti=חשבת (לאישה) | 
+- *laqa: la2at=מצאה; la2a=מצא | 
+- laqeet: la2eet=מצאתי; la2eeti=מצאת (לאישה) | 
+- dayyaat: Dayya3t=איבדתי; Dayya3ti=איבדת (לאישה) | 
+- jizdan: jizdaan=ארנק; jizdaani=הארנק שלי; iljizdaan=הארנק | 
+- jeebe: jeebe=כיס; bijeebti=בכיס שלי | 
+s m faj'a ilbaaS wa22af. = פתאום האוטובוס עצר.
+s f lamma ru7t 3assuu2, $uft Saa7ibti. = כשהלכתי לשוק, ראיתי את חברה שלי.
+s m Dayya3t jizdaani! = איבדתי את הארנק שלי!
+s f 'awwal $i, ru7t 3albeet. = קודם כול, הלכתי הביתה.
+s m bil'aaxer la2eet iljizdaan. = בסוף מצאתי את הארנק.
+s f fakkart 'inno 'inta bilbeet. = חשבתי שאתה בבית.
+s m marra nimt bilbaaS. = פעם נרדמתי באוטובוס.
+~ wa22af=עצר
+c פעם, באוטובוס | הוא מספר לחברה מה קרה לו.
+n m 'isma3i, marra kunt bilbaaS. = תשמעי, פעם הייתי באוטובוס.
+r f w $uu Saar? = ומה קרה?
+n m faj'a, ma fii$ jizdaan! = פתאום, אין ארנק!
+r f Dayya3t iljizdaan? = איבדת את הארנק?
+n m fakkart 'inno Dayya3t iljizdaan. = חשבתי שאיבדתי את הארנק.
+r f w bil'aaxer? = ובסוף?
+n m bil'aaxer la2eet iljizdaan bijeebti! = בסוף מצאתי את הארנק בכיס שלי!
+? איפה היה הארנק? | בכיס שלו | באוטובוס | בבית
+g ויסאם מספר את הסיפור שוב, והפעם יש בו עוד פרטים. | marra fajaa jizdan laqeet bilaxer lamma
+n m marra, lamma kunt bissuu2... = פעם, כשהייתי בשוק...
+r f bissuu2? mi$ bilbaaS? = בשוק? לא באוטובוס?
+n m bilbaaS, lamma rji3t. faj'a, ween jizdaani? = באוטובוס, כשחזרתי. פתאום, איפה הארנק שלי?
+r f faj'a? w $uu 3milt? = פתאום? ומה עשית?
+n m ma fii$ 'i$i! = אין כלום!
+r f w bil'aaxer? = ובסוף?
+n m 'isma3i! bil'aaxer 'ajat Saa7ibti, w 2aalat: ween iljizdaan? = תשמעי! בסוף באה חברה שלי, ואמרה: איפה הארנק?
+r f w ween la2eet iljizdaan? = ואיפה מצאת את הארנק?
+n m bijeebti. = בכיס שלי.
+r f kamaan marra? = עוד פעם?
+n m la2eet jizdaani, xalaS! = מצאתי את הארנק שלי, זהו!
+? איפה היה הארנק הפעם? | שוב בכיס | בשוק | אצל החברה
+# who2 | איך הוא נראה? | גבוה, נמוך, מצחיק, חכם | לולו | f | short | brown | 1 | clay | מתארת מישהו, ובלי הפסקה. | גבוה, עם משקפיים. ישב לידה כל הזמן. | glasses
+- *tawil: Tawiile=גבוהה; Tawiil=גבוה | 
+- *qasir: 2aSiire=נמוכה; 2aSiir=נמוך | קרוב ל"קצר" בעברית.
+- *hilu: 7ilwe=יפה, מתוקה; 7ilu=יפה, מתוק | על אדם, על אוכל ועל רעיון.
+- *zaki: zakiyye=חכמה; zaki=חכם | 
+- *mudhek: muD7ike=מצחיקה; muD7ik=מצחיק | קרוב ל"מצחיק", בחילוף אותיות.
+- *hadi: raay2a=רגועה; raaye2=רגוע | גם "במצב רוח טוב".
+- *latif: laTiife=נחמדה; laTiif=נחמד | 
+- shaar: $a3er=שיער; $a3ro=השיער שלו; $a3ha=השיער שלה | 
+- nadara: naDDaaraat=משקפיים | 
+- *labes: laabse=לובשת; laabes=לובש | 
+- *aswad: sooda=שחורה; 'aswad=שחור | 
+- *abyad: beeDa=לבנה; 'abyaD=לבן | 
+~ 2amiiS=חולצה
+s f huwwe Tawiil w hiyye 2aSiire. = הוא גבוה והיא נמוכה.
+s m $a3ha 'aswad. = השיער שלה שחור.
+s f laabes 2amiiS 'abyaD. = הוא לובש חולצה לבנה.
+s m hiyye zakiyye w muD7ike. = היא חכמה ומצחיקה.
+s f ma3 naDDaaraat? = עם משקפיים?
+s m huwwe raaye2 ktiir. = הוא מאוד רגוע.
+s f 'uxtak laTiife ktiir. = אחותך נחמדה מאוד.
+c מחפשים את סאמי | היא מנסה לזהות מישהו שלא פגשה.
+n f kiif saami? Tawiil? = איך סאמי נראה? גבוה?
+r m 'aa, Tawiil, w $a3ro 'aswad. = כן, גבוה, והשיער שלו שחור.
+n f laabes 'abyaD? = לובש לבן?
+r m 'aa. ma3 naDDaaraat. = כן. עם משקפיים.
+n f w $uu bi3mal? = ומה הוא עושה?
+r m ma bi3mal$ 'i$i. huwwe raaye2. = הוא לא עושה כלום. הוא רגוע.
+~ bi3mal=הוא עושה; ma bi3mal$=הוא לא עושה
+n f walla, huwwe jambi! = וואלה, הוא לידי!
+~ jambi=לידי
+? איפה סאמי? | לידה | בתחנה אחרת | בבית
+g לולו מחפשת בכל האוטובוס את מי שיושב לידה. | tawil shaar aswad nadara labes hadi
+n f huwwe Tawiil? = הוא גבוה?
+r m Tawiil ktiir. = גבוה מאוד.
+n f $a3ro 'aswad? = השיער שלו שחור?
+r m 'aswad. = שחור.
+n f laabes naDDaaraat? = לובש משקפיים?
+r m 'aa, naDDaaraat, w laabes 'abyaD. = כן, משקפיים, ולובש לבן.
+n f fii waa7ad Tawiil hoon. bas $a3ro 'abyaD! = יש פה אחד גבוה. אבל השיער שלו לבן!
+r m la2, mi$ huwwe. saami raaye2. = לא, זה לא הוא. סאמי רגוע.
+n f raaye2? jambi waa7ad raaye2... = רגוע? לידי אחד רגוע...
+r m laabes 'aswad? = לובש שחור?
+n f la2, 'abyaD. = לא, לבן.
+r m haada saami! = זה סאמי!
+~ waa7ad=אחד
+? איך סוף סוף מצאו אותו? | הוא היה הרגוע שלידה | הוא התקשר | הוא קרא בשם שלה
+# food | מה נאכל? | מלוח, חריף, טעים, ועוד צלחת | אבו סמיר | m | mustache | grey | 1 | white | כבר מתכנן את ארוחת הערב. | אמר שהוא שבע. ואז הגיע הקינוח. | plate
+- *shaban: $ab3aane=שבעה; $ab3aan=שבע | כמו "שבע" בעברית, מאכילה.
+- *zaki2: zaakye=טעימה; zaaki=טעים | 
+- *taem: maal7a=מלוחה; maale7=מלוח | כמו "מלוח" בעברית.
+- *harr: 7arra=חריפה; 7arr=חריף | 
+- ruzz: ruzz=אורז | 
+- jaaj: jaaj=עוף | 
+- lahme: la7me=בשר | לא לחם. {xubez} הוא לחם, {la7me} היא בשר.
+- salata: salaTa=סלט | 
+- khudra: xuDra=ירקות | 
+- fawake: fawaake=פירות | 
+- sukkar: sukkar=סוכר; bala sukkar=בלי סוכר | 
+- sahtein: Sa7teen=בתיאבון | מילולית "פעמיים בריאות". עונים: {3ala 2albak}, על ליבך.
+- tabakh: Tabaxt=בישלתי; Tabaxti=בישלת (לאישה) | 
+~ 3ala 2albak=תודה (תשובה לבתיאבון)
+s m il'akel zaaki ktiir! = האוכל טעים מאוד!
+~ il'akel=האוכל
+s f Sa7teen! = בתיאבון!
+s m la2, $ukran. 'ana $ab3aan. = לא, תודה. אני שבע.
+s f Tabaxt ruzz w jaaj. = בישלתי אורז ועוף.
+s m 2ahwe bala sukkar, law sama7t. = קפה בלי סוכר, בבקשה.
+s f issalaTa maal7a $wayy. = הסלט קצת מלוח.
+~ issalaTa=הסלט
+s m fii la7me? = יש בשר?
+c עוד קצת? | הוא אצל אחותו, והצלחת לא מתרוקנת.
+n m $uu Tabaxti ilyoom? = מה בישלת היום?
+r f ruzz, jaaj, w salaTa. = אורז, עוף וסלט.
+n m zaaki ktiir! = טעים מאוד!
+r f Sa7teen! kamaan $wayy? = בתיאבון! עוד קצת?
+n m la2, la2, $ab3aan! = לא, לא, אני שבע!
+r f fii fawaake. = יש פירות.
+n m fawaake? Tayyeb, $wayy. = פירות? טוב, קצת.
+? למה הוא הסכים בסוף? | לפירות | לעוד אורז | לקפה
+g אבו סמיר שבע. ככה הוא אומר. | shaban zaki2 ruzz lahme fawake sukkar
+r f kamaan ruzz? = עוד אורז?
+n m la2, 'ana $ab3aan. = לא, אני שבע.
+r f fii la7me. = יש בשר.
+n m la7me? zaaki? = בשר? טעים?
+r f zaaki ktiir! = טעים מאוד!
+n m Tayyeb, $wayyet la7me. w $wayyet ruzz. = טוב, קצת בשר. וקצת אורז.
+r f w halla2? $ab3aan? = ועכשיו? שבע?
+n m $ab3aan ktiir, walla. = שבע מאוד, באמת.
+r f fii fawaake, w 2ahwe. = יש פירות, וקפה.
+n m 2ahwe bala sukkar. w fawaake... ma3 sukkar. = קפה בלי סוכר. ופירות... עם סוכר.
+r f sukkar? mi$ $ab3aan? = סוכר? לא שבע?
+n m $ab3aan! bas $wayyet fawaake, zaakye! = שבע! אבל קצת פירות, טעים!
+? מה הוא שותה? | קפה בלי סוכר | מים | תה עם סוכר
+# shop2 | מידה, צבע, קבלה | למדוד, להחליף, לשלם | סמר | f | long | light | 0 | white | יורדת עם שקית אחת, לפעמים שלוש. | קנתה, מדדה בבית, וחזרה להחליף. | shirt
+- qamis: ilqamiiS=החולצה | 
+- qiyas: ma2aas=מידה; ma2aasi=המידה שלי | 
+- loon: loon=צבע; illoon=הצבע | 
+- *akbar: 'akbar=יותר גדול; 'azGar=יותר קטן | המילה לא משתנה בין גבר לאישה.
+- *arkhas: 'arxaS=יותר זול; 'aGla=יותר יקר | 
+- *azraq: zar2a=כחולה; 'azra2=כחול | 
+- *ahmar: 7amra=אדומה; 'a7mar=אדום | 
+- ajabni: 3ajabni=מצא חן בעיניי; 3ajabatni=מצאה חן בעיניי; ma 3ajabni$=לא מצא חן בעיניי | 
+- aqis: 'a2iis=למדוד (אני) | 
+- aghayyer: 'aGayyer=להחליף (אני) | 
+- fatura: fatuura=קבלה; ilfatuura=הקבלה | 
+- kiis: kiis=שקית | כמו "כיס" בעברית.
+s f biddi 'a2iis haada. = אני רוצה למדוד את זה.
+s m $uu ma2aasik? = מה המידה שלך?
+~ ma2aasik=המידה שלך (לאישה)
+s f fii 'akbar? = יש יותר גדול?
+s m haada 'arxaS. = זה יותר זול.
+s f 3ajabni illoon! = הצבע מצא חן בעיניי!
+s m 3indik fatuura? = יש לך קבלה?
+s f biddi 'aGayyer ilqamiiS. = אני רוצה להחליף את החולצה.
+c זה לא המידה | היא חזרה לחנות עם שקית.
+n f mar7aba, biddi 'aGayyer ilqamiiS. = שלום, אני רוצה להחליף את החולצה.
+r m lee$? ma 3ajabik$? = למה? לא מצאה חן בעינייך?
+~ ma 3ajabik$=לא מצא חן בעינייך
+n f 3ajabni, bas mi$ ma2aasi. fii 'akbar? = מצאה חן, אבל זו לא המידה שלי. יש יותר גדול?
+r m fii, bas bil'a7mar. = יש, אבל באדום.
+~ bil'a7mar=באדום
+n f ma fii$ 'azra2? = אין כחול?
+r m la2. 3indik ilfatuura? = לא. יש לך את הקבלה?
+n f 'aa, bilkiis. = כן, בשקית.
+~ bilkiis=בשקית
+? מה לא מתאים בחולצה? | המידה | הצבע | המחיר
+g סמר בחנות. היא יודעת בדיוק מה היא רוצה. בערך. | loon azraq ahmar akbar arkhas ajabni
+n f fii loon 'azra2? = יש צבע כחול?
+r m fii 'azra2, w fii 'a7mar. = יש כחול, ויש אדום.
+n f 'azra2 3ajabni! bas biddi 'akbar. = כחול מצא חן בעיניי! אבל אני רוצה יותר גדול.
+r m 'akbar, fii bas 'a7mar. = יותר גדול יש רק אדום.
+n f 'a7mar? illoon ma 3ajabni$. = אדום? הצבע לא מצא חן בעיניי.
+r m bas 'a7mar 'arxaS. = אבל אדום יותר זול.
+n f 'arxaS? 2addee$ 'arxaS? = יותר זול? בכמה יותר זול?
+r m xamsiin $eekel. = חמישים שקל.
+n f walla, halla2 3ajabni! = וואלה, עכשיו הוא מצא חן בעיניי!
+? למה היא בחרה באדום? | הוא יותר זול | היא אוהבת אדום | אין מידות
+# neigh | קפה אצל השכנים | להזמין, להתארח, וללכת הביתה בזמן | אום יוסף | f | glasses | grey | 3 | cream | מזמינה אותך לקפה עוד לפני שאמרת שלום. | בואי לחמש דקות. זה היה לפני שעתיים. | pot
+- faddali: fuuti=תיכנסי; fuut=תיכנס | 
+- udi: 'u23udi=שבי; 'u23ud=שב | 
+- itsharrafi: $arraftuuna=כיבדתם אותנו (בבואכם) | אומרים לאורחים, גם כשהם הולכים.
+- shai: $aay=תה | 
+- *mishtaq: mi$taa2a=מתגעגעת; mi$taa2=מתגעגע | 
+- ishtaqna: 'i$ta2naa lak=התגעגענו אליך; 'i$ta2naa lik=התגעגענו אלייך | 
+- jiran: jiraan=שכנים; iljiraan=השכנים | 
+- zyara: ziyaara=ביקור | 
+- badri: badri=מוקדם | לאורח שקם ללכת אומרים: {lissa badri!} עוד מוקדם!
+- lissa: lissa=עדיין, עוד לא | 
+- naamel: ni3mal=נעשה, נכין | 
+- salamat: yislamu 'iideek=יישר כוח (לגבר); yislamu 'iideeki=יישר כוח (לאישה) | מילולית: שיהיו בריאות הידיים שלך. אומרים למי שבישל או הכין.
+s f fuuti, fuuti! 'u23udi. = תיכנסי, תיכנסי! שבי.
+s m $aay willa 2ahwe? = תה או קפה?
+s f lissa badri! = עוד מוקדם!
+s m iljiraan 'aju. = השכנים באו.
+~ 'aju=באו
+s f 'i$ta2naa lik! = התגעגענו אלייך!
+s m yislamu 'iideeki, zaaki! = יישר כוח, טעים!
+s f $arraftuuna. = כיבדתם אותנו.
+c רק לחמש דקות | השכנה עומדת בדלת, ולא נותנים לה לעמוד.
+n f 'ahlan! fuuti! = אהלן! תיכנסי!
+r f2 la2, bas xamas da2aaye2. = לא, רק חמש דקות.
+n f 'u23udi, ni3mal $aay. = שבי, נכין תה.
+r f2 $aay? Tayyeb. = תה? טוב.
+n f mi$taa2a! ween kunti? = אני מתגעגעת! איפה היית?
+r f2 bi$$uGul. yalla, laazem 'aruu7. = בעבודה. יאללה, אני צריכה ללכת.
+n f lissa badri! 'u23udi! = עוד מוקדם! שבי!
+? מה אום יוסף רוצה? | שהיא תישאר | שהיא תלך הביתה | לדעת מה השעה
+g מנסים לצאת מהבית של אום יוסף. זה לוקח זמן. | udi shai badri lissa mishtaq naamel
+r f2 yalla, laazem 'aruu7. = יאללה, אני צריכה ללכת.
+n f lissa badri! 'u23udi! = עוד מוקדם! שבי!
+r f2 mi$ badri, halla2 billeel! = לא מוקדם, עכשיו לילה!
+n f ni3mal $aay. = נכין תה.
+r f2 $ribt $aay! = שתיתי תה!
+n f ni3mal 2ahwe. 'u23udi. = נכין קפה. שבי.
+r f2 Tayyeb, bas da2ii2a. = טוב, רק דקה.
+n f da2ii2a? 'ana mi$taa2a! = דקה? אני מתגעגעת!
+r f2 w 'ana mi$taa2a, bas laazem 'aruu7! = גם אני מתגעגעת, אבל אני צריכה ללכת!
+n f lissa fii 2ahwe! = עדיין יש קפה!
+? מה האורחת כבר שתתה? | תה | קפה | מים
+# help | אפשר עזרה? | לבקש, להסביר, לתקן | מאהר | m | cap | black | 1 | sage | הטלפון שלו שוב לא עובד. | ניתק, חיבר, ועכשיו הכול עובד. | plug
+- *saed: saa3diini=תעזרי לי; saa3idni=תעזור לי | 
+- khallini: xalliini=תן לי, תני לי | {xalliini 'a$uuf}: תן לי לראות.
+- jarreb: jarrbi=תנסי; jarreb=תנסה | 
+- *kharban: xarbaane=מקולקלת; xarbaan=מקולקל | קרוב ל"חרב" בעברית.
+- salleh: 'aSalle7=לתקן (אני) | 
+- mishtghel: bi$taGel=עובד (מכשיר); ma bi$taGel$=לא עובד | 
+- shahen: $aa7en=מטען; i$$aa7en=המטען | 
+- internet: 'internet=אינטרנט; il'internet=האינטרנט | 
+- raqam: ra2em=מספר (טלפון); ra2mak=המספר שלך | 
+- ibaat: 'ib3atli=תשלח לי; 'ib3atiili=תשלחי לי | 
+- mumken: mumken=אפשר, אולי | {mumken 'a$uuf?} אפשר לראות?
+- akid2: wala yhimmak=אל תדאג, אין בעיה | 
+~ 'a$uuf=לראות (אני)
+s m mumken tsaa3idni? = אתה יכול לעזור לי?
+~ tsaa3idni=שתעזור לי
+s f ittalafoon xarbaan. = הטלפון מקולקל.
+s m xalliini 'a$uuf. = תן לי לראות.
+s f ween i$$aa7en? = איפה המטען?
+s m 'ib3atli ra2mak. = תשלח לי את המספר שלך.
+s f il'internet ma bi$taGel$. = האינטרנט לא עובד.
+s m jarreb kamaan marra. = תנסה עוד פעם.
+c ניסית לחבר אותו? | הוא מתקשר לתמיכה, מטלפון אחר.
+n m 'aloo, mumken tsaa3diini? = הלו, את יכולה לעזור לי?
+~ tsaa3diini=שתעזרי לי
+r f 'akiid. $uu Saar? = בטח. מה קרה?
+n m talafooni xarbaan. ma bi$taGel$. = הטלפון שלי מקולקל. הוא לא עובד.
+r f i$$aa7en ma3ak? = המטען איתך?
+~ ma3ak=איתך (לגבר)
+n m 'aa, ma3i. = כן, איתי.
+r f jarreb i$$aa7en. = תנסה את המטען.
+n m da2ii2a... walla, bi$taGel! = רגע... וואלה, הוא עובד!
+? מה הייתה הבעיה? | הטלפון לא היה מחובר למטען | הטלפון נפל | אין אינטרנט
+g מאהר ותמיכה טכנית, סיבוב שני. | kharban jarreb mishtghel internet shahen mumken
+n m il'internet ma bi$taGel$! = האינטרנט לא עובד!
+r f jarreb halla2. = תנסה עכשיו.
+n m ma bi$taGel$! xarbaan! = לא עובד! מקולקל!
+r f mumken ittalafoon xarbaan? = אולי הטלפון מקולקל?
+n m la2, ittalafoon bi$taGel. = לא, הטלפון עובד.
+r f mumken i$$aa7en? = אולי המטען?
+n m i$$aa7en? = המטען?
+r f 'aa, i$$aa7en. jarreb. = כן, המטען. תנסה.
+n m da2ii2a. = רגע.
+r f bi$taGel? = עובד?
+n m bi$taGel! 3indi 'internet! = עובד! יש לי אינטרנט!
+? מה לא היה מחובר? | האינטרנט | הטלפון | המחשב
+## כל הרכבת הקלה מספרת אותו סיפור, וכל אחד אחרת. | fajaa jizdan bilaxer tawil shaban lissa
+story m faj'a, jizdaani mi$ hoon! = פתאום, הארנק שלי לא פה!
+who2 f fii waa7ad Tawiil hoon? = יש פה מישהו גבוה?
+food m2 'ana Tawiil. w $ab3aan. = אני גבוה. ושבע.
+story m iljizdaan mi$ ma3ak? = הארנק לא איתך?
+food m2 la2. bas 'ana $ab3aan ktiir. = לא. אבל אני שבע מאוד.
+neigh f 'u23ud, lissa badri! ni3mal $aay. = שב, עוד מוקדם! נכין תה.
+shop2 f 3indi kiis, mumken bilkiis? = יש לי שקית, אולי בשקית?
+help m2 xalliini 'a$uuf. = תני לי לראות.
+story m lissa? ma fii$ 'i$i? = עדיין? אין כלום?
+help m2 lissa. = עדיין לא.
+who2 f 3indak jeebe? = יש לך כיס?
+story m faj'a... bil'aaxer, hoon! = פתאום... בסוף, כאן!
+neigh f bil'aaxer! yalla, 2ahwe! = בסוף! יאללה, קפה!
+? איפה היה הארנק? | בכיס שלו | בשקית של סמר | אצל אבו סמיר

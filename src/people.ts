@@ -1,3 +1,4 @@
+import riders from './riders.json';
 /** The passengers, one for each unit.
     They are people first: always in full colour, always with a name. Progress is shown around them, never on their skin.
     Skin tones run across the real range here and are not tied to a role or a mood. Clothes are never a skin colour. */
@@ -24,4 +25,5 @@ export const PEOPLE:Record<string,Person>={
   smalltalk:{name:'אום ח\'אלד',f:true,hair:'scarf',tint:'#2b1d18',skin:2,shirt:DARK,tease:'מחייכת ומתחילה לדבר איתך.',story:'פתחה בשיחה, ונתנה זמן לכל מילה.'},
   taxi:{name:'יוסף',f:false,hair:'mustache',tint:'#3b2a22',skin:0,shirt:WHITE,tease:'שואל לאן נוסעים.',story:'ישר, שמאלה, ועוצר בדיוק איפה שמבקשים.'},
   doctor:{name:'ד"ר נאדר',f:false,hair:'doctor',tint:'#c9c6c0',skin:4,shirt:WHITE,tease:'מרים את הראש ומחייך.',story:'שאל, הקשיב, ואיחל רפואה שלמה פעמיים.'},
+  ...riders.people as Record<string,Person>,
 };

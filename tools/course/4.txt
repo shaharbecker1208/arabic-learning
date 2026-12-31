@@ -1,0 +1,245 @@
+= 4
+# +loud | horn
+g פאדי מתלהב. כל האוטובוס יודע. | ktir isma majnun bahibbak haram inshalla
+n m yaa zalame! 'isma3! = בנאדם! תשמע!
+r m2 $uu maalak? = מה יש לך?
+n m 'isma3, 'isma3! 'axuuy jaay bukra! = תשמע, תשמע! אח שלי בא מחר!
+r m2 walla? 'in$aalla! = באמת? בעזרת השם!
+n m ba7ibbak, yaa zalame! ktiir! = אני אוהב אותך, בנאדם! מאוד!
+r m2 majnuun! w 'ana ba7ibbak. = משוגע! גם אני אוהב אותך.
+n m ktiir ktiir! = מאוד מאוד!
+r m2 $way $way! 7araam, fii wlaad hoon! = לאט לאט! לא יפה, יש פה ילדים!
+n m 7araam? lee$ 7araam? = לא יפה? למה לא יפה?
+r m2 'ana bi$$uGul, yaa majnuun! = אני בעבודה, משוגע!
+n m Tayyeb. bukra, 'in$aalla! = טוב. מחר, בעזרת השם!
+r m2 'in$aalla. yalla! = בעזרת השם. יאללה!
+? למה פאדי צועק? | הוא שמח, אח שלו בא מחר | מישהו הרגיז אותו | הטלפון שלו מקולקל
+# home | הכול בבית | חדרים, דלתות, ואיפה המפתח | הודא | f | scarf:#b98a5e | dark | 1 | dark | מחפשת משהו בתיק. | המפתח היה בדלת. הטלפון היה ביד. | lamp
+- ghurfe: Gurfe=חדר; bilGurfe=בחדר; ilGurfe=החדר | 
+- matbakh: maTbax=מטבח; bilmaTbax=במטבח | אותו שורש כמו "טבח" בעברית.
+- hammam: 7ammaam=שירותים, מקלחת; il7ammaam=השירותים | {ween il7ammaam?} משפט ששווה לזכור.
+- baab: ilbaab=הדלת; baab=דלת | 
+- shubbak: i$$ubbaak=החלון; $ubbaak=חלון | 
+- kursi: kursi=כיסא; ilkursi=הכיסא | כמעט כמו בעברית.
+- tawle: Taawle=שולחן; 3aTTaawle=על השולחן | 
+- takht: taxt=מיטה; ittaxt=המיטה | 
+- muftah: muftaa7=מפתח; ilmuftaa7=המפתח | אותה מילה כמו בעברית.
+- talafon: talafoon=טלפון; ittalafoon=הטלפון; talafooni=הטלפון שלי | 
+- *ndif: nDiife=נקייה; nDiif=נקי | 
+- juwwa: juwwa=בפנים | 
+- barra: barra=בחוץ | ההפך: {juwwa}.
+s f ilbaab maftuu7. = הדלת פתוחה.
+s m ween ilmuftaa7? = איפה המפתח?
+s f ittalafoon 3aTTaawle. = הטלפון על השולחן.
+s m ilGurfe nDiife. = החדר נקי.
+s f 'ana barra, jamb ilbaab. = אני בחוץ, ליד הדלת.
+s m miin juwwa? = מי בפנים?
+s f huwwe bilmaTbax. = הוא במטבח.
+c איפה המפתח? | היא מחפשת, והוא מנסה לעזור מרחוק.
+n f 'aloo, ween ilmuftaa7? = הלו, איפה המפתח?
+r m 3aTTaawle. = על השולחן.
+n f ma fii$ 'i$i 3aTTaawle! = אין כלום על השולחן!
+r m bilmaTbax? = במטבח?
+n f la2. w mi$ bilGurfe. = לא. ולא בחדר.
+r m Tayyeb. ilbaab maftuu7? = טוב. הדלת פתוחה?
+n f 'aa, maftuu7. walla! ilmuftaa7 bilbaab! = כן, פתוחה. וואלה! המפתח בדלת!
+~ bilbaab=בדלת
+? איפה המפתח? | בדלת | על השולחן | במטבח
+g הודא מחפשת את הטלפון. היא מדברת בו. | talafon tawle matbakh ghurfe takht juwwa
+n f ween talafooni?! = איפה הטלפון שלי?!
+r m mi$ 3aTTaawle? = לא על השולחן?
+n f la2, mi$ 3aTTaawle. w mi$ bilmaTbax. = לא, לא על השולחן. ולא במטבח.
+r m bilGurfe? = בחדר?
+n f bilGurfe... la2. = בחדר... לא.
+r m ta7t ittaxt? = מתחת למיטה?
+n f ta7t ittaxt ma fii$ 'i$i! = מתחת למיטה אין כלום!
+r m juwwa willa barra? = בפנים או בחוץ?
+n f juwwa! 'ana juwwa, bilmaTbax. = בפנים! אני בפנים, במטבח.
+r m yamma, 3indik ittalafoon halla2? = אמא, הטלפון אצלך עכשיו?
+n f la2! ween ittalafoon?! = לא! איפה הטלפון?!
+r m 'inti bti7ki ma3i! = את מדברת איתי!
+n f 'aa... walla! = אה... וואלה!
+? איפה הטלפון? | ביד שלה | מתחת למיטה | על השולחן
+# mood | מה עובר עליך? | שמח, עצוב, קר, חם | ניזאר | m | glasses | black | 2 | cream | מסתכל החוצה ולא אומר מילה. | לא עצוב ולא כועס. רק ישנוני, ליד חלון פתוח. | scarf
+- *mabsut: mabsuuTa=שמחה; mabsuuT=שמח | 
+- *zaalan: za3laane=עצובה, נעלבת; za3laan=עצוב, נעלב | גם "כועס על מישהו": {za3laan minnik}.
+- *massab: m3aSSbe=עצבנית; m3aSSeb=עצבני | קרוב לעברית: עצבני.
+- *khayef: xaayfe=מפחדת; xaayef=מפחד | 
+- *naasan: na3saane=ישנונית; na3saan=ישנוני | 
+- *bardan: bardaane=קר לה; bardaan=קר לו | אומרים {'ana bardaan}, לא "קר לי".
+- *zahqan: zah2aane=משועממת; zah2aan=משועמם | גם "נמאס לי".
+- shob: $oob=חם | על מזג האוויר.
+- bard: bard=קר | על מזג האוויר.
+- ashan: 3a$aan=בגלל, בשביל | 
+- *tiqlaq: la ti2la2i=אל תדאגי; la ti2la2=אל תדאג | 
+~ minnik=עלייך, ממך
+s f lee$ za3laan? = למה אתה עצוב?
+s m mi$ za3laan, bas na3saan. = לא עצוב, רק ישנוני.
+s f 'ana mabsuuTa ilyoom! = אני שמחה היום!
+s m ilyoom $oob ktiir. = היום חם מאוד.
+s f 'ana bardaane. i$$ubbaak maftuu7. = קר לי. החלון פתוח.
+s m la ti2la2i, kull $i tamaam. = אל תדאגי, הכול בסדר.
+s f m3aSSbe 3a$aan ilbaaS mit'axxer. = אני עצבנית כי האוטובוס מאחר.
+c בחוץ, בלי מפתח | מישהי מתקשרת אליו, ולא נשמעת מרוצה.
+n m 'aloo, maalik? za3laane? = הלו, מה יש לך? את עצובה?
+r f la2. m3aSSbe! = לא. עצבנית!
+n m lee$ m3aSSbe? = למה עצבנית?
+r f ma fii$ 7ada bilbeet, w 'ana barra! = אין אף אחד בבית, ואני בחוץ!
+n m ma 3indik$ muftaa7? = אין לך מפתח?
+r f la2! w bard ktiir! = לא! וקר מאוד!
+n m la ti2la2i, 'ana jaay. 3indi muftaa7. = אל תדאגי, אני בא. יש לי מפתח.
+~ ma 3indik$=אין לך (לאישה)
+? למה היא עצבנית? | נשארה בחוץ בלי מפתח | חם לה מדי | הוא שכח להתקשר
+g היא מנחשת מה עובר עליו. | mabsut zaalan massab naasan bardan bard
+r f 'aloo! za3laan? = הלו! אתה עצוב?
+n m mi$ za3laan. = לא עצוב.
+r f m3aSSeb? = עצבני?
+n m mi$ m3aSSeb! = לא עצבני!
+r f Tayyeb... na3saan? = טוב... ישנוני?
+n m 'aa, na3saan. w bardaan. = כן, ישנוני. וקר לי.
+r f bardaan? ilyoom mi$ bard! = קר לך? היום לא קר!
+n m bard ktiir hoon! i$$ubbaak maftuu7. = קר מאוד פה! החלון פתוח.
+r f ya3ni mi$ mabsuuT. = כלומר, לא שמח.
+n m 'ana mabsuuT! bas na3saan w bardaan! = אני שמח! רק ישנוני וקר לי!
+? מה ניזאר מרגיש? | שמח, ישנוני, וקר לו | עצוב, ולא רוצה לדבר | עצבני על האוטובוס
+# past1 | מה עשית אתמול? | הייתי, הלכתי, ראיתי | דימא | f | long | black | 1 | sage | מספרת איך עבר עליה אתמול. | עבודה, שוק, קפה. ואז נרדמה באוטובוס. | basket
+- kunt: kunt=הייתי; kunti=היית (לאישה) | בעבר, "אני" ו"אתה" נשמעים אותו דבר: {kunt}. לאישה מוסיפים i בסוף.
+- ruht: ru7t=הלכתי; ru7ti=הלכת (לאישה) | 
+- akalt: 'akalt=אכלתי; 'akalti=אכלת (לאישה) | כמעט כמו בעברית.
+- shribt: $ribt=שתיתי; $ribti=שתית (לאישה) | 
+- shuft: $uft=ראיתי; $ufti=ראית (לאישה); $uftik=ראיתי אותך (אישה) | 
+- hakeet: 7akeet=דיברתי; 7akeeti=דיברת (לאישה) | 
+- nimt: nimt=ישנתי; nimti=ישנת (לאישה) | 
+- ijit: 'ijiit=באתי; 'ijiiti=באת (לאישה) | 
+- shtaghalt: $taGalt=עבדתי; $taGalti=עבדת (לאישה) | 
+- imilt: 3milt=עשיתי; 3milti=עשית (לאישה) | 
+- rjit: rji3t=חזרתי; rji3ti=חזרת (לאישה) | 
+- suq: suu2=שוק; 3assuu2=לשוק; bissuu2=בשוק | 
+~ ma nimt$=לא ישנתי; ma3ha=איתה; $ribna=שתינו
+s f 'imbaare7 kunt bilbeet. = אתמול הייתי בבית.
+s m ru7t 3a$$uGul. = הלכתי לעבודה.
+s f $uu 3milt 'imbaare7? = מה עשית אתמול? (לגבר)
+s m $uft 'immi w 7akeet ma3ha. = ראיתי את אמא שלי ודיברתי איתה.
+s f 'akalt w $ribt 2ahwe. = אכלתי ושתיתי קפה.
+s m ma nimt$ mnii7. = לא ישנתי טוב.
+s f rji3t 3albeet mit'axxra. = חזרתי הביתה באיחור.
+c ומה אחר כך? | הוא שואל איך עבר עליה היום הקודם.
+r m $uu 3milti 'imbaare7? = מה עשית אתמול?
+n f $taGalt, w ba3deen ru7t 3assuu2. = עבדתי, ואחר כך הלכתי לשוק.
+r m w ba3deen? = ואחר כך?
+n f $uft Saa7ibti, w $ribna 2ahwe. = ראיתי חברה שלי, ושתינו קפה.
+r m 'eemta rji3ti 3albeet? = מתי חזרת הביתה?
+n f billeel! w nimt duGri. = בלילה! ונרדמתי ישר.
+? מה היא עשתה אחרי העבודה? | הלכה לשוק ופגשה חברה | הלכה ישר לישון | נסעה לים
+g דימא מספרת מה עשתה. לאט לאט זה מתבהר. | kunt ruht shuft akalt shribt nimt
+r m ween kunti 'imbaare7? = איפה היית אתמול?
+n f kunt bi$$uGul. = הייתי בעבודה.
+r m w ba3deen? = ואחר כך?
+n f ru7t 3albeet. = הלכתי הביתה.
+r m la2! $uftik bissuu2! = לא! ראיתי אותך בשוק!
+n f bissuu2? 'aa... ru7t 3assuu2, w $uft Saa7ibti, w 'akalt $wayy. = בשוק? כן... הלכתי לשוק, וראיתי חברה, ואכלתי קצת.
+r m 'akalti? w $ribti? = אכלת? ושתית?
+n f $ribt 2ahwe. w ba3deen nimt. = שתיתי קפה. ואחר כך ישנתי.
+r m nimti? ween? = ישנת? איפה?
+n f nimt bilbaaS! = ישנתי באוטובוס!
+? איפה דימא נרדמה? | באוטובוס | בעבודה | בשוק
+# past2 | הוא אמר, היא אמרה | מי בא, מי הלך, מי שכח | באסל | m | short | brown | 3 | sage | מעביר הודעות בין כולם. | הוא שכח, היא הזכירה, והוא התנצל. | bubble
+- *^qal: 2aalat=אמרה; 2aal=אמר | מכאן השם של האתר: {$uu 2aal?} מה הוא אמר?
+- *qalli: 2aalatli=אמרה לי; 2alli=אמר לי | 
+- *kan: kaanat=הייתה; kaan=היה | 
+- *rah: raa7at=הלכה; raa7=הלך | 
+- *aja: 'ajat=באה (בעבר); 'aja=בא (בעבר) | 
+- *haka: 7akat=דיברה; 7aka=דיבר | 
+- *shaf: $aafat=ראתה; $aaf=ראה | 
+- *imel: 3imlat=עשתה; 3imel=עשה | 
+- *baat: ba3tat=שלחה; ba3at=שלח | 
+- *nisi: nisyat=שכחה; nisi=שכח | 
+- sar: Saar=קרה, נהיה | {$uu Saar?} מה קרה?
+- inno: 'inno=ש־ (הוא אמר ש...) | 
+~ 'immak=אמא שלך (לגבר); xubz=לחם
+s f $uu 2aal? = מה הוא אמר?
+s m 2aal 'inno jaay bukra. = הוא אמר שהוא בא מחר.
+s f $uu Saar? = מה קרה?
+s m raa7 3albeet. = הוא הלך הביתה.
+s f 'uxti 'ajat 'imbaare7. = אחותי באה אתמול.
+s m nisi ilmuftaa7 bilbeet. = הוא שכח את המפתח בבית.
+s f 2aalatli la ti2la2i. = היא אמרה לי: אל תדאגי.
+c מה אבא אמר? | הוא מעדכן את אחותו בטלפון.
+n m 7akeet ma3 'abuuy. = דיברתי עם אבא.
+r f w $uu 2aal? = ומה הוא אמר?
+n m 2aal 'inno mit'axxer. = הוא אמר שהוא מאחר.
+r f w $uu Saar ba3deen? = ומה קרה אחר כך?
+n m 'aja billeel, w nisi ilxubez! = הוא בא בלילה, ושכח את הלחם!
+r f w 'immi? $uu 2aalat? = ואמא? מה היא אמרה?
+n m 2aalat ma3le$. = היא אמרה: לא נורא.
+~ ilxubez=הלחם
+? מה אבא שכח? | את הלחם | את המפתח | להתקשר
+g באסל מספר מה קרה, וכל תשובה פותחת שאלה. | qal rah kan sar aja nisi
+r f $uu 2aal? = מה הוא אמר?
+n m 2aal 'inno raa7 3a$$uGul. = הוא אמר שהוא הלך לעבודה.
+r f w raa7? = והוא הלך?
+n m la2, kaan bilbeet! = לא, הוא היה בבית!
+r f kaan bilbeet? w $uu Saar? = היה בבית? ומה קרה?
+n m 'ajat 'uxti, w 2aalat 'inno nisi maw3ed. = אחותי באה, ואמרה שהוא שכח פגישה.
+r f nisi? w ba3deen $uu Saar? = שכח? ואחר כך מה קרה?
+n m 'aja 3indi, w 2aal 'aasef. = הוא בא אליי, ואמר סליחה.
+r f 7araam. = מסכן.
+? מה הוא עשה בסוף? | התנצל | הלך לעבודה | שכח שוב
+# job | בעבודה | ישיבות, מיילים, וחופש | היבא | f | bun | brown | 0 | cream | מקלידה מהר ומסתכלת על השעון. | ישיבה, מייל, ישיבה. ואז חופש. | cup
+- *mudir: mudiire=מנהלת; mudiir=מנהל; ilmudiire=המנהלת; ilmudiir=המנהל | 
+- *zamil: zamiilti=הקולגה שלי (אישה); zamiili=הקולגה שלי (גבר) | 
+- maktab: maktab=משרד; bilmaktab=במשרד | מאותו שורש של "לכתוב".
+- ijtimaa: 'ijtimaa3=ישיבה | 
+- imeel: 'iimeel=מייל | 
+- mashru: ma$ruu3=פרויקט; ilma$ruu3=הפרויקט | 
+- ratib: raateb=משכורת | 
+- utle: 3uTle=חופש; b3uTle=בחופש | 
+- dawam: dawaam=שעות עבודה; iddawaam=שעות העבודה | 
+- babat: bab3at=אני שולח, שולחת | 
+- khallast: xallaSt=סיימתי; xallaSti=סיימת (לאישה) | אותו שורש כמו {xalaS}.
+s f 3indi 'ijtimaa3 halla2. = יש לי ישיבה עכשיו.
+s m ilmudiir bilmaktab? = המנהל במשרד?
+s f bab3at 'iimeel ba3d $wayy. = אני שולחת מייל עוד מעט.
+s m xallaSt i$$uGul! = סיימתי את העבודה!
+s f bukra 3uTle! = מחר חופש!
+s m zamiili mi$ hoon ilyoom. = הקולגה שלי לא כאן היום.
+s f ilma$ruu3 mit'axxer. = הפרויקט מאחר.
+~ i$$uGul=העבודה; bitxallSi=את מסיימת
+c עוד שעה, אולי | הוא מחכה לה, והיא עדיין במשרד.
+r m 'aloo, weenik? = הלו, איפה את?
+n f bilmaktab. 3indi 'ijtimaa3. = במשרד. יש לי ישיבה.
+r m kamaan 'ijtimaa3? = עוד ישיבה?
+n f 'aa. ilmudiire 2aalat 'inno ilma$ruu3 mit'axxer. = כן. המנהלת אמרה שהפרויקט מאחר.
+r m w 'eemta bitxallSi? = ומתי את מסיימת?
+n f ba3d saa3a, 'in$aalla. = עוד שעה, בעזרת השם.
+r m Tayyeb. bukra 3uTle! = טוב. מחר חופש!
+? למה היא עוד במשרד? | הפרויקט מאחר | היא מחכה לאוטובוס | היא מחפשת את הטלפון
+g היבא כמעט סיימה. כמעט. | ijtimaa imeel mudir maktab utle khallast
+r m xallaSti? = סיימת?
+n f la2! 3indi 'ijtimaa3. = לא! יש לי ישיבה.
+r m w ba3deen? = ואחר כך?
+n f ba3deen bab3at 'iimeel. = אחר כך אני שולחת מייל.
+r m w ba3deen? = ואחר כך?
+n f kamaan 'ijtimaa3! w kamaan 'iimeel! = עוד ישיבה! ועוד מייל!
+r m w ilmudiire? = והמנהלת?
+n f ilmudiire b3uTle. = המנהלת בחופש.
+r m b3uTle? w 'inti bilmaktab?! = בחופש? ואת במשרד?!
+n f 'ana bilmaktab... da2ii2a. xallaSt! = אני במשרד... דקה. סיימתי!
+r m xallaSti? yalla, 3albeet! = סיימת? יאללה, הביתה!
+? איפה המנהלת? | בחופש | בישיבה | במשרד
+## כולם בקו 4 מדברים, וחלק גם מקשיבים. | isma qal mabsut talafon kunt aja
+loud m yaa zalame, 'isma3! = בנאדם, תשמע!
+past2 m2 $uu 2aal? = מה הוא אמר?
+mood m ma ba3raf$. bas huwwe mabsuuT. = לא יודע. אבל הוא שמח.
+home f ween talafooni? = איפה הטלפון שלי?
+job f xallaSt! 'ana b3uTle! = סיימתי! אני בחופש!
+past1 f 'ana nimt... ween kunt? = נרדמתי... איפה הייתי?
+past2 m2 kunti bilbaaS! = היית באוטובוס!
+loud m 'isma3, 'isma3! 'axuuy 'aja! = תשמע, תשמע! אח שלי בא!
+past2 m2 'aja? w $uu 2aal? = הוא בא? ומה הוא אמר?
+loud m 2aal mar7aba! = הוא אמר שלום!
+home f talafooni! ween talafooni? = הטלפון שלי! איפה הטלפון שלי?
+mood m hoon, ta7t ilkursi. = כאן, מתחת לכיסא.
+home f $ukran! 'ana mabsuuTa! = תודה! אני שמחה!
+mood m w 'ana mabsuuT. = וגם אני שמח.
+? מי בא? | אח של פאדי | המנהלת של היבא | אמא של הודא

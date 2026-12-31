@@ -451,8 +451,7 @@ CENTRAL['2']=dict(scene='כולם באותו אוטובוס, וכולם ממהר
 ("plans","f","'aasfe! ma$Guule $wayy, bas jaaye!","סליחה! עסוקה קצת, אבל באה!"),("time","f2","halla2?","עכשיו?"),("plans","f","halla2! da2ii2a!","עכשיו! דקה!"),("days","m","ilyoom ilxamiis, 'aa?","היום חמישי, כן?"),("numbers","f","la2, ilyoom il'arb3a!","לא, היום רביעי!"),("days","m","walla? il'arb3a? 'ana mit'axxer!","באמת? רביעי? אני מאחר!"),
 ("where","m","yalla, ilbaaS hoon!","יאללה, האוטובוס כאן!"),("family","m2","'istanna $wayy! ween 'ibni?","חכה קצת! איפה הבן שלי?"),("numbers","f","hoon, ma3i!","כאן, איתי!"),("family","m2","$ukran! yalla!","תודה! יאללה!"),("plans","f","'istanna! 'ana jaaye!","חכה! אני באה!"),("where","m","yalla, ma3issalaame!","יאללה, להתראות!")],
 q='את מי ח\'אלד מחפש?',opts=['את הבן שלו','את הנהג','את אחותו'])
-ORDER='basics hello polite smalltalk about who where numbers time days plans family grocery no verbs taxi street doctor loud'.split()
-U.sort(key=lambda u:ORDER.index(u['id']))
+ORDER='basics hello polite smalltalk about who where numbers time days plans family'.split()   # lines 1 and 2; the rest is ordered by tools/course
 
 # which two forms of a word are its man / woman pair; matching shows both, side by side
 MF={**dict.fromkeys('habibi kiif akhbar mnih yatik yafik tfaddal asef please fahme inta jaay hada sahbi late wait jib hungry taal waqqef qarib biid tired sick salamtak amut isma bahibbak majnun shumalak saakne taalbe m3allme jaarti mitjawwze jdiide kbiire zghiire faadi mashghul jahez rayeh mawjud'.split(),[0,1]),
@@ -474,3 +473,8 @@ CHECKED={"maa$i":"Maknuune ماشي interj. OK!","'aloo":"Maknuune ألو: opens
 # words whose "2" is a qaf: villages and Druze say q, Bedouins g. Maknuune marks each of them (q).
 QAF=["qabl","nitlaqa","arye","badar","waqt","uddam","foq","road","minute","ahwe","addesh","waqqef","qarib"]
 REVIEW=["liwlaad","wlaad","3a$$maal","$maal","biyuuja3ni","salaamtik","salaamtak","marti"]
+
+import course
+PEOPLE,WAYS=course.load(unit,LISTEN,CENTRAL,GLOSS,MF,QAF)
+ORDER+=[i for w in WAYS.values() for i in w]
+U.sort(key=lambda u:ORDER.index(u['id']))

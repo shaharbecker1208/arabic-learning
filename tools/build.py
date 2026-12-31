@@ -1,9 +1,9 @@
 """content.py -> src/content.json + tools/audio.json + docs/verification.md.  Usage: build.py SRC_DIR"""
 import json,sys,os,hashlib,re
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
-from content import U,GLOSS,CHECKED,REVIEW,QAF,MF,LISTEN,CENTRAL
+from content import U,GLOSS,CHECKED,REVIEW,QAF,MF,LISTEN,CENTRAL,PEOPLE,WAYS
 from phon import hebrew,he_word
-import verify
+import verify,course
 G={};aud={}
 for u in U:
     for id,forms,note,al in u['words']:
@@ -46,9 +46,22 @@ for u in U:
     out.append(dict(id=u['id'],title=u['title'],sub=u['sub'],words=ws,
       sents=[dict(v=v[0],t=toks(t),g=g,a=clip(t,v)) for t,g,v in u['sents']],
       call=dict(title=c['title'],scene=c['scene'],q=c['q'],opts=c['opts'],lines=[dict(s=s,v=v[0],t=toks(t),g=g,a=clip(t,v)) for s,v,t,g in c['lines']]),**({'listen':L} if L else {})))
-R=os.path.dirname(H);os.makedirs(R+'/src',exist_ok=True);os.makedirs(R+'/docs',exist_ok=True)
+R=os.path.dirname(H)
+# A passenger boards once every clip of theirs is recorded, and only after everyone before them. The terminal comes with the last one.
+AUDIO=R+'/public/audio/'
+def ready(o):
+    if isinstance(o,dict): return all(ready(v) if k!='a' else all(os.path.exists(f'{AUDIO}{c}.mp3') for c in (v if isinstance(v,list) else [v])) for k,v in o.items())
+    return all(map(ready,o)) if isinstance(o,list) else True
+for u in out:
+    if 'listen' in u and not ready(u['listen']): del u['listen']   # the game can come later
+n=next((i for i,u in enumerate(out) if not ready(u)),len(out));waiting=[u['id'] for u in out[n:]];out=out[:n];on={u['id'] for u in out}
+WAYS={k:[i for i in v if i in on] for k,v in WAYS.items()};PEOPLE={k:v for k,v in PEOPLE.items() if k in on}
+CENTRAL={k:v for k,v in CENTRAL.items() if {l[0] for l in v['lines']}<=on and not (set(waiting)&set(course.WHOLE.get(k,[]))) and ready(listen(v))}
+print(len(out),'on board, waiting for recordings:',*waiting)
+os.makedirs(R+'/src',exist_ok=True);os.makedirs(R+'/docs',exist_ok=True)
 json.dump(out,open(R+'/src/content.json','w'),ensure_ascii=False,separators=(',',':'))
 json.dump({k:listen(v) for k,v in CENTRAL.items()},open(R+'/src/central.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump(dict(people=PEOPLE,ways=WAYS),open(R+'/src/riders.json','w'),ensure_ascii=False,separators=(',',':'))
 json.dump(aud,open(H+'/audio.json','w'),ensure_ascii=False,indent=0)
 open(R+'/docs/verification.md','w').write('# אימות אוצר המילים\n\nמקורות: Maknuune (לקסיקון הניב הפלסטיני, WANLP 2022) ורשימת השכיחויות של Tfaddalu (CC BY 4.0).\nההתאמה מאשרת שהמילה קיימת בניב. היא לא מחליפה בדיקה של דובר/ת ילידי/ת, במיוחד למשפטים ולהקלטות.\n\n| עברית | פונטי | תרגום | מקור |\n|---|---|---|---|\n'+'\n'.join(md)+'\n')
 print(len(aud),'clips',cnt,sum(len(u['words']) for u in U),'words')

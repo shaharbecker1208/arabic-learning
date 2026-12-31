@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {registerHooks} from 'node:module';
-registerHooks({load(u,c,n){return /(content|central)\.json$/.test(u)?{format:'module',shortCircuit:true,source:'export default '+readFileSync(new URL(u),'utf8')}:n(u,c)}});
+registerHooks({load(u,c,n){return /(content|central|riders)\.json$/.test(u)?{format:'module',shortCircuit:true,source:'export default '+readFileSync(new URL(u),'utf8')}:n(u,c)}});
 const {empty,grade,streak,merge,dayKey}=await import('../src/state.ts');
 const {UNITS,WORDS,half}=await import('../src/content.ts');
 const {lesson,placement,review,pairs}=await import('../src/exercises.ts');

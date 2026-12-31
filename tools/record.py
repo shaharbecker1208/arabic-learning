@@ -7,16 +7,20 @@ from difflib import SequenceMatcher
 import numpy as np
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
 from arabic import arabic
-from check import bare,listen
-VOICES={'f':'Kore','m':'Achird','f2':'Sulafat','m2':'Charon'}
+from check import bare
+VOICES={'f':'Sulafat','m':'Charon','f2':'Kore','m2':'Achird'}   # chosen by Shahar, by ear
 SR=24000
+ASK='Read this list aloud in a natural, clear Palestinian accent. Pause for a full second between lines:\n\n'
+FIRST='يلّا نِبْدا.'   # said first and thrown away: if the model reads the request aloud too, it spoils only this line
 def pcm(f): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True,check=True).stdout,'f4').astype(float)
 def speech(text,voice,model):
     b={'contents':[{'parts':[{'text':text}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'prebuiltVoiceConfig':{'voiceName':voice}}}}}
     r=urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',json.dumps(b).encode(),{'content-type':'application/json'})
     try: d=json.load(urllib.request.urlopen(r,timeout=280))
-    except urllib.error.HTTPError as e: raise SystemExit(f'HTTP {e.code}: {e.read().decode()[:600]}')
-    return base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data'])
+    except urllib.error.HTTPError as e: raise SystemExit(f'HTTP {e.code}: {e.read().decode()}')
+    c=d['candidates'][0]
+    if 'content' not in c: raise SystemExit(f"no sound: {c.get('finishReason')}")
+    return base64.b64decode(c['content']['parts'][0]['inlineData']['data'])
 def pieces(x):
     h=SR//100;e=np.sqrt(np.convolve(x**2,np.ones(2*h)/(2*h),'same')[::h]);on=e>max(e.max()*.018,.004)
     r=[];i=0
@@ -52,11 +56,14 @@ def fit(m,heard,want,secs):
 def save(x,f):
     x=x/(abs(x).max()+1e-9)*.85;n=SR//100;x[:n]*=np.linspace(0,1,n);x[-n:]*=np.linspace(1,0,n)
     subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-b:a','96k',f],input=x.astype('f4').tobytes(),check=True)
+def one(a):
+    import ear;return ear.hear(a,SR)
 def split(tmp,A,out):
-    todo=json.load(open(tmp+'.json'));x=pcm(tmp+'.wav');m=pieces(x);d=tmp+'-pieces';os.makedirs(d,exist_ok=True);N=[]
-    for i,(a,b) in enumerate(m): save(x[int(max(a-.05,0)*SR):int((b+.09)*SR)].copy(),f'{d}/{i:03}.mp3');N.append(f'{i:03}')
-    H_=listen(N,d)
-    c=fit(m,[bare(H_.get(i,'')) for i in N],[bare(arabic(A[k][1])) for k in todo],[len(pcm(f'{H}/../public/audio/{k}.mp3'))/SR for k in todo])
+    from multiprocessing import Pool
+    todo=json.load(open(tmp+'.json'));x=pcm(tmp+'.wav');m=pieces(x)
+    with Pool(4) as p: heard=p.map(one,[x[int(max(a-.05,0)*SR):int((b+.09)*SR)] for a,b in m],chunksize=2)
+    ref=lambda k:next((len(pcm(f))/SR for f in (f'{H}/../public/audio/{k}.mp3',) if os.path.exists(f)),.35+len(re.sub(r"[^a-zA-Z0-9$']",'',A[k][1]))*.075)
+    c=fit(m,[bare(h) for h in heard],[bare(FIRST)]+[bare(arabic(A[k][1])) for k in todo],[1.]+[ref(k) for k in todo])[1:]
     for k,q in zip(todo,c):
         if q: save(x[int(max(q[0]-.05,0)*SR):int((q[1]+.09)*SR)].copy(),f'{out}/{k}.mp3')
     print(len(todo),'lines',len(m),'pieces',sum(q is None for q in c),'not found',flush=True)
@@ -65,9 +72,10 @@ if __name__=='__main__':
     out,g,n=sys.argv[1],sys.argv[2],int(sys.argv[3]);model=sys.argv[4] if len(sys.argv)>4 else 'gemini-3.8-flash-tts'
     os.makedirs(out,exist_ok=True);A=json.load(open(H+'/audio.json'))
     redo=json.load(open(out+'/redo.json')) if os.path.exists(out+'/redo.json') else []
-    todo=[k for k,(v,t) in A.items() if v==g and not os.path.exists(f'{out}/{k}.mp3')][:n]
+    want=json.load(open(out+'/want.json')) if os.path.exists(out+'/want.json') else None   # only these, for a second try
+    todo=[k for k,(v,t) in A.items() if v==g and not os.path.exists(f'{out}/{k}.mp3') and (not want or k in want)][:n]
     if not todo: raise SystemExit('nothing left')
     end=lambda t:t if t[-1] in '.?!' else t+'.'
     os.makedirs(out+'/raw',exist_ok=True);tmp=f'{out}/raw/{g}-{todo[0]}'
-    open(tmp+'.wav','wb').write(speech('\n\n'.join(arabic(end(A[k][1]),k in redo) for k in todo),VOICES[g],model))
+    open(tmp+'.wav','wb').write(speech(ASK+FIRST+'\n\n'+'\n\n'.join(arabic(end(A[k][1]),k in redo) for k in todo),VOICES[g],model))
     json.dump(todo,open(tmp+'.json','w'));split(tmp,A,out)

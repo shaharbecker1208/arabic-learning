@@ -319,3 +319,532 @@
 | מַגְ'נוּנֶה | majnuune | משוגעת | Maknuune مَجْنُون: crazy; Psychiatric Hospitals; insane tal |
 | מָאלַךּ | maalak | מה יש לך (לגבר) | Maknuune example (مالك ماشي...) |
 | מָאלִךּ | maalik | מה יש לך (לאישה) | Maknuune example (مالك) |
+| עֻ'רְפֶה | Gurfe | חדר | Maknuune غُرْفِة: room |
+| בִּלְעֻ'רְפֶה | bilGurfe | בחדר | Maknuune غُرْفِة: room |
+| אִלְעֻ'רְפֶה | ilGurfe | החדר | Maknuune غُرْفِة: room |
+| מַטְבַּח' | maTbax | מטבח | Maknuune مَطْبَخ: kitchen |
+| בִּלְמַטְבַּח' | bilmaTbax | במטבח | Maknuune مَطْبَخ: kitchen |
+| חַמָּאם | 7ammaam | שירותים, מקלחת | Maknuune حَمَّام: bathroom  ; shower; warm water bath; oil  |
+| אִלְחַמָּאם | il7ammaam | השירותים | Maknuune حَمَّام: bathroom  ; shower; warm water bath; oil  |
+| אִלְבָּאבּ | ilbaab | הדלת | Maknuune بَاب: door; wealth  ; livelihood; happiness; probl |
+| בָּאבּ | baab | דלת | Maknuune بَاب: door; wealth  ; livelihood; happiness; probl |
+| אִשֻּׁבָּאךּ | i$$ubbaak | החלון | Maknuune شُبَّاك: window |
+| שֻׁבָּאךּ | $ubbaak | חלון | Maknuune شُبَّاك: window |
+| כֻּרְסִי | kursi | כיסא | Maknuune كُرْسِي: chair; sb whose opinion or decision is ne |
+| אִלְכֻּרְסִי | ilkursi | הכיסא | Maknuune كُرْسِي: chair; sb whose opinion or decision is ne |
+| טָאוְלֶה | Taawle | שולחן | Maknuune طَاوْلِة: table |
+| עַטָּאוְלֶה | 3aTTaawle | על השולחן | Maknuune طَاوْلِة: table |
+| תַחְ'ת | taxt | מיטה | Maknuune تَخْت: bed |
+| אִתַּחְ'ת | ittaxt | המיטה | Maknuune تَخْت: bed |
+| מֻפְתָאח | muftaa7 | מפתח | Maknuune مِفْتَاح: key; the Palestinian right of return key |
+| אִלְמֻפְתָאח | ilmuftaa7 | המפתח | Maknuune مِفْتَاح: key; the Palestinian right of return key |
+| תַלַפוֹן | talafoon | טלפון | Maknuune تَلَفَون: mobile phone.  ; telephone  ; phone call |
+| אִתַּלַפוֹן | ittalafoon | הטלפון | Maknuune تَلَفَون: mobile phone.  ; telephone  ; phone call |
+| תַלַפוֹנִי | talafooni | הטלפון שלי | Maknuune تَلَفَون: mobile phone.  ; telephone  ; phone call |
+| נְדִיפֶה | nDiife | נקייה | Maknuune نْظِيف: clean; have a good reputation |
+| נְדִיף | nDiif | נקי | Maknuune نْظِيف: clean; have a good reputation |
+| גֻ'וַּא | juwwa | בפנים | Maknuune جُوَّا: in |
+| בַּרַא | barra | בחוץ | Maknuune بَرَّا: outside |
+| מַבְּסוּטַא | mabsuuTa | שמחה | **לבדיקת דובר/ת** |
+| מַבְּסוּט | mabsuuT | שמח | **לבדיקת דובר/ת** |
+| זַעְלָאנֶה | za3laane | עצובה, נעלבת | Maknuune زَعْلَان: angry  ; sad |
+| זַעְלָאן | za3laan | עצוב, נעלב | Maknuune زَعْلَان: angry  ; sad |
+| מְעַסְּבֶּה | m3aSSbe | עצבנית | Maknuune مْعَصِّب: angry |
+| מְעַסֶּבּ | m3aSSeb | עצבני | Maknuune مْعَصِّب: angry |
+| חָ'איְפֶה | xaayfe | מפחדת | Maknuune خَايِف: afraid  ; scared |
+| חָ'איֶף | xaayef | מפחד | Maknuune خَايِف: afraid  ; scared |
+| נַעְסָאנֶה | na3saane | ישנונית | Maknuune نَعْسَان: sleepy |
+| נַעְסָאן | na3saan | ישנוני | Maknuune نَعْسَان: sleepy |
+| בַּרְדָאנֶה | bardaane | קר לה | Maknuune بَرْدَان: feeling cold; it in an expression that m |
+| בַּרְדָאן | bardaan | קר לו | Maknuune بَرْدَان: feeling cold; it in an expression that m |
+| זַהְאָאנֶה | zah2aane | משועממת | Maknuune زَهْقَان: bored |
+| זַהְאָאן | zah2aan | משועמם | Maknuune زَهْقَان: bored |
+| שׁוֹבּ | $oob | חם | Maknuune شَوب: hot |
+| בַּרְד | bard | קר | Tfaddalu cold |
+| עַשָׁאן | 3a$aan | בגלל, בשביל | Maknuune عَشَان: for  ; for the sake.  ; because of; becaus |
+| לַא תִאְלַאִי | la ti2la2i | אל תדאגי | Maknuune لَ: to  ; for |
+| לַא תִאְלַא | la ti2la2 | אל תדאג | Maknuune لَ: to  ; for |
+| כֻּנְת | kunt | הייתי | Tfaddalu I was |
+| כֻּנְתִי | kunti | היית (לאישה) | Tfaddalu I was |
+| רֻחְת | ru7t | הלכתי | **לבדיקת דובר/ת** |
+| רֻחְתִי | ru7ti | הלכת (לאישה) | **לבדיקת דובר/ת** |
+| אַכַּלְת | 'akalt | אכלתי | **לבדיקת דובר/ת** |
+| אַכַּלְתִי | 'akalti | אכלת (לאישה) | Maknuune أَكَل: eat  ; get punished.  ; sting  ; bite  ; ki |
+| שְׁרִבְּת | $ribt | שתיתי | **לבדיקת דובר/ת** |
+| שְׁרִבְּתִי | $ribti | שתית (לאישה) | **לבדיקת דובר/ת** |
+| שֻׁפְת | $uft | ראיתי | **לבדיקת דובר/ת** |
+| שֻׁפְתִי | $ufti | ראית (לאישה) | **לבדיקת דובר/ת** |
+| שֻׁפְתִךּ | $uftik | ראיתי אותך (אישה) | **לבדיקת דובר/ת** |
+| חַכֵּית | 7akeet | דיברתי | **לבדיקת דובר/ת** |
+| חַכֵּיתִי | 7akeeti | דיברת (לאישה) | **לבדיקת דובר/ת** |
+| נִמְת | nimt | ישנתי | **לבדיקת דובר/ת** |
+| נִמְתִי | nimti | ישנת (לאישה) | **לבדיקת דובר/ת** |
+| אִגִ'ית | 'ijiit | באתי | **לבדיקת דובר/ת** |
+| אִגִ'יתִי | 'ijiiti | באת (לאישה) | **לבדיקת דובר/ת** |
+| שְׁתַעַ'לְת | $taGalt | עבדתי | **לבדיקת דובר/ת** |
+| שְׁתַעַ'לְתִי | $taGalti | עבדת (לאישה) | **לבדיקת דובר/ת** |
+| עְמִלְת | 3milt | עשיתי | **לבדיקת דובר/ת** |
+| עְמִלְתִי | 3milti | עשית (לאישה) | **לבדיקת דובר/ת** |
+| רְגִ'עְת | rji3t | חזרתי | **לבדיקת דובר/ת** |
+| רְגִ'עְתִי | rji3ti | חזרת (לאישה) | **לבדיקת דובר/ת** |
+| סוּא | suu2 | שוק | Maknuune سُوء: worsen  ; aggravate |
+| עַסּוּא | 3assuu2 | לשוק | Maknuune سُوء: worsen  ; aggravate |
+| בִּסּוּא | bissuu2 | בשוק | Maknuune سُوء: worsen  ; aggravate |
+| אָאלַת | 2aalat | אמרה | **לבדיקת דובר/ת** |
+| אָאל | 2aal | אמר | Maknuune قَال: say; gossip; Unbelievable!; It is an express |
+| אָאלַתְלִי | 2aalatli | אמרה לי | **לבדיקת דובר/ת** |
+| אַלִּי | 2alli | אמר לי | Maknuune قَلَّى: fry repeatedly |
+| כָּאנַת | kaanat | הייתה | **לבדיקת דובר/ת** |
+| כָּאן | kaan | היה | Maknuune كَان: be  ; become |
+| רָאחַת | raa7at | הלכה | **לבדיקת דובר/ת** |
+| רָאח | raa7 | הלך | Maknuune رَاح: will |
+| אַגַ'ת | 'ajat | באה (בעבר) | **לבדיקת דובר/ת** |
+| אַגַ'א | 'aja | בא (בעבר) | Tfaddalu to come |
+| חַכַּת | 7akat | דיברה | **לבדיקת דובר/ת** |
+| חַכַּא | 7aka | דיבר | Maknuune حَكَى: talk  ; tell  ; recount; pontificate on sth |
+| שָׁאפַת | $aafat | ראתה | **לבדיקת דובר/ת** |
+| שָׁאף | $aaf | ראה | Maknuune شَاف: jug |
+| עִמְלַת | 3imlat | עשתה | **לבדיקת דובר/ת** |
+| עִמֶל | 3imel | עשה | Maknuune عِمِل: make  ; do; use magic against sb to hurt hi |
+| בַּעְתַת | ba3tat | שלחה | **לבדיקת דובר/ת** |
+| בַּעַת | ba3at | שלח | Maknuune بَعَث: send |
+| נִסְיַת | nisyat | שכחה | **לבדיקת דובר/ת** |
+| נִסִי | nisi | שכח | Maknuune نِسِي: forget; be very busy-minded and forget to d |
+| סָאר | Saar | קרה, נהיה | Maknuune صَار: become; be affected |
+| אִנּוֹ | 'inno | ש־ (הוא אמר ש...) | Maknuune إِنّ: it is; suspicious  ; questionable |
+| מֻדִירֶה | mudiire | מנהלת | Maknuune مُدِير: director  ; manager  ; chief |
+| מֻדִיר | mudiir | מנהל | Maknuune مُدِير: director  ; manager  ; chief |
+| אִלְמֻדִירֶה | ilmudiire | המנהלת | Maknuune مُدِير: director  ; manager  ; chief |
+| אִלְמֻדִיר | ilmudiir | המנהל | Maknuune مُدِير: director  ; manager  ; chief |
+| זַמִילְתִי | zamiilti | הקולגה שלי (אישה) | Maknuune زَمِيل: colleague |
+| זַמִילִי | zamiili | הקולגה שלי (גבר) | Maknuune زَمِيل: colleague |
+| מַכְּתַבּ | maktab | משרד | Maknuune مَكْتَب: office |
+| בִּלְמַכְּתַבּ | bilmaktab | במשרד | Maknuune مَكْتَب: office |
+| אִגְ'תִמָאע | 'ijtimaa3 | ישיבה | Maknuune اِجْتَمَاع: meeting |
+| אִימֵיל | 'iimeel | מייל | **לבדיקת דובר/ת** |
+| מַשְׁרוּע | ma$ruu3 | פרויקט | Maknuune مَشْرُوع: project  ; plan |
+| אִלְמַשְׁרוּע | ilma$ruu3 | הפרויקט | Maknuune مَشْرُوع: project  ; plan |
+| רָאתֶבּ | raateb | משכורת | Maknuune رَاتِب: salary |
+| עֻטְלֶה | 3uTle | חופש | Maknuune عُطْلِة: holiday  ; off |
+| בְּעֻטְלֶה | b3uTle | בחופש | **לבדיקת דובר/ת** |
+| דַוָאם | dawaam | שעות עבודה | **לבדיקת דובר/ת** |
+| אִדַּוָאם | iddawaam | שעות העבודה | **לבדיקת דובר/ת** |
+| בַּבְּעַת | bab3at | אני שולח, שולחת | Maknuune يِبْعَث: send |
+| חַ'לַּסְת | xallaSt | סיימתי | **לבדיקת דובר/ת** |
+| חַ'לַּסְתִי | xallaSti | סיימת (לאישה) | Maknuune خَلَّص: finish  ; end  ; come to an end.  ; beat t |
+| מַרַא | marra | פעם | Maknuune مَرَّة: once; sometimes; an idiomatic expression t |
+| הַל מַרַא | hal marra | הפעם | Tfaddalu this/these (+ noun); that/those (+ noun); this/the |
+| פַגְ'אַא | faj'a | פתאום | Maknuune فَجْأَة: suddenly |
+| בִּלְאָאחֶ'ר | bil'aaxer | בסוף | Maknuune آخِر: last; the youngest child; very far; very far |
+| אַוַּל שִׁי | 'awwal $i | קודם כול | Maknuune أَوَّل: first  ; early; everything  ; all sb's wea |
+| לַמַּא | lamma | כש־, כאשר | Maknuune لَمَّا: when |
+| אַבֶּל מַא | 2abel ma | לפני ש־ | Maknuune قَبِل: before |
+| פַכַּרְת | fakkart | חשבתי | **לבדיקת דובר/ת** |
+| פַכַּרְתִי | fakkarti | חשבת (לאישה) | Maknuune فَكَّر: think |
+| לַאַת | la2at | מצאה | **לבדיקת דובר/ת** |
+| לַאַא | la2a | מצא | Maknuune لَقَى: find |
+| לַאֵית | la2eet | מצאתי | **לבדיקת דובר/ת** |
+| לַאֵיתִי | la2eeti | מצאת (לאישה) | **לבדיקת דובר/ת** |
+| דַיַּעְת | Dayya3t | איבדתי | **לבדיקת דובר/ת** |
+| דַיַּעְתִי | Dayya3ti | איבדת (לאישה) | Maknuune ضَيَّع: lose sth |
+| גִ'זְדָאן | jizdaan | ארנק | Maknuune جُزْدَان: wallet  ; purse |
+| גִ'זְדָאנִי | jizdaani | הארנק שלי | Maknuune جُزْدَان: wallet  ; purse |
+| אִלְגִ'זְדָאן | iljizdaan | הארנק | Maknuune جُزْدَان: wallet  ; purse |
+| גֵ'יבֶּה | jeebe | כיס | Maknuune جَيبِة: pocket; peanuts  ; an amount of money that |
+| בִּגֵ'יבְּתִי | bijeebti | בכיס שלי | Maknuune جَيب: bringing; pocket; pocket; pocket |
+| טַוִילֶה | Tawiile | גבוהה | Maknuune طَوِيل: long; his ropes are long (It is an idiomat |
+| טַוִיל | Tawiil | גבוה | Maknuune طَوِيل: long; his ropes are long (It is an idiomat |
+| אַסִירֶה | 2aSiire | נמוכה | Maknuune قَصِير: short; The truth will come out; It is an i |
+| אַסִיר | 2aSiir | נמוך | Maknuune قَصِير: short; The truth will come out; It is an i |
+| חִלְוֶה | 7ilwe | יפה, מתוקה | **לבדיקת דובר/ת** |
+| חִלוּ | 7ilu | יפה, מתוק | Maknuune حِلُو: Nice! |
+| זַכִּיֶּה | zakiyye | חכמה | **לבדיקת דובר/ת** |
+| זַכִּי | zaki | חכם | Tfaddalu clever; intelligent |
+| מֻדְחִכֶּה | muD7ike | מצחיקה | Maknuune مُضْحِك: funny  ; laughingstock  ; be the object o |
+| מֻדְחִךּ | muD7ik | מצחיק | Maknuune مُضْحِك: funny  ; laughingstock  ; be the object o |
+| רָאיְאַא | raay2a | רגועה | Maknuune رَايِق: calm  ; be in a good mood; to be at peace  |
+| רָאיֶא | raaye2 | רגוע | Maknuune رَايِق: calm  ; be in a good mood; to be at peace  |
+| לַטִיפֶה | laTiife | נחמדה | Maknuune لَطِيف: kind; Al-Latif (All-Kind); Oh my God! |
+| לַטִיף | laTiif | נחמד | Maknuune لَطِيف: kind; Al-Latif (All-Kind); Oh my God! |
+| שַׁעֶר | $a3er | שיער | **לבדיקת דובר/ת** |
+| שַׁעְרוֹ | $a3ro | השיער שלו | Maknuune شَعْرَة: A single hair.  ; a noodle.  ; even a lin |
+| שַׁעְהַא | $a3ha | השיער שלה | **לבדיקת דובר/ת** |
+| נַדָּארָאת | naDDaaraat | משקפיים | **לבדיקת דובר/ת** |
+| לָאבְּסֶה | laabse | לובשת | Maknuune لَابِس: wearing; well-groomed  ; elegant |
+| לָאבֶּס | laabes | לובש | Maknuune لَابِس: wearing; well-groomed  ; elegant |
+| סוֹדַא | sooda | שחורה | Maknuune سَودَا: black; a big scandal; black gland (It is a |
+| אַסְוַד | 'aswad | שחור | Maknuune أَسْوَد: black; a big scandal; black gland (It is  |
+| בֵּידַא | beeDa | לבנה | Maknuune بَيضَا: white; it is an expression that means that |
+| אַבְּיַד | 'abyaD | לבן | Maknuune أَبْيَض: white; it is an expression that means tha |
+| שַׁבְּעָאנֶה | $ab3aane | שבעה | Maknuune شَبْعَان: full  ; content |
+| שַׁבְּעָאן | $ab3aan | שבע | Maknuune شَبْعَان: full  ; content |
+| זָאכְּיֶה | zaakye | טעימה | Maknuune زَاكْيِة: delicious; beautiful  ; pretty |
+| זָאכִּי | zaaki | טעים | Maknuune زَاقَى: creak  ; make sth creak |
+| מָאלְחַא | maal7a | מלוחה | Maknuune مَالِح: salty  ; briny |
+| מָאלֶח | maale7 | מלוח | Maknuune مَالِح: salty  ; briny |
+| חַרַא | 7arra | חריפה | Maknuune حَرّ: hot |
+| חַר | 7arr | חריף | Maknuune حَرّ: hot |
+| רֻזּ | ruzz | אורז | Tfaddalu rice |
+| גָ'אג' | jaaj | עוף | Tfaddalu chicken |
+| לַחְמֶה | la7me | בשר | Tfaddalu meat |
+| סַלַטַא | salaTa | סלט | Maknuune سَلَطَة: It is coat, but with short sleeves.; sala |
+| חֻ'דְרַא | xuDra | ירקות | Maknuune خُضْرَة: greenery  ; greens  ; vegetables |
+| פַוָאכֶּה | fawaake | פירות | Maknuune فوَاكِه: fruit; one type of fruit |
+| סֻכַּר | sukkar | סוכר | Tfaddalu sugar |
+| בַּלַא סֻכַּר | bala sukkar | בלי סוכר | Maknuune بَلَا: tribulation  ; affliction; It is a binomial |
+| סַחְתֵין | Sa7teen | בתיאבון | **לבדיקת דובר/ת** |
+| טַבַּחְ'ת | Tabaxt | בישלתי | **לבדיקת דובר/ת** |
+| טַבַּחְ'תִי | Tabaxti | בישלת (לאישה) | Maknuune طَبَخ: cook |
+| אִלְקַמִיס | ilqamiiS | החולצה | **לבדיקת דובר/ת** |
+| מַאָאס | ma2aas | מידה | Maknuune مَقَاس: size |
+| מַאָאסִי | ma2aasi | המידה שלי | Maknuune مآسِي: tragedy |
+| לוֹן | loon | צבע | Maknuune لَون: colour  ; type |
+| אִלּוֹן | illoon | הצבע | Maknuune لَون: colour  ; type |
+| אַכְּבַּר | 'akbar | יותר גדול | Maknuune أَكْبَر: bigger  ; older; Adhan  ; the call of the |
+| אַזְעַ'ר | 'azGar | יותר קטן | **לבדיקת דובר/ת** |
+| אַרְחַ'ס | 'arxaS | יותר זול | Maknuune أَرْخَص: cheaper  ; cheapest |
+| אַעְ'לַא | 'aGla | יותר יקר | Maknuune أَغْلَى: more expensive.  ; most expensive.  ; dea |
+| זַרְאַא | zar2a | כחולה | Maknuune زَرْقَا: blue; use black magic to hurt the person  |
+| אַזְרַא | 'azra2 | כחול | Maknuune أَزْرَق: blue; use black magic to hurt the person  |
+| חַמְרַא | 7amra | אדומה | Maknuune حَمْرَا: red; It is a traditional type of dessert  |
+| אַחְמַר | 'a7mar | אדום | Maknuune أَحْمَر: red; It is a traditional type of dessert  |
+| עַגַ'בְּנִי | 3ajabni | מצא חן בעיניי | Maknuune عَجَب: mean acts; It is an expression that means t |
+| עַגַ'בַּתְנִי | 3ajabatni | מצאה חן בעיניי | **לבדיקת דובר/ת** |
+| מַא עַגַ'בְּנִשׁ | ma 3ajabni$ | לא מצא חן בעיניי | **לבדיקת דובר/ת** |
+| אַאִיס | 'a2iis | למדוד (אני) | **לבדיקת דובר/ת** |
+| אַעַ'יֶּר | 'aGayyer | להחליף (אני) | **לבדיקת דובר/ת** |
+| פַתוּרַא | fatuura | קבלה | **לבדיקת דובר/ת** |
+| אִלְפַתוּרַא | ilfatuura | הקבלה | **לבדיקת דובר/ת** |
+| כִּיס | kiis | שקית | Maknuune كِيس: sack  ; plastic bag; It is an idiomatic expr |
+| פוּתִי | fuuti | תיכנסי | Maknuune فُوت: enter  ; miss sth (sth escapes a person); I  |
+| פוּת | fuut | תיכנס | Maknuune فُوت: enter  ; miss sth (sth escapes a person); I  |
+| אֻאְעֻדִי | 'u23udi | שבי | Maknuune اُقْعُد: sit down |
+| אֻאְעֻד | 'u23ud | שב | Maknuune اُقْعُد: sit down |
+| שַׁרַפְתוּנַא | $arraftuuna | כיבדתם אותנו (בבואכם) | **לבדיקת דובר/ת** |
+| שָׁאי | $aay | תה | Maknuune شَاي: tea |
+| מִשְׁתָאאַא | mi$taa2a | מתגעגעת | Maknuune مُشْتَاق: missing |
+| מִשְׁתָאא | mi$taa2 | מתגעגע | Maknuune مُشْتَاق: missing |
+| אִשְׁתַאְנָא לַךּ | 'i$ta2naa lak | התגעגענו אליך | **לבדיקת דובר/ת** |
+| אִשְׁתַאְנָא לִךּ | 'i$ta2naa lik | התגעגענו אלייך | **לבדיקת דובר/ת** |
+| גִ'רָאן | jiraan | שכנים | **לבדיקת דובר/ת** |
+| אִלְגִ'רָאן | iljiraan | השכנים | **לבדיקת דובר/ת** |
+| זִיָארַא | ziyaara | ביקור | Maknuune زِيَارَة: visit |
+| בַּדְרִי | badri | מוקדם | Maknuune بَدْرِي: early |
+| לִסַּא | lissa | עדיין, עוד לא | Maknuune لِسَّه: still |
+| נִעְמַל | ni3mal | נעשה, נכין | **לבדיקת דובר/ת** |
+| יִסְלַמוּ אִידֵיךּ | yislamu 'iideek | יישר כוח (לגבר) | **לבדיקת דובר/ת** |
+| יִסְלַמוּ אִידֵיכִּי | yislamu 'iideeki | יישר כוח (לאישה) | **לבדיקת דובר/ת** |
+| סָאעְדִינִי | saa3diini | תעזרי לי | **לבדיקת דובר/ת** |
+| סָאעִדְנִי | saa3idni | תעזור לי | Maknuune سَاعِد: help |
+| חַ'לִּינִי | xalliini | תן לי, תני לי | **לבדיקת דובר/ת** |
+| גַ'רְבִּי | jarrbi | תנסי | Maknuune جَرِّب: try  ; experiment |
+| גַ'רֶבּ | jarreb | תנסה | Maknuune جَرِّب: try  ; experiment |
+| חַ'רְבָּאנֶה | xarbaane | מקולקלת | Maknuune خَرْبَان: broken down |
+| חַ'רְבָּאן | xarbaan | מקולקל | Maknuune خَرْبَان: broken down |
+| אַסַלֶּח | 'aSalle7 | לתקן (אני) | **לבדיקת דובר/ת** |
+| בִּשְׁתַעֶ'ל | bi$taGel | עובד (מכשיר) | Maknuune يِشْتِغِل: work |
+| מַא בִּשְׁתַעֶ'לְשׁ | ma bi$taGel$ | לא עובד | **לבדיקת דובר/ת** |
+| שָׁאחֶן | $aa7en | מטען | Maknuune شَاحِن: charger |
+| אִשָּׁאחֶן | i$$aa7en | המטען | Maknuune شَاحِن: charger |
+| אִנְתֶרְנֶת | 'internet | אינטרנט | **לבדיקת דובר/ת** |
+| אִלְאִנְתֶרְנֶת | il'internet | האינטרנט | **לבדיקת דובר/ת** |
+| רַאֶם | ra2em | מספר (טלפון) | Tfaddalu number; digit |
+| רַאְמַךּ | ra2mak | המספר שלך | Tfaddalu number; digit |
+| אִבְּעַתְלִי | 'ib3atli | תשלח לי | **לבדיקת דובר/ת** |
+| אִבְּעַתִילִי | 'ib3atiili | תשלחי לי | **לבדיקת דובר/ת** |
+| מֻמְכֶּן | mumken | אפשר, אולי | Maknuune مُمْكِن: maybe  ; perhaps  ; possibly |
+| וַלַא יְהִמַּךּ | wala yhimmak | אל תדאג, אין בעיה | Maknuune وَلِي: pious, religious and devout man; pious and  |
+| רַח | ra7 | עתיד: "אעשה", "יהיה" | Maknuune رَح: will |
+| אַסָאפֶר | 'asaafer | לנסוע רחוק (אני) | **לבדיקת דובר/ת** |
+| אִטָאר | 2iTaar | רכבת | Maknuune إِطَار: frame |
+| אִלְאִטָאר | il2iTaar | הרכבת | Maknuune إِطَار: frame |
+| נְשׁוּף | n$uuf | נראה (אנחנו) | **לבדיקת דובר/ת** |
+| חֻ'טַּא | xuTTa | תוכנית | Maknuune خُطَّة: plan |
+| אִלְחֻ'טַּא | ilxuTTa | התוכנית | Maknuune خُطَّة: plan |
+| אִגָּ'אי | ijjaay | הבא (בשבוע הבא) | Maknuune جَاي: coming |
+| שַׁהֶר | $aher | חודש | **לבדיקת דובר/ת** |
+| אִשַּׁהֶר | i$$aher | החודש | **לבדיקת דובר/ת** |
+| סַנֶה | sane | שנה | Maknuune سَنَى: wait for one year (as a gesture of respect  |
+| אִסַּנֶה | issane | השנה | Maknuune سَنَى: wait for one year (as a gesture of respect  |
+| קַרַרְת | qarrart | החלטתי | **לבדיקת דובר/ת** |
+| קַרַרְתִי | qarrarti | החלטת (לאישה) | **לבדיקת דובר/ת** |
+| סַפַר | safar | נסיעה, חו"ל | Maknuune سَفَر: travelling |
+| אִסַּפַר | issafar | הנסיעה | Maknuune سَفَر: travelling |
+| טַיָּארַא | Tayyaara | מטוס | Maknuune طَيَّارَة: aero plane |
+| אִטַּיָּארַא | iTTayyaara | המטוס | Maknuune طَيَّارَة: aero plane |
+| שַׁנְטַא | $anTa | תיק, מזוודה | Tfaddalu suitcase; bag |
+| שַׁנְטְתִי | $anTti | התיק שלי | Tfaddalu suitcase; bag |
+| שַׁנְטְתִךּ | $anTtik | התיק שלך (לאישה) | **לבדיקת דובר/ת** |
+| בִּסַבַּבּ | bisabab | בגלל | Maknuune سَبَب: reason; it must be like that |
+| מַע אִנּוֹ | ma3 'inno | למרות ש־ | Maknuune مَع: with  ; sb has/owns |
+| אִזַא | 'iza | אם | Tfaddalu if |
+| לַו | law | אילו, לוּ | Maknuune لَوْ: if (conditional) |
+| עַשָׁאן הֵיךּ | 3a$aan heek | לכן, בגלל זה | Maknuune عَشَان: for  ; for the sake.  ; because of; becaus |
+| וַלָא | walaa | ולא, אף | Maknuune وَلِي: pious, religious and devout man; pious and  |
+| מַע הָאדַא | ma3 haada | ובכל זאת | Maknuune مَع: with  ; sb has/owns |
+| מִתְאַכְּדֶה | mit'akkde | בטוחה | **לבדיקת דובר/ת** |
+| מִתְאַכֶּד | mit'akked | בטוח | **לבדיקת דובר/ת** |
+| מֻהִם | muhimm | חשוב | Maknuune مُهِمّ: important  ; significant |
+| מֻהִמֶּה | muhimme | חשובה | Maknuune مُهِمِّة: mission  ; task  ; assignment |
+| סַבַּבּ | sabab | סיבה | Maknuune سَبَب: reason; it must be like that |
+| אִסַּבַּבּ | issabab | הסיבה | Maknuune سَبَب: reason; it must be like that |
+| אִלְמֻשְׁכִּלֶה | ilmu$kile | הבעיה | Maknuune مُشْكِلِة: problem  ; trouble |
+| חַלּ | 7all | פתרון | Maknuune حَلّ: spreading  ; releasing  ; allowing sth to mo |
+| אִלְחַלּ | il7all | הפתרון | Maknuune حَلّ: spreading  ; releasing  ; allowing sth to mo |
+| אַחְסַן | 'a7san | יותר טוב | Maknuune أَحْسَن: best  ; better |
+| אַסְוַא | 'aswa | יותר גרוע | Maknuune قَسْوِة: cruelty  ; harshness  ; ruthlessness |
+| אַכְּתַר | 'aktar | יותר | Maknuune أَكْثَر: more, most, majority |
+| אַכְּתַר אִשִׁי | 'aktar 'i$i | הכי הרבה | Maknuune أَكْثَر: more, most, majority |
+| אַאַלּ | 'a2all | פחות | Maknuune أَقَلّ: less  ; least  ; lower  ; lowest |
+| אַסְרַע | 'asra3 | יותר מהיר | Maknuune أَسْرَع: fastest  ; quickest; fast |
+| אַבְּטַא | 'abTa2 | יותר איטי | **לבדיקת דובר/ת** |
+| אַסְהַל | 'ashal | יותר קל | Maknuune قَشَل: destitution  ; nothingness  ; obliviousness |
+| אַסְעַבּ | 'aS3ab | יותר קשה | Maknuune أَصْعَب: more/most difficult.  ; harder/hardest  ; |
+| מִן הָאדַא | min haada | מזה | Maknuune مِن: because of |
+| נַפְס אִשִּׁי | nafs i$$i | אותו דבר | Maknuune نَفْس: soul |
+| זַיּ | zayy | כמו | Maknuune زَيّ: like  ; as |
+| אִחְ'תַרְת | 'ixtart | בחרתי | **לבדיקת דובר/ת** |
+| אִחְ'תַרְתִי | 'ixtarti | בחרת (לאישה) | Maknuune اِخْتَار: choose  ; select |
+| רַאְיִי | ra2yi | לדעתי | Tfaddalu opinion |
+| רַאְיַךּ | ra2yak | דעתך | Tfaddalu opinion |
+| מְוָאפְאַא | mwaaf2a | מסכימה | Maknuune مْوَافِق: agreeing  ; approving |
+| מְוָאפֶא | mwaafe2 | מסכים | Maknuune مْوَافِق: agreeing  ; approving |
+| בְּאוּל | b2uul | אני אומר/ת | Maknuune يقُول: say; gossip; Unbelievable!; It is an expres |
+| בִּתְאוּל | bit2uul | אתה אומר | **לבדיקת דובר/ת** |
+| יִמְכִּן | yimkin | אולי | Maknuune يُمْكِن: be possible |
+| סַח | Sa77 | נכון | Maknuune صَحّ: check mark.  ; correct |
+| עַ'לַט | GalaT | טעות, לא נכון | Maknuune غَلَط: that's wrong! |
+| חַסַבּ | 7asab | תלוי | Maknuune حَسَب: according  ; depending; lineage; lineage; h |
+| בַּפַכֶּר | bafakker | אני חושב/ת | **לבדיקת דובר/ת** |
+| מַוְדוּע | mawDuu3 | נושא | Maknuune مَوْضُوع: issue |
+| אִלְמַוְדוּע | ilmawDuu3 | הנושא | Maknuune مَوْضُوع: issue |
+| מַעְאוּל | ma32uul | הגיוני, ייתכן | Maknuune مَعْقُول: plausible  ; logical  ; reasonable |
+| מִשׁ מַעְאוּל | mi$ ma32uul | לא ייאמן | Maknuune ش: not |
+| בִּזְטַ'בְּט | bizZabT | בדיוק | **לבדיקת דובר/ת** |
+| חֻר | 7urr | חופשי | Maknuune حُرّ: free  ; open  ; uncontrained |
+| חֻרַא | 7urra | חופשייה | Maknuune حُرّ: free  ; open  ; uncontrained |
+| שִׁתַא | $ita | גשם | Maknuune شِتَا: winter; It is an expression that means that |
+| אִשִּׁתַא | i$$ita | הגשם, החורף | Maknuune شِتَا: winter; It is an expression that means that |
+| שַׁמְס | $ams | שמש | Tfaddalu sun |
+| אִשַּׁמְס | i$$ams | השמש | Tfaddalu sun |
+| הַוַא | hawa | רוח, אוויר | Maknuune هوَى: hit  ; beat |
+| גַ'וּ | jaww | מזג אוויר | Maknuune جَوّ: weather; atmosphere; atmosphere; make an act |
+| אִגַּ'וּ | ijjaww | מזג האוויר | Maknuune جَوّ: weather; atmosphere; atmosphere; make an act |
+| תַלְג' | talj | שלג | Maknuune ثَلِج: snow |
+| אִתַּלְג' | ittalj | השלג | Maknuune ثَلِج: snow |
+| סֵיף | Seef | קיץ | Maknuune صَيف: Summer |
+| אִסֵּיף | iSSeef | הקיץ | Maknuune صَيف: Summer |
+| בַּלַא | bala | בלי | Maknuune بَلَا: tribulation  ; affliction; It is a binomial |
+| גָ'אכֵּית | jaakeet | מעיל, ז'קט | **לבדיקת דובר/ת** |
+| גָ'אכֵּיתִי | jaakeeti | הז'קט שלי | **לבדיקת דובר/ת** |
+| שַׁמְסִיֶּה | $amsiyye | מטרייה, שמשייה | Maknuune شَمْسِيِّة: umbrella |
+| שַׁמְסִיְּתִי | $amsiyyti | המטרייה שלי | Maknuune شَمْسِيِّة: umbrella |
+| בִּתְשַׁתִּי | bit$atti | יורד גשם | **לבדיקת דובר/ת** |
+| דָאפִי | daafi | חמים | Maknuune دَافِي: warm |
+| מְבַּלַּלֶה | mballale | רטובה | Maknuune مْبَلَّل: wet |
+| מְבַּלַּל | mballal | רטוב | Maknuune مْبَلَّل: wet |
+| מַבְּרוּךּ | mabruuk | מזל טוב | Maknuune مَبْرُوك: congrats!; congrats! |
+| עֻרְס | 3urs | חתונה | Tfaddalu wedding |
+| אִלְעֻרְס | il3urs | החתונה | Tfaddalu wedding |
+| חַפְלֶה | 7afle | מסיבה | Maknuune حَفْلِة: party |
+| אִלְחַפְלֶה | il7afle | המסיבה | Maknuune حَفْلِة: party |
+| הַדִיֶּה | hadiyye | מתנה | Maknuune هَدِيِّة: gift  ; present |
+| אִלְהַדִיֶּה | ilhadiyye | המתנה | Maknuune هَدِيِّة: gift  ; present |
+| עַרִיס | 3ariis | חתן | Maknuune عَرِيس: groom; the bride and the groom |
+| אִלְעַרִיס | il3ariis | החתן | Maknuune عَرِيس: groom; the bride and the groom |
+| עַרוּס | 3aruus | כלה | Maknuune عَرُوس: bride |
+| אִלְעַרוּס | il3aruus | הכלה | Maknuune عَرُوس: bride |
+| עִיד | 3iid | חג | Maknuune عِيد: repeat; repeat the same mistake |
+| אִלְעִיד | il3iid | החג | Maknuune عِيد: repeat; repeat the same mistake |
+| כֻּלּ סַנֶה | kull sane | שנה טובה | Maknuune كِلّ: be very tired.  ; be fed up; be sick of sth |
+| עִיד מִילָאד | 3iid miilaad | יום הולדת | Maknuune عِيد: repeat; repeat the same mistake |
+| עָאזְמִין | 3aazmiin | מזמינים | **לבדיקת דובר/ת** |
+| נֻרְאֻס | nur2uS | נרקוד | **לבדיקת דובר/ת** |
+| עֻאְבָּאלַךּ | 3u2baalak | גם אצלך (לגבר) | Maknuune عُقْبَال: see phrase; hopefully it is the same (fo |
+| עֻאְבָּאלִךּ | 3u2baalik | גם אצלך (לאישה) | Maknuune عُقْبَال: see phrase; hopefully it is the same (fo |
+| רִיָאדַא | riyaaDa | ספורט | Maknuune رِيَاضَة: sports |
+| מַשִׁי | ma$i | הליכה | Maknuune مَشَى: walk |
+| אַרְכֻּד | 'arkuD | לרוץ (אני) | **לבדיקת דובר/ת** |
+| גִ'סֶם | jisem | גוף | Maknuune جِسِم: body |
+| גִ'סְמִי | jismi | הגוף שלי | Maknuune جِسِم: body |
+| נוֹם | noom | שינה | Maknuune نَوم: sleep; sb who sleeps a lot for long hours; l |
+| אִנּוֹם | innoom | השינה | Maknuune نَوم: sleep; sb who sleeps a lot for long hours; l |
+| סִחַא | Si77a | בריאות | Maknuune صِحَّة: health |
+| אִסִּחַא | iSSi77a | הבריאות | Maknuune صِحَّة: health |
+| אִגְ'רִי | 'ijri | הרגל שלי | Maknuune أُجْرَة: fare; the repair cost that a repairman as |
+| אִגֶ'ר | 'ijer | רגל | Maknuune أُجِر: earn Hasanat |
+| אִידִי | 'iidi | היד שלי | Maknuune إِيد: hand; out of sb's hand; do sth in a hurry an |
+| אִיד | 'iid | יד | Maknuune إِيد: hand; out of sb's hand; do sth in a hurry an |
+| רֻכְּבֶּה | rukbe | ברך | Maknuune رُكْبِة: knee; Rheumatic fever that leads to sever |
+| רֻכֻּבְּתִי | rukubti | הברך שלי | Maknuune رُكُب: stirrups |
+| בַּלַּשְׁת | balla$t | התחלתי | **לבדיקת דובר/ת** |
+| בַּלַּשְׁתִי | balla$ti | התחלת (לאישה) | Maknuune بَلَّش: start |
+| וַאַפְת | wa22aft | הפסקתי | **לבדיקת דובר/ת** |
+| וַאַפְתִי | wa22afti | הפסקת (לאישה) | Maknuune وَقَّف: stand  ; stop; sth was hair-raising |
+| כֻּלּ יוֹם | kull yoom | כל יום | Maknuune كِلّ: be very tired.  ; be fed up; be sick of sth |
+| חַ'יִּי | xayyi | אחי | Maknuune خَيّ: brother; It is an idiomatic expression that  |
+| בִּגַ'נֶּן | bijannen | משגע, מהמם | Maknuune جَنِّن: drive sb crazy.  ; drive sb mad.  ; bother |
+| בִּתְגַ'נֶּן | bitjannen | משגעת, מהממת | **לבדיקת דובר/ת** |
+| עַנְגַ'דּ | 3anjadd | ברצינות, באמת | **לבדיקת דובר/ת** |
+| פְהִמִת | fhimit | הבנתי | **לבדיקת דובר/ת** |
+| פְהִמְתִי | fhimti | הבנת (לאישה) | **לבדיקת דובר/ת** |
+| נְרוּח | nruu7 | נלך | **לבדיקת דובר/ת** |
+| עַלַא רָאסִי | 3ala raasi | בשמחה, על הראש שלי | Maknuune عَلَا: rise |
+| מָאשָׁאלַּא | maa$aalla | איזה יופי, בלי עין הרע | **לבדיקת דובר/ת** |
+| וַלַא אִשִׁי | wala 'i$i | שום דבר | Maknuune وَلِي: pious, religious and devout man; pious and  |
+| פִכְּרַא | fikra | רעיון, מושג | Maknuune فِكْرَة: idea  ; notion  ; thought; by the way! |
+| הֵיךּ | heek | ככה | Maknuune هَيك: like this.  ; like that.  ; thus  ; that way |
+| שׁוּ יַעְנִי | $uu ya3ni | אז מה? מה זאת אומרת | Maknuune شُو: what |
+| בְּתִתְסַלַּא | btitsalla | משתעשע, מעביר זמן | **לבדיקת דובר/ת** |
+| בַּתְסַלַּא | batsalla | אני מעביר זמן | Maknuune يِتْسَلَّى: have fun.  ; be entertained.  ; not to |
+| סְמִעְת | smi3t | שמעתי | **לבדיקת דובר/ת** |
+| סְמִעְתִי | smi3ti | שמעת (לאישה) | **לבדיקת דובר/ת** |
+| סִר | sirr | סוד | Maknuune سِرّ: keep sth as a secret.  ; conceal |
+| אִסִּר | issirr | הסוד | Maknuune سِرّ: keep sth as a secret.  ; conceal |
+| לַא תִחְכִּי | la ti7ki | אל תספרי | Maknuune لَ: to  ; for |
+| בִּאוּל | bi2uul | הוא אומר | Maknuune قُول: say; gossip; Unbelievable!; It is an express |
+| בִּאוּלוּ | bi2uulu | אומרים | **לבדיקת דובר/ת** |
+| חַבַּת | 7abbat | התאהבה, אהבה | **לבדיקת דובר/ת** |
+| חַבּ | 7abb | אהב | Maknuune حَبّ: love  ; kiss; It is a sarcastic idiomatic ex |
+| תַרַךּ | tarak | עזב | Maknuune تَرَك: leave  ; abandon sb.  ; give sb up |
+| תְגַ'וַּזַת | tjawwazat | התחתנה | **לבדיקת דובר/ת** |
+| תְגַ'וַּז | tjawwaz | התחתן | Maknuune تْجَوَّز: get married |
+| נָאס | naas | אנשים | Maknuune نَاس: people; it is an expression that means that  |
+| אִנָּאס | innaas | האנשים | Maknuune نَاس: people; it is an expression that means that  |
+| כִּזִבּ | kizib | שקר | **לבדיקת דובר/ת** |
+| בַּסַדֶּא | baSadde2 | מאמין/ה | **לבדיקת דובר/ת** |
+| מַא בַּסַדֶּאְשׁ | ma baSadde2$ | לא מאמין/ה | **לבדיקת דובר/ת** |
+| מִין אָאל | miin 2aal | מי אמר | Maknuune مِين: who? |
+| עַ'רִיבֶּה | Gariibe | מוזרה | Maknuune غَرِيب: weird  ; strange; stranger |
+| עַ'רִיבּ | Gariib | מוזר | Maknuune غَرِيب: weird  ; strange; stranger |
+| סִעֶר | si3er | מחיר | Maknuune سِعِر: price |
+| אִסִּעֶר | issi3er | המחיר | Maknuune سِعِر: price |
+| אָאחֶ'ר סִעֶר | 'aaxer si3er | מחיר אחרון | Maknuune آخِر: last; the youngest child; very far; very far |
+| נַזִּל | nazzil | תוריד | Maknuune نَزِّل: take sth down.  ; send sth down.  ; make s |
+| נַזְּלִי | nazzli | תורידי | Maknuune نَزِّل: take sth down.  ; send sth down.  ; make s |
+| חַ'סֶם | xaSem | הנחה | Maknuune خَصِم: discount; rival  ; competitor; discounts; r |
+| חְ'סָארַא | xSaara | חבל, הפסד | **לבדיקת דובר/ת** |
+| בַּדְפַע | badfa3 | אני משלם/ת | Maknuune يِدْفَع: pay; pay the price heavily; pay in cash |
+| בְּתִסְתָאהֶל | btistaahel | שווה את זה | **לבדיקת דובר/ת** |
+| נֻסּ | nuSS | חצי | Maknuune نُصّ: state  ; make a stipulation |
+| חַ'פִיפֶה | xafiife | קלה | Maknuune خَفِيف: light; very elegant and ridy.  ; not deman |
+| חַ'פִיף | xafiif | קל | Maknuune خَفِيف: light; very elegant and ridy.  ; not deman |
+| תְאִילֶה | t2iile | כבדה | Maknuune ثْقِيل: heavy  ; taciturn; humorless  ; sb who is  |
+| תְאִיל | t2iil | כבד | Maknuune ثْقِيل: heavy  ; taciturn; humorless  ; sb who is  |
+| תַּפַאְנַא | ttafa2na | סגרנו, הסכמנו | **לבדיקת דובר/ת** |
+| נַוְּעִיֶּה | naww3iyye | איכות | **לבדיקת דובר/ת** |
+| לַא תִזְעַל | la tiz3al | אל תיעלב | Maknuune لَ: to  ; for |
+| לַא תִזְעַלִי | la tiz3ali | אל תיעלבי | Maknuune لَ: to  ; for |
+| עַ'לְטָאנֶה | GalTaane | טועה (אישה) | **לבדיקת דובר/ת** |
+| עַ'לְטָאן | GalTaan | טועה (גבר) | **לבדיקת דובר/ת** |
+| בִּכַּפִּי | bikaffi | מספיק | Maknuune يِتْشَفَّى: gloat over sb's pain/misfortune |
+| לַא תְסַרֶח' | la tSarrex | אל תצעק | Maknuune لَ: to  ; for |
+| לַא תְסַרְחִ'י | la tSarrxi | אל תצעקי | Maknuune لَ: to  ; for |
+| מַעַךּ חַא | ma3ak 7a22 | אתה צודק | Maknuune مَعَك: rub |
+| מַעִךּ חַא | ma3ik 7a22 | את צודקת | Maknuune مَعِك: rubbing |
+| סָאמְחִינִי | saam7iini | תסלחי לי | **לבדיקת דובר/ת** |
+| סָאמִחְנִי | saami7ni | תסלח לי | Maknuune سَامِح: forgive |
+| אַסְדִי | 2aSdi | הכוונה שלי | Maknuune قَصِد: intention  ; purpose |
+| אַסְדִךּ | 2aSdik | הכוונה שלך (לאישה) | Maknuune قَصِد: intention  ; purpose |
+| מֻסְתַחִיל | musta7iil | אי אפשר, לא ייתכן | Maknuune مُسْتَحِيل: impossible |
+| דָאיְמַן | daayman | תמיד | Tfaddalu always |
+| וַלַא מַרַא | wala marra | אף פעם | Maknuune وَلِي: pious, religious and devout man; pious and  |
+| תְסָאלַחְנַא | tSaala7na | השלמנו | **לבדיקת דובר/ת** |
+| רַאֶם עַ'לַט | ra2em GalaT | מספר לא נכון | Tfaddalu number; digit |
+| מֻאָאבַּלֶה | mu2aabale | ראיון | Maknuune مُقَابَلِة: interview |
+| אִלְמֻאָאבַּלֶה | ilmu2aabale | הראיון | Maknuune مُقَابَلِة: interview |
+| חִ'בְּרַא | xibra | ניסיון | Maknuune خِبْرَة: experience |
+| שִׁרְכֶּה | $irke | חברה (עסק) | Maknuune شِرْكِة: company |
+| אִשִּׁרְכֶּה | i$$irke | החברה | Maknuune شِرْكِة: company |
+| בַּבַּלֶּשׁ | baballe$ | אני מתחיל/ה | **לבדיקת דובר/ת** |
+| בִּתְבַּלֶּשׁ | bitballe$ | אתה מתחיל | **לבדיקת דובר/ת** |
+| תְעַלַּמְת | t3allamt | למדתי | **לבדיקת דובר/ת** |
+| תְעַלַּמְתִי | t3allamti | למדת (לאישה) | Maknuune تْعَلَّم: learn |
+| לֻעַ'א | luGa | שפה | Maknuune لُغَة: language |
+| עִבְּרָאנִי | 3ibraani | עברית | Maknuune عِبْرَانِي: Hebrew |
+| גָ'אמְעַא | jaam3a | אוניברסיטה | Maknuune جَامْعَة: university |
+| בִּגָּ'אמְעַא | bijjaam3a | באוניברסיטה | Maknuune جَامْعَة: university |
+| שָׁאטְרַא | $aaTra | חרוצה, מוכשרת | Tfaddalu clever (f); smart (f) |
+| שָׁאטֶר | $aaTer | חרוץ, מוכשר | Maknuune شَاطِر: smart |
+| סֻאָאל | su2aal | שאלה | Maknuune سُؤَال: question |
+| גַ'וָאבּ | jawaab | תשובה | Maknuune جَوَاب: answer |
+| בִּנָאיֶה | binaaye | בניין | Maknuune بِنَايِة: building |
+| אִלְבִּנָאיֶה | ilbinaaye | הבניין | Maknuune بِنَايِة: building |
+| כֻּלְּנַא | kullna | כולנו | **לבדיקת דובר/ת** |
+| כֻּלְּכֻּם | kullkum | כולכם | **לבדיקת דובר/ת** |
+| בִּגִ'יבּוּ | bijiibu | הם מביאים | **לבדיקת דובר/ת** |
+| בִּגִ'יבּ | bijiib | הוא מביא | Maknuune جِيب: bring  ; score  ; pick sb up from a place; I |
+| יַלַּא נִמְשִׁי | yalla nim$i | יאללה, זזנו | Maknuune يَلَّا: come on! |
+| מִנְשָׁאן | min$aan | בשביל | **לבדיקת דובר/ת** |
+| מִסְתַעְגְ'לֶה | mista3jle | ממהרת | Maknuune مِسْتَعْجِل: being in a hurry |
+| מִסְתַעְגֶ'ל | mista3jel | ממהר | Maknuune مِسْتَعْجِل: being in a hurry |
+| בִּסֻרְעַא | bisur3a | מהר | Maknuune سُرْعَة: speed  ; quickness; quickly |
+| נִתְגַ'מַּע | nitjamma3 | ניפגש, נתאסף | **לבדיקת דובר/ת** |
+| סוֹת | Soot | קול | Maknuune صَوت: vote  ; voice  ; sound  ; vote  ; votes  ; v |
+| אִסּוֹת | iSSoot | הקול | Maknuune صَوت: vote  ; voice  ; sound  ; vote  ; votes  ; v |
+| מַזְבּוּט | mazbuuT | נכון, בדיוק ככה | **לבדיקת דובר/ת** |
+| מִסְתַנִּיֶּה | mistanniyye | מחכה (אישה) | **לבדיקת דובר/ת** |
+| מִסְתַנִּי | mistanni | מחכה (גבר) | Maknuune مِسْتَنِّي: waiting  ; anticipating |
+| נָאאֶס | naa2eS | חסר | Maknuune نَاقِص: inhumane  ; bad |
+| דוֹר | door | תור | Maknuune دَور: floor  ; role; That time |
+| דוֹרִי | doori | התור שלי | Tfaddalu course; turn |
+| הַסַּא | hassa | עכשיו (ירדן) | Maknuune هَسَّا: now |
+| גָאל | gaal | אמר (ירדן) | **לבדיקת דובר/ת** |
+| גָאלַת | gaalat | אמרה (ירדן) | **לבדיקת דובר/ת** |
+| שְׁלוֹנַךּ | $loonak | מה שלומך (לגבר) | Maknuune شْلَون: how |
+| שְׁלוֹנִךּ | $loonik | מה שלומך (לאישה) | Maknuune شْلَون: how |
+| וֵינְכֻּם | weenkum | איפה אתם | **לבדיקת דובר/ת** |
+| גַהְוֶה | gahwe | קפה (ירדן) | **לבדיקת דובר/ת** |
+| זֵינַא | zeena | טובה, בסדר | **לבדיקת דובר/ת** |
+| זֵין | zeen | טוב, בסדר | **לבדיקת דובר/ת** |
+| בַּגוּל | baguul | אני אומר (ירדן) | **לבדיקת דובר/ת** |
+| גַלְבִּי | galbi | ליבי, יקירי (ירדן) | **לבדיקת דובר/ת** |
+| אַבְּשֶׁר | 'ab$er | בשמחה, יהיה בסדר (לגבר) | **לבדיקת דובר/ת** |
+| אַבְּשְׁרִי | 'ab$ri | בשמחה, יהיה בסדר (לאישה) | **לבדיקת דובר/ת** |
+| הַלַא | hala | היי, ברוך הבא | Maknuune هَلَا: welcome! |
+| הַיְדִי | haydi | זאת (לבנון) | **לבדיקת דובר/ת** |
+| הַיְדַא | hayda | זה (לבנון) | **לבדיקת דובר/ת** |
+| מֶרְסִי | mersi | תודה (לבנון) | **לבדיקת דובר/ת** |
+| בּוֹנְג'וּר | bonjuur | בוקר טוב (לבנון) | **לבדיקת דובר/ת** |
+| שׁוּ פִי | $uu fii | מה קורה | Maknuune شُو: what |
+| כְּתִיר חִלוּ | ktiir 7ilu | מאוד יפה | Maknuune كْثِير: a lot of.  ; many; fastidious; not more th |
+| מַא בַּדִּי | ma baddi | אני לא רוצה (לבנון) | **לבדיקת דובר/ת** |
+| בַּדִּי | baddi | אני רוצה (לבנון) | Maknuune بَدَّى: be altruistic towards sb and prioritize hi |
+| לֵיכִּי | leeki | תראי | **לבדיקת דובר/ת** |
+| לֵיךּ | leek | תראה | **לבדיקת דובר/ת** |
+| תֻאְבֻּרְנִי | tu2burni | את כל חיי | **לבדיקת דובר/ת** |
+| חַ'לַס בַּאַא | xalaS ba2a | נו, די כבר | Tfaddalu to finish; to end (intr.) |
+| מְבַּלַא | mbala | דווקא כן | **לבדיקת דובר/ת** |
+| נִיָּאלַךּ | niyyaalak | אשריך (לגבר) | Maknuune نِيَّال: lucky  ; sb is very lucky |
+| נִיָּאלִךּ | niyyaalik | אשרייך (לאישה) | Maknuune نِيَّال: lucky  ; sb is very lucky |
+| עַלַא עֵינִי | 3ala 3eeni | בשמחה, על עיני | Maknuune عَلَا: rise |
+| אֵי | 'ee | כן (סוריה, לבנון) | Maknuune أَي: yes! |
+| לַךּ | lak | תשמע, אהה (סוריה) | Maknuune لَ: to  ; for |
+| שׁוּ אִסַּא | $uu 2iSSa | מה הסיפור | Maknuune شُو: what |
+| הָאד | haad | זה (סוריה) | Maknuune هَاد: there (expletive) |
+| הֵיךּ שִׁי | heek $i | משהו כזה | Maknuune هَيك: like this.  ; like that.  ; thus  ; that way |
+| מוּ | muu | לא (סוריה) | Maknuune مُو: not |
+| אֵיוַא | 'eewa | כן, בדיוק | **לבדיקת דובר/ת** |
+| תִכְּרַמִי | tikrami | בכבוד (לאישה) | **לבדיקת דובר/ת** |
+| תִכְּרַם | tikram | בכבוד (לגבר) | **לבדיקת דובר/ת** |
+| אַהְלֵין | 'ahleen | אהלן אהלן | **לבדיקת דובר/ת** |
+| בְּתַעְרֶף | bta3ref | אתה יודע | **לבדיקת דובר/ת** |
+| בְּתַעְרְפִי | bta3rfi | את יודעת | **לבדיקת דובר/ת** |
+| אִזַּיַּךּ | 'izzayyak | מה שלומך (לגבר, מצרים) | **לבדיקת דובר/ת** |
+| אִזַּיִּךּ | 'izzayyik | מה שלומך (לאישה, מצרים) | **לבדיקת דובר/ת** |
+| אֵיה | 'eeh | מה (מצרים) | **לבדיקת דובר/ת** |
+| דִי | di | זאת (מצרים) | Maknuune دَي: see phrase; Hurry up!.  ; quickly |
+| דַא | da | זה (מצרים) | **לבדיקת דובר/ת** |
+| עַיְזַא | 3ayza | רוצה (אישה, מצרים) | **לבדיקת דובר/ת** |
+| עַיֶז | 3ayez | רוצה (גבר, מצרים) | **לבדיקת דובר/ת** |
+| דִלְוַאְתִי | dilwa2ti | עכשיו (מצרים) | **לבדיקת דובר/ת** |
+| כְּוַיֶּסַא | kwayyesa | טובה, בסדר (מצרים) | Tfaddalu fine; OK; good |
+| כְּוַיֶּס | kwayyes | טוב, בסדר (מצרים) | Tfaddalu fine; OK; good |
+| אַוִי | 'awi | מאוד (מצרים) | Maknuune قَوِي: strong  ; malicious  ; wicked; brazenly |
+| פֵין | feen | איפה (מצרים) | Tfaddalu where? |
+| מִשׁ עָארֶף | mi$ 3aaref | לא יודע (מצרים) | Maknuune ش: not |
+| מִשׁ עַרְפַא | mi$ 3arfa | לא יודעת (מצרים) | Maknuune ش: not |
+| גַמִילַא | gamiila | יפה (מצרים, אישה) | **לבדיקת דובר/ת** |
+| גַמִיל | gamiil | יפה (מצרים, גבר) | **לבדיקת דובר/ת** |
+| בַּסּ כִּדַא | bass kida | זהו, זה הכול | Maknuune بَسّ: knead the dough with some extra oil |
+| אִזָּאי | 'izzaay | איך (מצרים) | **לבדיקת דובר/ת** |
