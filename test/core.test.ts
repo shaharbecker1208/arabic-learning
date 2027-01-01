@@ -110,3 +110,14 @@ test('without script nothing of it appears; with it, every letter is taught once
   assert.deepEqual(merge(empty(),s).letters,s.letters);assert.equal(merge({...empty(),abc:{on:false,at:5}},s).abc!.on,false);
 });
 test('words from earlier passengers open every lesson',()=>{walk(false,(o,_,u,k)=>{if(u!==UNITS[0])for(const e of o.slice(0,3))assert.ok((e.k==='hear'||e.k==='pick')&&!u.words.includes(e.w),u.id+k)})});
+test('a sentence may be said in another order that is surely fine, and a mistake says what was different',async()=>{
+  const {built,orders,said,plain}=await import('../src/exercises.ts');
+  const s=UNITS.flatMap(u=>u.sents).find(x=>x.g==='עכשיו מגיע.')!,he=s.t.map(t=>t.he);
+  assert.deepEqual(built(s,he),{ok:true});assert.ok(built(s,[...he].reverse()).ok&&built(s,[...he].reverse()).why);
+  const miss=built(s,he.slice(1));assert.ok(!miss.ok&&miss.why!.startsWith('חסר: '+he[0]+' = '+s.t[0].g));
+  for(const u of UNITS)for(const x of u.sents){
+    const own=x.t.map(t=>t.he);assert.ok(said(plain(x.g)).includes(' = '));
+    for(const o of orders(x)){assert.deepEqual([...o].sort(),[...own].sort());assert.notDeepEqual(o,own)}
+    for(let i=0;i<own.length;i++){const r=built(x,own.filter((_,j)=>j!==i));assert.ok(!r.ok&&r.why&&!r.why.includes('= undefined')&&!/= ( |$)/.test(r.why),x.g)}
+  }
+});

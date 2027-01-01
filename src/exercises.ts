@@ -1,4 +1,4 @@
-import {FRESH,UNITS,WORDS,half,type Item,type Sent,type Unit} from './content.ts';
+import {FRESH,UNITS,WORDS,half,text,type Item,type Sent,type Unit} from './content.ts';
 import {LETTERS,alike,can,inArabic,metBy} from './letters.ts';
 import {toReturn,type State} from './state.ts';
 /** One form of a word, to be matched with its meaning. */
@@ -110,3 +110,31 @@ export const review=(ids:string[]):Ex[]=>{const ws=ids.map(i=>WORDS.get(i)).filt
 // two listening questions per unit, in order; the learner starts at the first unit with a miss
 export const placement=(max:number)=>UNITS.slice(0,max).flatMap((u,i)=>shuffle(u.words).slice(0,2).map(w=>({unit:i,ex:q('hear',w,u.words)})));
 export {bare};
+
+/** What was chosen instead, so that a mistake says something. By spelling, and by translation. */
+const SAID=new Map<string,string>(),HE=new Map<string,string>();
+for(const u of UNITS){for(const w of u.words)for(const f of w.forms)if(!HE.has(f.he))HE.set(f.he,f.g);for(const s of [...u.sents,...u.call.lines]){SAID.set(plain(s.g),text(s.t));for(const t of s.t)if(!HE.has(t.he))HE.set(t.he,t.g)}}
+export const said=(g:string)=>SAID.has(g)?`${SAID.get(g)} = ${g}`:g;
+const TIME=new Set(['bukra','today','halla2','imbareh','subuh','leel','a7ad','jum3a']),ASK=new Set(['shu','miin','leesh','kiif','emta','ween','inno','inshalla','sabt','khamis']);
+const TIED=new Set(['min','mish','baad','qabl','willa','yimkin','la2']);   // these hold on to the word after them
+/** The other order that is surely fine too: a word of time moves from one end of its clause to the other. */
+export function orders(s:Sent):string[][]{
+  const o:string[][]=[],ts=s.t;
+  for(let a=0;a<ts.length;){
+    let b=a;while(b<ts.length-1&&!ts[b].p)b++;
+    const c=ts.slice(a,b+1),turn=(n:typeof c)=>o.push([...ts.slice(0,a),...n,...ts.slice(b+1)].map(t=>t.he)),time=(i:number)=>TIME.has(c[i].w??''),free=c.length>1&&!c.some(t=>ASK.has(t.w??'')||t.he==='וּ');
+    // not when the word before belongs to it, as in "not tomorrow" or "from today"
+    if(free&&time(0)&&!time(1)&&!TIED.has(c[1].w??''))turn([...c.slice(1),c[0]]);
+    else if(free&&time(c.length-1)&&!TIED.has(c[c.length-2].w??'')&&!time(c.length-2))turn([c[c.length-1],...c.slice(0,-1)]);
+    a=b+1;
+  }
+  return o;
+}
+/** A sentence put together from tiles: is it right, and if not, what is different about it. */
+export function built(s:Sent,mine:string[]):{ok:boolean;why?:string}{
+  const want=s.t.map(t=>t.he),same=(a:string[])=>a.join('|')===mine.join('|');
+  if(same(want))return {ok:true};
+  if(orders(s).some(same))return {ok:true,why:'גם הסדר שלך נכון. כאן אמרו:'};
+  const extra=[...mine],miss=want.filter(w=>{const i=extra.indexOf(w);if(i<0)return true;extra.splice(i,1);return false}),t=(h:string)=>`${h} = ${s.t.find(x=>x.he===h)?.g??HE.get(h)??''}`;
+  return {ok:false,why:!extra.length&&!miss.length?'המילים נכונות, רק הסדר שונה ממה ששמעת.':miss.length+extra.length>2?undefined:[...miss.map(h=>'חסר: '+t(h)),...extra.map(h=>'מיותר: '+t(h))].join(' · ')};   // more than two: the answer itself is clearer
+}

@@ -322,6 +322,27 @@
 | מַגְ'נוּנֶה | majnuune | משוגעת | Maknuune مَجْنُون: crazy; Psychiatric Hospitals; insane tal |
 | מָאלַךּ | maalak | מה יש לך (לגבר) | Maknuune example (مالك ماشي...) |
 | מָאלִךּ | maalik | מה יש לך (לאישה) | Maknuune example (مالك) |
+| וְסִלְת | wSilt | הגעתי | **לבדיקת דובר/ת** |
+| וְסִלְתִי | wSilti | הגעת (לאישה) | **לבדיקת דובר/ת** |
+| סָאמְעַה | saam3A | שומעת | **לבדיקת דובר/ת** |
+| סָאמִע | saami3 | שומע | Maknuune سَامِع: listening  ; hearing |
+| סָאמְעְנִי | saam3ni | אתה שומע אותי | Maknuune سَامِع: listening  ; hearing |
+| סָאמְעִךּ | saam3ik | שומע אותך (לאישה) | Maknuune سَامِع: listening  ; hearing |
+| סָאמְעַךּ | saam3Ak | שומע אותך (לגבר) | **לבדיקת דובר/ת** |
+| סוֹת | Soot | קול | Maknuune صَوت: vote  ; voice  ; sound  ; vote  ; votes  ; v |
+| סוֹתַךּ | Sootak | הקול שלך (לגבר) | Maknuune صَوت: vote  ; voice  ; sound  ; vote  ; votes  ; v |
+| סוֹתִךּ | Sootik | הקול שלך (לאישה) | Maknuune صَوت: vote  ; voice  ; sound  ; vote  ; votes  ; v |
+| וָאדִח | waaDi7 | ברור | Maknuune وَاضِح: clear |
+| כַּמָאן מַרַא | kamaan marra | עוד פעם | Maknuune كَمَان: as well.  ; also; also  ; as well |
+| עִידִי | 3iidi | תגידי שוב | Maknuune عِيد: repeat; repeat the same mistake |
+| אִלְחַ'טּ | ilxaTT | הקו | Maknuune خَطّ: line  ; handwriting; mobile line |
+| חַ'טּ | xaTT | קו | Maknuune خَطّ: line  ; handwriting; mobile line |
+| אִנְאַטַע | in2aTa3 | נקטע, התנתק | Maknuune اِنْقَطَع: be cut.  ; cease to exist.  ; stay away |
+| רֻדִּי | ruddi | תעני | Maknuune رُدّ: answer  ; follow sb's advice.  ; close sth p |
+| רֻדּ | rudd | תענה | Maknuune رُدّ: answer  ; follow sb's advice.  ; close sth p |
+| בַּרְגַ'ע | barja3 | אני חוזר, אני חוזרת | Maknuune يِرْجَع: return  ; come back; It is an idiomatic e |
+| בַּתִּסִל | battiSil | אני מתקשר, אני מתקשרת | **לבדיקת דובר/ת** |
+| שַׁחְן | $a7n | סוללה, טעינה | **לבדיקת דובר/ת** |
 | עֻ'רְפֶה | Gurfe | חדר | Maknuune غُرْفِة: room |
 | בִּלְעֻ'רְפֶה | bilGurfe | בחדר | Maknuune غُرْفِة: room |
 | אִלְעֻ'רְפֶה | ilGurfe | החדר | Maknuune غُرْفِة: room |
@@ -782,7 +803,6 @@
 | מִסְתַעְגֶ'ל | mista3jel | ממהר | Maknuune مِسْتَعْجِل: being in a hurry |
 | בִּסֻרְעַא | bisur3a | מהר | Maknuune سُرْعَة: speed  ; quickness; quickly |
 | נִתְגַ'מַּע | nitjamma3 | ניפגש, נתאסף | **לבדיקת דובר/ת** |
-| סוֹת | Soot | קול | Maknuune صَوت: vote  ; voice  ; sound  ; vote  ; votes  ; v |
 | אִסּוֹת | iSSoot | הקול | Maknuune صَوت: vote  ; voice  ; sound  ; vote  ; votes  ; v |
 | מַזְבּוּט | mazbuuT | נכון, בדיוק ככה | **לבדיקת דובר/ת** |
 | מִסְתַנִּיֶּה | mistanniyye | מחכה (אישה) | **לבדיקת דובר/ת** |

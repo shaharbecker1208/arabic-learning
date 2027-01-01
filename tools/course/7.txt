@@ -217,7 +217,7 @@ r f 'inta $aaTer, ya3ni... Tayyeb. = אתה מוכשר, כלומר... טוב.
 - *mustajel: mista3jle=ממהרת; mista3jel=ממהר | 
 - sur3a: bisur3a=מהר | 
 - ijmaa: nitjamma3=ניפגש, נתאסף | 
-- sawt: Soot=קול; iSSoot=הקול | 
+- sawt: iSSoot=הקול | עם ה־: {iSSoot}. בלי: {Soot}, כמו אצל וליד.
 - mzbut: mazbuuT=נכון, בדיוק ככה | כשמזמינים קפה: בינוני סוכר.
 - *mistanni: mistanniyye=מחכה (אישה); mistanni=מחכה (גבר) | 
 - naqes: naa2eS=חסר | 

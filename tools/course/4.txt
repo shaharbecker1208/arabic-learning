@@ -14,6 +14,55 @@ r m2 'ana bi$$uGul, yaa majnuun! = אני בעבודה, משוגע!
 n m Tayyeb. bukra, 'in$aalla! = טוב. מחר, בעזרת השם!
 r m2 'in$aalla. yalla! = בעזרת השם. יאללה!
 ? למה פאדי צועק? | הוא שמח, אח שלו בא מחר | מישהו הרגיז אותו | הטלפון שלו מקולקל
+# phone | שומעים אותי? | הגעתי, הקו נקטע, אחזור אליך | וליד | m | curly | dark | 2 | sage | צועק לטלפון, כאילו זה יעזור. | אמר "הגעתי" ארבע פעמים. בחמישית שמעו. | headset
+- wsilt: wSilt=הגעתי; wSilti=הגעת (לאישה) | גם "הגעת" לגבר נשמע בדיוק ככה: {wSilt}.
+- *samia: saam3A=שומעת; saami3=שומע | אותו שורש כמו "שומע" בעברית.
+- samini: saam3ni=אתה שומע אותי | כך שואלים גבר: {'aloo, saam3ni?}
+- *samak: saam3ik=שומע אותך (לאישה); saam3Ak=שומע אותך (לגבר) | כך אומר גבר.
+- sot: Soot=קול; Sootak=הקול שלך (לגבר); Sootik=הקול שלך (לאישה) |
+- wadih: waaDi7=ברור |
+- again: kamaan marra=עוד פעם | כשלא שומעים, זה כל מה שצריך לומר. לגבר ולאישה.
+- iid: 3iidi=תגידי שוב | כך אומרים לאישה.
+- khatt: ilxaTT=הקו; xaTT=קו |
+- inqata: in2aTa3=נקטע, התנתק |
+- *rudd: ruddi=תעני; rudd=תענה | לטלפון או להודעה.
+- barja: barja3=אני חוזר, אני חוזרת |
+- battisil: battiSil=אני מתקשר, אני מתקשרת |
+- shahn: $a7n=סוללה, טעינה | {ma fii$ $a7n} זה "נגמרה הסוללה".
+~ fiik=אליך (לגבר); fiiki=אלייך (לאישה); ma3ak=איתך (לגבר)
+s m 'aloo, saam3ni? = הלו, אתה שומע אותי?
+s f mi$ saam3A mnii7. = אני לא שומעת טוב.
+s m wSilt. 'ana bilma7aTTa. = הגעתי. אני בתחנה.
+s f Sootak mi$ waaDi7. = הקול שלך לא ברור.
+s m 3iidi, mi$ saami3. = תגידי שוב, אני לא שומע.
+s f ma 3indii$ $a7n. = אין לי סוללה.
+s m ilxaTT in2aTa3. = הקו נקטע.
+s f battiSil fiik ba3d $wayy. = אני מתקשרת אליך עוד מעט.
+c הגעתי! | וליד מתקשר כדי לומר מילה אחת.
+n m 'aloo? wSilt! = הלו? הגעתי!
+r f 'aloo? miin? = הלו? מי זה?
+n m 'ana! saam3ik! = אני! אני שומע אותך!
+r f Sootak mi$ waaDi7. kamaan marra! = הקול שלך לא ברור. עוד פעם!
+n m wSilt! 'ana bilma7aTTa! = הגעתי! אני בתחנה!
+r f mi$ saam3A! ween? = אני לא שומעת! איפה?
+n m bilma7aTTa! 'aloo? = בתחנה! הלו?
+r f 'aa, halla2 saam3A. = כן, עכשיו אני שומעת.
+n m Tayyeb. ma 3indii$ $a7n. battiSil fiiki ba3deen. = טוב. אין לי סוללה. אתקשר אלייך אחר כך.
+? למה השיחה כל כך קשה? | לא שומעים טוב | הם כועסים זה על זה | הוא לא יודע איפה הוא
+g וליד מנסה שוב. הקליטה לא. | samia wadih again khatt shahn wsilt
+r f 'aloo? rudd, yalla! = הלו? תענה, יאללה!
+n m 'aloo! wSilt! = הלו! הגעתי!
+r f Sootak mi$ waaDi7! = הקול שלך לא ברור!
+n m w halla2? waaDi7? = ועכשיו? ברור?
+r f mi$ saam3A! kamaan marra! = אני לא שומעת! עוד פעם!
+n m wSilt! wSilt! = הגעתי! הגעתי!
+r f ilxaTT mi$ waaDi7. kamaan marra! = הקו לא ברור. עוד פעם!
+n m bilbeet! 'ana saami3, w 'inti? = בבית! אני שומע, ואת?
+r f halla2 saam3A! = עכשיו אני שומעת!
+n m Tayyeb. ma 3indii$ $a7n! = טוב. אין לי סוללה!
+r f $a7n? lee$ ma fii$ $a7n? = סוללה? למה אין סוללה?
+n m 'aloo? 'aloo? ilxaTT in2aTa3! = הלו? הלו? הקו נקטע!
+? איך נגמרה השיחה? | נגמרה לו הסוללה | היא ניתקה בכעס | הוא הגיע אליה
 # home | הכול בבית | חדרים, דלתות, ואיפה המפתח | הודא | f | scarf:#b98a5e | dark | 1 | dark | מחפשת משהו בתיק. | המפתח היה בדלת. הטלפון היה ביד. | lamp
 - ghurfe: Gurfe=חדר; bilGurfe=בחדר; ilGurfe=החדר | 
 - matbakh: maTbax=מטבח; bilmaTbax=במטבח | אותו שורש כמו "טבח" בעברית.
