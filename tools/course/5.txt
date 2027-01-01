@@ -39,7 +39,7 @@ r f w bil'aaxer? = ובסוף?
 n m 'isma3i! bil'aaxer 'ajat Saa7ibti, w 2aalat: ween iljizdaan? = תשמעי! בסוף באה חברה שלי, ואמרה: איפה הארנק?
 r f w ween la2eet iljizdaan? = ואיפה מצאת את הארנק?
 n m bijeebti. = בכיס שלי.
-r f kamaan marra? = עוד פעם?
+r f kamaan hal marra? = גם הפעם?
 n m la2eet jizdaani, xalaS! = מצאתי את הארנק שלי, זהו!
 ? איפה היה הארנק הפעם? | שוב בכיס | בשוק | אצל החברה
 # who2 | איך הוא נראה? | גבוה, נמוך, מצחיק, חכם | לולו | f | short | brown | 1 | clay | מתארת מישהו, ובלי הפסקה. | גבוה, עם משקפיים. ישב לידה כל הזמן. | glasses
