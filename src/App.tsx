@@ -32,7 +32,7 @@ const OLD='basics hello polite smalltalk who where numbers time family grocery n
 const origin=(s:State)=>Math.max(0,UNITS.findIndex(u=>u.id===(s.from??OLD[s.start??0])));
 /** The logo: a speech bubble that is also a bus, with one passenger at the window. */
 const Mark=()=><span className="mark"><svg viewBox="68 116 376 318" aria-hidden="true"><path d="M136 120h240a64 64 0 0 1 64 64v112a64 64 0 0 1-64 64H222l-86 70v-70a64 64 0 0 1-64-64V184a64 64 0 0 1 64-64z" fill="var(--lg)"/><path d="M148 170h64a32 32 0 0 1 32 32v52a32 32 0 0 1-32 32h-64a32 32 0 0 1-32-32v-52a32 32 0 0 1 32-32zM300 170h64a32 32 0 0 1 32 32v52a32 32 0 0 1-32 32h-64a32 32 0 0 1-32-32v-52a32 32 0 0 1 32-32z" fill="var(--lgw)"/><path d="M332 196a28 28 0 1 1 0 56 28 28 0 0 1 0-56zM284 286c2-30 20-42 48-42s46 12 48 42z" fill="var(--t3)"/></svg>שו קאל?</span>;
-const By=()=><footer className="by"><Mark/><span>נוצר ע"י שחר בקר</span><a href="https://github.com/shaharbecker1208" target="_blank" rel="noreferrer" aria-label="שחר בקר ב־GitHub"><Brand n="github"/></a><a href="https://www.linkedin.com/in/shahar-becker/" target="_blank" rel="noreferrer" aria-label="שחר בקר ב־LinkedIn"><Brand n="linkedin"/></a></footer>;
+const By=()=><footer className="by"><Mark/><span>נוצר ע"י שחר בקר</span><a className="t" href="#/why">החזון</a><a href="https://github.com/shaharbecker1208" target="_blank" rel="noreferrer" aria-label="שחר בקר ב־GitHub"><Brand n="github"/></a><a href="https://www.linkedin.com/in/shahar-becker/" target="_blank" rel="noreferrer" aria-label="שחר בקר ב־LinkedIn"><Brand n="linkedin"/></a></footer>;
 /** The top of every tab: the same window as at home, and someone sitting by it. */
 const Tab=({title,lead,who,children}:{title:string;lead?:string;who:string|Look;children:React.ReactNode})=><main className="tab"><header><Outside/><div><h1>{title}</h1>{lead&&<p>{lead}</p>}</div><span className="by-window"><Face p={typeof who==='string'?PEOPLE[who]:who}/></span></header><div className="page">{children}</div></main>;
 
@@ -67,6 +67,7 @@ function Main(){
   const abc=(on:boolean)=>update(x=>({...x,abc:{on,at:Date.now()}}));
   const named=(name:string)=>update(x=>({...x,me:{...x.me,name,at:Date.now()}}));
   if(recover)return <div className="shell"><Me abc={abc} named={named} ses={ses} sync={sync} s={s} recover={recover} onRecovered={()=>srec(false)} out={()=>set(empty())}/></div>;
+  if(a==='why')return <Why look={s.me?.look}/>;   // open to everyone, also before signing up
   if(locked&&s.start!==null)return <Join s={s} named={named}/>;
   if(s.start===null)return <Start named={named} locked={locked} inside={inside} wait={inside&&sync!=='ok'&&sync!=='err'} onDone={(n,ok)=>{update(x=>{const words={...x.words};UNITS.slice(0,n).forEach(u=>u.words.forEach(w=>{words[w.id]??={b:2,due:Date.now()+2*864e5,s:Date.now()}}));ok.forEach(id=>{words[id]=grade(words[id],true)});return {...x,start:n,from:UNITS[n].id,words}});go(`/l/${UNITS[n].id}/0`)}}/>;
   if(a==='l'){
@@ -90,14 +91,23 @@ const LEVELS=[['מתחילים מאפס','יאללה, אהלן, ואולי וו�
 /** The way in. What was learned on this device before is carried into the account by the first sync. */
 function Join({s,named}:{s?:State;named:(n:string)=>void}){
   const [m,sm]=useState(''),n=s?Object.values(s.words).filter(w=>w.b>0).length:0;
-  return <main className="start join"><Crowd/><section><h1>{n?'לשמור את מה שכבר נלמד':'רגע לפני שעולים'}</h1><p>{n?`${n} מילים ו־${xp(s!)} נקודות מחכות כאן. נרשמים פעם אחת, והכול עובר לחשבון.`:'ההתקדמות נשמרת בחשבון, בכל מכשיר. בחינם.'}</p><Account first named={named} say={sm}/><p role="status" className="hint">{m}</p></section></main>;
+  return <main className="start join"><Crowd/><section><h1>{n?'לשמור את מה שכבר נלמד':'רגע לפני שעולים'}</h1><p>{n?`${n} מילים ו־${xp(s!)} נקודות מחכות כאן. נרשמים פעם אחת, והכול עובר לחשבון.`:'ההתקדמות נשמרת בחשבון, בכל מכשיר. בחינם.'}</p><Account first named={named} say={sm}/><p role="status" className="hint">{m}</p><a className="link" href="#/why">למה האתר הזה?</a></section></main>;
 }
+/** The doors were already passed in this visit, so coming back from another page does not start over. */
+let aboard=false;
+/** Why this site exists. */
+const Why=({look}:{look?:Look})=><main className="why"><div className="pair"><Outside/><Face p={look??PEOPLE.hello}/><Face p={PEOPLE.family}/></div><section><h1>שלום מתחיל בשפה</h1>
+  <p>אנחנו נוסעים באותו אוטובוס, מחכים באותו תור, ולא מבינים זה את זה. ומה שלא מבינים, נשאר רעש.</p>
+  <p>שפה משנה את זה. פתאום הרעש הוא מילים, ומי שיושב לידך הוא כבר לא זר: הוא מאחר, הוא רעב, אמא שלו על הקו.</p>
+  <p>לכן האתר הזה מתחיל בהקשבה.</p>
+  <blockquote><p>"אם אתה מדבר אל אדם בשפה שהוא מבין, זה מגיע לראש שלו. אם אתה מדבר אליו בשפה שלו, זה מגיע ללב שלו."</p><cite>מיוחס לנלסון מנדלה</cite></blockquote>
+  <a className="go" href="#/">לעלות לאוטובוס</a></section></main>;
 function Start({onDone,named,locked,inside,wait}:{named:(n:string)=>void;onDone:(n:number,ok:string[])=>void;locked:boolean;inside:boolean;wait:boolean}){
   const [max,sm]=useState<number|null>(null),t=useMemo(()=>placement(max??0),[max]);
   const [r,sr]=useState<null|{n:number;ok:string[]}>(null);
-  const [hi,shi]=useState(!inside),[woke,sw]=useState(false),talk=!!usePlaying(),um=PEOPLE.smalltalk;
+  const [hi,shi]=useState(!inside&&!aboard),[woke,sw]=useState(false),talk=!!usePlaying(),um=PEOPLE.smalltalk;
   if(hi)return <main className="start hi"><h1>הנה המילה הראשונה שלך</h1><button className={'first'+(woke?' on':'')} onClick={()=>{sw(true);play(FIRST.qa)}}><span className="ar">{FIRST.q}</span><span>{woke?`משמעותה: ${FIRST.g}`:'נגיעה, ושומעים'}</span>{woke&&<small>בעיר הק' נעלמת: {FIRST.he}</small>}</button>
-    <div className={'peek'+(woke?' on':'')}><Face p={um} talk={talk}/></div><div className="up"><button className={'go'+(woke?' on':'')} onClick={()=>slide({k:'stop',over:'עלינו',title:'הדלתות נסגרות',open:{over:'יאללה',title:'הדלתות נפתחות'}},()=>shi(false))}>{woke?'לעלות לאוטובוס':'לדלג'}</button></div></main>;
+    <div className={'peek'+(woke?' on':'')}><Face p={um} talk={talk}/></div><div className="up"><button className={'go'+(woke?' on':'')} onClick={()=>slide({k:'stop',over:'עלינו',title:'הדלתות נסגרות',open:{over:'יאללה',title:'הדלתות נפתחות'}},()=>{aboard=true;shi(false)})}>{woke?'לעלות לאוטובוס':'לדלג'}</button></div></main>;
   if(locked)return <Join named={named}/>;
   if(wait)return <main className="start"><Crowd/><section><p role="status">בודקים אם יש כבר התקדמות בחשבון...</p></section></main>;
   if(r)return <main className="start"><Crowd/><section><h1>{r.n?`מתחילים ב${lineOf(UNITS[r.n].id)!.name}: ${UNITS[r.n].title}`:'מתחילים מהתחנה הראשונה'}</h1><p>{PEOPLE[UNITS[r.n].id].name} כבר באוטובוס. {r.n?'הנוסעים מהתחנות הקודמות מחכים גם הם, ומילים שלהם יחזרו בחזרות.':'כל שיעור לוקח כמה דקות.'}</p><button className="go" onClick={()=>onDone(r.n,r.ok)}>לדרך</button></section></main>;
