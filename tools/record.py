@@ -2,7 +2,7 @@
 Usage: record.py OUT_DIR VOICE_GROUP COUNT [MODEL]     needs the API key to be added to the request on the way out.
 The lines come back as one recording. It is cut at the pauses that best fit the length of the clips we already have.
 Nothing is final until check.py has listened to it."""
-import sys,os,re,json,base64,subprocess,urllib.request,urllib.error
+import sys,os,re,json,base64,struct,subprocess,urllib.request,urllib.error
 from difflib import SequenceMatcher
 import numpy as np
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
@@ -20,7 +20,10 @@ def speech(text,voice,model):
     except urllib.error.HTTPError as e: raise SystemExit(f'HTTP {e.code}: {e.read().decode()}')
     c=d['candidates'][0]
     if 'content' not in c: raise SystemExit(f"no sound: {c.get('finishReason')}")
-    return base64.b64decode(c['content']['parts'][0]['inlineData']['data'])
+    p=c['content']['parts'][0]['inlineData'];x=base64.b64decode(p['data'])
+    if x[:4]==b'RIFF': return x
+    rate=int((re.search(r'rate=(\d+)',p.get('mimeType','')) or [0,SR])[1])   # some models send bare samples, without a file header
+    return b'RIFF'+struct.pack('<I4s4sIHHIIHH4sI',36+len(x),b'WAVE',b'fmt ',16,1,1,rate,rate*2,2,16,b'data',len(x))+x
 def pieces(x):
     h=SR//100;e=np.sqrt(np.convolve(x**2,np.ones(2*h)/(2*h),'same')[::h]);on=e>max(e.max()*.018,.004)
     r=[];i=0

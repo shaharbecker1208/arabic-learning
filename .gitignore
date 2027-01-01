@@ -8,3 +8,4 @@ tools/heard-*.json
 *.part
 recordings/raw/
 recordings/all.log
+recordings/ear-*.json
