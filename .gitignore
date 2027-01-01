@@ -9,3 +9,4 @@ tools/heard-*.json
 recordings/raw/
 recordings/all.log
 recordings/ear-*.json
+recordings/again/
