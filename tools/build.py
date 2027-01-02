@@ -58,6 +58,7 @@ for u in out:
     if 'listen' in u and not ready(u['listen']): del u['listen']   # the game can come later
 n=next((i for i,u in enumerate(out) if not ready(u)),len(out));waiting=[u['id'] for u in out[n:]];out=out[:n];on={u['id'] for u in out}
 WAYS={k:[i for i in v if i in on] for k,v in WAYS.items()};PEOPLE={k:v for k,v in PEOPLE.items() if k in on}
+for v in CENTRAL.values(): listen(v)   # their clips are listed from the start, also while passengers are missing
 CENTRAL={k:v for k,v in CENTRAL.items() if {l[0] for l in v['lines']}<=on and not (set(waiting)&set(course.WHOLE.get(k,[]))) and ready(listen(v))}
 print(len(out),'on board, waiting for recordings:',*waiting)
 os.makedirs(R+'/src',exist_ok=True);os.makedirs(R+'/docs',exist_ok=True)

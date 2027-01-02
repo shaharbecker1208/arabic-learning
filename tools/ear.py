@@ -18,10 +18,12 @@ def score(f,v,t):
     h=hear(pcm(f),16000);q=SequenceMatcher(None,bare(arabic(t)),bare(h)).ratio();e=re.sub(r"[^\w']",'',t)
     if re.search('[ai]k$',e) and not e.endswith('iik') and (f2(f)>(2000 if v[0]=='f' else 1650))!=e.endswith('ik'): q-=.3
     return round(q,2),h
-if __name__=='__main__':
+def heard(d):
+    """Every clip that was already listened to, as it is now: {key: [score, heard, voice, text, time of the file]}"""
     import json,glob
-    d,i,n=sys.argv[1],*map(int,sys.argv[2].split('/'));A=json.load(open(H+'/audio.json'));L=f'{d}/ear-{i}.json';o=json.load(open(L)) if os.path.exists(L) else {}
-    for k in [k for k in A if os.path.exists(f'{d}/{k}.mp3')][i::n]:
-        m=int(os.path.getmtime(f'{d}/{k}.mp3'))
-        if k in o and o[k][4]==m: continue
-        o[k]=[*score(f'{d}/{k}.mp3',*A[k]),*A[k],m];json.dump(o,open(L,'w'),ensure_ascii=False)
+    return {k:x for f in glob.glob(d+'/ear-*.json') for k,x in json.load(open(f)).items() if os.path.exists(f'{d}/{k}.mp3') and x[4]==int(os.path.getmtime(f'{d}/{k}.mp3'))}
+if __name__=='__main__':
+    import json
+    d,i,n=sys.argv[1],*map(int,sys.argv[2].split('/'));A=json.load(open(H+'/audio.json'));L=f'{d}/ear-{i}.json';o=json.load(open(L)) if os.path.exists(L) else {};done=heard(d)
+    for k in [k for k in A if os.path.exists(f'{d}/{k}.mp3') and k not in done][i::n]:
+        o[k]=[*score(f'{d}/{k}.mp3',*A[k]),*A[k],int(os.path.getmtime(f'{d}/{k}.mp3'))];json.dump(o,open(L+'.part','w'),ensure_ascii=False);os.replace(L+'.part',L)

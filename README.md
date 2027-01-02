@@ -31,13 +31,11 @@ React, TypeScript ו־Vite. Supabase לשמירת התקדמות בין מכשי
 0. `python tools/maknuune.py SRC` ממיר את מאגר Maknuune ל־`mk.json`.
 1. `python tools/build.py SRC` יוצר את `src/content.json` ואת `docs/verification.md`. `SRC` מכיל את Maknuune (`mk.json`) ואת רשימת השכיחויות של Tfaddalu.
    נוסע חדש עולה לאתר רק אחרי שכל ההקלטות שלו קיימות. `python tools/lint.py` בודק את הטקסט לפני שמקליטים.
-2. `python tools/tts.py ar_JO-SA_dii-high.onnx ar_JO-SA_miro_V2-high.onnx 0/1` יוצר הקלטות חסרות (דורש `piper-tts`, `ffmpeg`). הקלטות חדשות, בקולות אחרים, נאספות ב־`recordings/`.
+2. ההקלטות: ב־`recordings/`, עם הסבר על ההקלטה והבדיקה. משם הן מועתקות ל־`public/audio`.
 
 ## מקורות
 - Maknuune: A Large Open Palestinian Arabic Lexicon (WANLP 2022). לאימות בלבד.
 - Tfaddalu, "Palestinian Arabic word frequency list", 2026, CC BY 4.0. לאימות בלבד.
-- קול: `dii` (אישה) ו־`miro_V2` (גבר), OpenVoiceOS / TigreGotico. ההקלטות ב־CC BY-NC-SA 4.0: **לא לשימוש מסחרי**.
-
-רישיון ההקלטות חל על `public/audio`.
+- קול: קולות ממוחשבים של Google Gemini. Sulafat (אישה) ו־Charon (גבר), ולדוברים שניים Kore ו־Achird.
 
 המילים שמחכות לבדיקה של דובר/ת מסומנות ב־`docs/verification.md`.

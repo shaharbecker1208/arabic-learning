@@ -66,7 +66,7 @@ test('the call that never waits brings nothing new, and says each word to catch 
     const said=c.lines.flatMap(l=>l.t);
     for(const t of said)assert.ok((t.w&&taught.has(t.w))||met.has(t.w??t.he)||t.w===undefined&&NAMES.includes(t.he.replace(/[\u0591-\u05c7]/g,'')),t.he);
     assert.equal(c.pick.length,6);for(const p of c.pick)assert.ok(taught.has(p)&&said.filter(t=>t.w===p).length>=2,p)};
-  const NAMES=['דאנא','סאמי','ו'];   // two names, and "and", which is the same in Hebrew
+  const NAMES=['דאנא','סאמי','ו','בתכסי'];   // two names, "and", and "by taxi", which are the same in Hebrew
   for(const u of UNITS){u.words.forEach(w=>taught.add(w.id));for(const x of [...u.sents,...u.call.lines])for(const t of x.t)met.add(t.w??t.he);
     if(u.listen)check(u.listen);const l=LINES.find(l=>l.units.at(-1)===u);if(l&&CENTRAL[l.id])check(CENTRAL[l.id])}
 });

@@ -31,7 +31,9 @@ def f2(f,sr=11025):
     x=wave(f);n=int(.025*sr);h=int(.01*sr);R=[]
     for i in range(0,len(x)-n,h):
         w=x[i:i+n];a=np.correlate(w,w,'full')[n-1:];R.append((np.sqrt((w**2).mean()),a[27:138].max()/(a[0]+1e-9),i,w))
-    m=max(q[0] for q in R);v=[q for q in R if q[0]>.15*m and q[1]>.5];g=[v[-1]]
+    m=max(q[0] for q in R);v=[q for q in R if q[0]>.15*m and q[1]>.5]
+    if not v: return 0
+    g=[v[-1]]
     for q in v[-2::-1]:
         if g[-1][2]-q[2]>.045*sr: break
         g.append(q)
